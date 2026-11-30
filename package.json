@@ -1,6 +1,6 @@
 {
   "name": "@aventurevc/mcp-server",
-  "version": "0.8.528",
+  "version": "0.8.529",
   "mcpName": "io.github.aventurevc/aventure-mcp",
   "private": false,
   "description": "MCP server that gives AI assistants access to aVenture research data on companies, people, funding, and news.",
@@ -29,9 +29,9 @@
   },
   "aventurePublicApi": {
     "repository": "aventurevc/aventure-docs",
-    "commit": "2207b1040c836a6d41003b6081b6e7aad7651eba",
+    "commit": "38336ef637d97d662fc4b8795ac6ea2a1c9a4384",
     "openapiPath": "openapi/openapi.json",
-    "openapiSha256": "b2146b0b95833f2958dff2c9854f450685ff252c309f1bde1cad725a5f08b2a6"
+    "openapiSha256": "f4990a3652a69eb54d5fc2b41db0bf94f998357449ebb97981a389c793245618"
   },
   "scripts": {}
 }
