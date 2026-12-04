@@ -17,7 +17,7 @@ The deliverable maps the field within a stated boundary, so a reader sees who el
 
 Apply the optional inputs and the context through every step; the defaults below apply only where they are absent. Facts the user supplies are claims to verify.
 
-Before research, load the aventure-cookbook skill and apply Analyze Business Implications (aventure-cookbook §9) within this framework. Keep this report's evidence and output rules.
+Before any lookup, apply the storage check in `aventure-cookbook` §6. Apply Analyze Business Implications (§9) within this framework, keeping this report's evidence and output rules.
 
 ## 1. Pin the Subject
 
@@ -33,7 +33,7 @@ An investment firm competes in two markets: for deals (founders choosing among i
 
 ## 3. Find the Players
 
-1. Map the subject's offerings first: when the subject is a company, list its Product/Service records (`aventure entities relationships list --entity-id "<id>" --type productService`) and map any missing ones before rival work; competitor discovery starts from each mapped offering, never from the company alone. Derive every rival search from the offering (category, function, buyer, use case, alternatives): search aVenture first (similar-company results, the subject's own comparison pages), then the web (buyer reviews, analyst category lists, "alternatives to" pages), recording each query. An empty stored list, or no source that names a rival, is not "no competitors": only a cohort backed by recorded offering-level searches may close empty.
+1. For offering-level competition, use `competitor-analysis` §2 step 1 to verify offerings and discover direct rivals. Apply this report's broader coverage rule in step 4 rather than the competitor analysis shortlist. For a fund or investment firm, find peers within the fund or firm market defined in §2.
 2. Verify each candidate against the boundary from its own site or documentation. A similar description does not prove the same buyer.
 3. Sort players into classes: incumbents, funded challengers, adjacent platforms that bundle the capability, open-source or in-house alternatives, and substitutes that do the job another way.
 4. State the materiality rule before selecting (for example, a minimum scale, presence in buyer shortlists, or recent funding). In a fragmented field, cover each class with its most material players and say the set is representative; claim exhaustiveness only when the evidence shows it. Name the excluded near-boundary players with the reason.
