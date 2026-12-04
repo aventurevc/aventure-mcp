@@ -33,7 +33,7 @@ jobs:
       - name: Validate the immutable package SHA
         if: github.event_name == 'workflow_dispatch'
         run: '[[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]'
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
           ref: ${{ inputs.source_sha || github.sha }}
@@ -63,15 +63,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ inputs.source_sha || github.sha }}
       - name: Verify the requested package commit
         if: github.event_name == 'workflow_dispatch'
         run: '[ "$(git rev-parse HEAD)" = "$SOURCE_SHA" ]'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
+          package-manager-cache: false
       - name: Pack and install the exact package
         run: |
           npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
