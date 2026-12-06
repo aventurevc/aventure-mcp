@@ -1,4 +1,4 @@
-import{a as e}from"./package-C1Gglv7T.js";import{C as t,S as n,_ as r,c as i,d as a,g as o,i as s,s as c}from"./iso-DzqMxtky.js";import{t as l}from"./task-no-write-outcome-BDqB8HQA.js";import{t as u}from"./confidence-CjeYTBnf.js";import{d,l as ee,s as f,u as p}from"./tool-policy-CuS9B3Bk.js";import{i as m}from"./text-field-jFKOGMzr.js";import{Buffer as h}from"node:buffer";var g=16e3,_=(e,t=g)=>e.length<=120&&h.byteLength(`${e.join(`
+import{a as e}from"./package-C1Gglv7T.js";import{C as t,S as n,_ as r,c as i,d as a,g as o,i as s,s as c}from"./iso-DzqMxtky.js";import{t as l}from"./task-no-write-outcome-BDqB8HQA.js";import{t as u}from"./confidence-CjeYTBnf.js";import{d,l as ee,s as f,u as p}from"./tool-policy-DBKPxb0H.js";import{i as m}from"./text-field-jFKOGMzr.js";import{Buffer as h}from"node:buffer";var g=16e3,_=(e,t=g)=>e.length<=120&&h.byteLength(`${e.join(`
 `)}\n`,`utf8`)<=t,v=(e,{appendNewline:t=!1,preservedTrailerLines:n,transport:r=`cli`,...i}={})=>{let a=m(e),o=t||a.endsWith(`
 `),s=a.endsWith(`
 `)?a.slice(0,-1):a,c=s.length===0?[]:s.split(`
