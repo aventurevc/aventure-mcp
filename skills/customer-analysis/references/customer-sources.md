@@ -179,7 +179,7 @@ Run against every account that will rank in the top urgency tiers and against th
 - A re-competed public contract awarded to someone else (§6–§8).
 - A verification token, subprocessor entry, or dependency removed since an earlier read, or a trust-center subdomain pointing at a competitor (§13).
 - A governing-body vote against renewal, a funding pause, a partial cancellation, or a request for proposal seeking alternatives, from §7 records and local reporting.
-- Published trackers or reporting that list buyers who cancelled; open each buyer's own record where one exists.
+- Published trackers or reporting that list buyers who canceled; open each buyer's own record where one exists.
 
 Record each finding with its date beside the account. A full switch or cancellation dated after the latest positive evidence makes the account former; a partial one makes it contracted; a pending re-compete, vote, or funding pause sets its retention signal to at risk (buyer-ranking.md §2 and §5).
 
