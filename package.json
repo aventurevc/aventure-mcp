@@ -29,7 +29,7 @@
   },
   "aventurePublicApi": {
     "repository": "aventurevc/aventure-docs",
-    "commit": "e67b2f7a9d384f616cc052d8db49cc845cb07459",
+    "commit": "c2a6acabd8ac214b738389068f0b940e36944e3a",
     "openapiPath": "openapi/openapi.json",
     "openapiSha256": "cfb0c62db6bac674935efcd0ef51891ee64b208066753182b5983b926d89c1cb"
   },
