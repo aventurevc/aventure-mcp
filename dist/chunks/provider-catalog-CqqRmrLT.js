@@ -1,0 +1,1 @@
+import{Yn as e,sr as t}from"./v4-CHVguhE2.js";import{t as n}from"./client-BVPXKrJd.js";var r=e({clerkPublishableKey:t().nullish(),oauthClient:n.nullish()});export{r as t};

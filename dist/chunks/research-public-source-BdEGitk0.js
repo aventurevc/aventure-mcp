@@ -1,0 +1,1 @@
+import{Yn as e,l as t,sr as n}from"./v4-CHVguhE2.js";var r=e({lastFetchedAt:t({offset:!0}).nullish(),publishedAt:t({offset:!0}).nullish(),recordedAt:t({offset:!0}),sourceDetail:n()});export{r as t};

@@ -1,0 +1,1 @@
+import{Sr as e,Yn as t}from"./v4-CHVguhE2.js";var n=t({entityId:e().nullish(),personId:e().nullish()});export{n as t};

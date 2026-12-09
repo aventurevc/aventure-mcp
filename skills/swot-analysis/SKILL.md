@@ -17,11 +17,11 @@ The deliverable is a SWOT a reader can act on: few items, each specific to the s
 
 Apply the optional inputs and the context through every step; the defaults below apply only where they are absent. Facts the user supplies are claims to verify.
 
-Before research, load the aventure-cookbook skill and apply Analyze Business Implications (aventure-cookbook §9) within this framework. Keep this report's evidence and output rules.
+Before research, load the `aventure-cookbook` skill and apply Analyze Business Implications (`aventure-cookbook` §9) plus the quantitative red-team checks in `company-research-report` (`references/reasoning-and-red-team.md`) within this framework. Keep this report's evidence and output rules.
 
 ## 1. Pin the Subject
 
-1. Use available aVenture reads first: the subject's record holds its description, headquarters, founding year, funding rounds, people, news, and research. A SWOT entry already in the record is a hypothesis to verify and date, not the answer. With the aVenture MCP server or CLI, an aventure.vc URL resolves in one read (`getEntityLookup`); the aventure skill names the other reads. Make these reads before any web search. Without an aVenture tool, follow Surfaces and Setup: connect CLI/MCP/API and sign in (aventure §1 step 2). When no matched record results, establish identity from the subject's own site and filings, say so in the report, and never invent record contents.
+1. Use available aVenture reads first (`format: "json"` in MCP, `--data` in CLI): the subject's record holds its description, headquarters, founding year, funding rounds, people, news, and research (and `lookupSecCompany` supplies filings for public issuers). A SWOT entry already in the record is a hypothesis to verify and date, not the answer. With the aVenture MCP server or CLI, an aventure.vc URL resolves in one read (`getEntityLookup`); the `aventure` skill names the other reads. Make these reads before any web search. Without an aVenture tool, follow Surfaces and Setup: connect CLI/MCP/API and sign in (`aventure` §1 step 2). When no matched record results, establish identity from the subject's own site and filings, say so in the report, and never invent record contents.
 2. Name the exact entity the report covers, as of today. Brands, legal entities, parents, subsidiaries, and spin-offs are different subjects, and ownership changes. Nabisco is today a Mondelēz brand, not a standalone company. Kellogg's cereal belongs to Ferrero in the US, Canada, and the Caribbean and to Mars elsewhere, after the 2023 split into WK Kellogg Co and Kellanova and their 2025 sales. A parent's strength is the subsidiary's only when the subsidiary can use it.
 3. When two records fit the name, stop and report both candidates with the fact that separates them.
 4. Name current leaders and partners, with every co-leader, from the firm's own team page or a dated announcement within the last six months; an aVenture people list is a lead, not proof.
@@ -52,7 +52,7 @@ For each pairing with substance, write one action:
 - Weakness × Opportunity: the opportunity the subject misses unless a weakness is fixed.
 - Weakness × Threat: the exposure where a weakness meets a threat, and its likely cost.
 
-Each action names who acts, what changes, its prerequisites, its main tradeoff, and the metric that would show it worked, named without a target number unless a linked benchmark gives one. When evidence cannot justify acting, propose the test that would decide it.
+In **Investor Mode** (investment, M&A, credit, or market diligence), frame each action by its **earnings/cash/value exposure, thesis implication, observable monitoring signal, and next primary diligence request** rather than internal management prescriptions. Otherwise, each action names who acts, what changes, its prerequisites, its main tradeoff, and the metric that would show it worked, named without a target number unless a linked benchmark gives one. When evidence cannot justify acting, propose the test that would decide it.
 
 ## 5. Write the Report
 

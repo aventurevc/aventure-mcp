@@ -1,0 +1,1 @@
+import{Bt as e,sr as t,yr as n}from"./v4-CHVguhE2.js";var r=e([`source`,`record`,`disclaimer`,`voice`,`marketing`,`chained`,`structured`,`tense`,`temporal`,`factList`,`mojibake`,`markup`,`contact`,`unsupported`,`legalSource`,`textContract`,`evidenceAuthority`,`internalRepetition`,`promotionalClaim`,`analysis`]),i=Object.assign(n([r,t()]),{enum:r.enum});export{i as t};

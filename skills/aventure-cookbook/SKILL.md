@@ -23,10 +23,11 @@ Prohibited:
 
 ## §2 Company Brief
 
-1. The §1 exact lookup already returns names, description, headquarters, founding year, logo, links, rounds, people, news, and research (MCP Quick Path, `aventure` §0); from a bare id, read `aventure entities get --entity-id "<id>"` (`getEntity`).
-2. For a section the detail omits or truncates, issue its reads together (MCP Quick Path, `aventure` §0): `entities fundraise-rounds list --entity-id "<id>"` (`listEntityFundraiseRounds`) for rounds; `entities people list --entity-id "<id>" --is-current true` (`listEntityPersonAssociations`) for current leaders; `news list --owner-entity-id "<id>" --size 5` (`listNews`) for coverage.
-3. Report each fact with the record and its source URL. Omit a section whose read returned nothing, rather than guessing it.
+1. The §1 exact lookup already returns names, description, headquarters, founding year, logo, links, rounds, people, news, and research (MCP Quick Path, `aventure` §0); from a bare id, read `aventure entities get --entity-id "<id>"` (`getEntity`). Always request `format: "json"` in MCP (or `--data` in CLI) when building multi-table research so nested arrays are never lost to text truncation.
+2. For a section the detail omits or truncates, issue its reads together (MCP Quick Path, `aventure` §0): `entities fundraise-rounds list --entity-id "<id>"` (`listEntityFundraiseRounds`) for rounds; `entities people list --entity-id "<id>" --is-current true` (`listEntityPersonAssociations`) for current leaders; `entities similar list --entity-id "<id>"` (`listEntitySimilarEntities`) for peer candidates; `entities research-details list --entity-id "<id>"` (`listEntityResearchDetails`) for structured figures; `news list --owner-entity-id "<id>" --size 5` (`listNews`) for coverage; and for listed companies `lookupSecCompany` (`GET /v1/entities/sec`).
+3. Report each fact with the record and its source URL. Omit or place in a Data Gaps register any section whose read returned nothing, rather than guessing or inventing a metric.
 4. The rounds section lists the rounds aVenture records, not every round the company raised, so title it with the latest recorded round's date. When the record's news or research, or any other source in the answer, names a round missing from that list, add the round as a row marked as not in aVenture with its source URL, and offer Request Research or Record Updates (`aventure` §4.2) research for it.
+5. For institutional investment-banking reports, investment committee memos, bear-case red-teaming, archetype tailoring, dynamic comparison tables, and automated PDF exports, load `company-research-report` (and the specialist skills `investment-memo`, `unit-economics-and-pricing`, or `risk-and-growth-analysis`).
 
 ## §3 Who Invested in a Round
 
@@ -41,12 +42,13 @@ Prohibited:
 3. For an angel, resolve the person and run `aventure people investments list --person-id "<id>"`.
 4. `aventure entities investors list --entity-id "<company-id>"` answers the reverse question: who backed this company.
 
-## §5 Founder Background
+## §5 Founder & Executive Background
 
-1. Resolve the person (§1), checking the company and role evidence when the name is common. A read-only `people search` can narrow associated companies with `--entity-name`; `--context` belongs only to intended universal lookup.
-2. `aventure people get --person-id "<id>"`: profile and links.
-3. `aventure people entities list --person-id "<id>"`: every company role, current and past.
-4. `aventure people investments list --person-id "<id>"`: angel investments.
+For institutional investment-banking dossiers (multi-step reasoning, archetype playbooks, counterfactual tenure attribution, adversarial governance/litigation checks, dynamic exhibits, and off-list reference questions), load `person-investment-dossier` (or `leadership-track-record` for a compact track record).
+
+1. Resolve the person (§1), checking the company and role evidence when the name is common. Use `format="json"` on MCP `aventure_read` calls (or `--data` / `--json` on CLI) so nested roles, rounds, and investments are never clipped. A read-only `people search` narrows associated companies with `--entity-name`; `--context` belongs only to intended universal lookup.
+2. Pull the complete person graph in parallel: `aventure people get --person-id "<id>"` (`getPerson`), `aventure people graph get --person-id "<id>"` (`getPersonGraph`), `aventure people entities list --person-id "<id>"` (`listPersonEntityAssociations`), `aventure people investments list --person-id "<id>"` (`listPersonInvestments`), and `aventure people investor-activity get --person-id "<id>"` (`getPersonInvestorActivity`), plus `listPersonUrls`, `listPersonBlogPosts`, `listPersonRepositories`, and `listNews` (`--owner-person-id "<id>"`).
+3. For every current and major prior employer or board seat, inspect `listEntityFundraiseRounds`, `listEntityInvestors`, and `listEntityPersonAssociations` (including historical roles via `--is-current false`) to establish inherited scale, co-executive peers, and bench attrition alongside primary filings and web search.
 
 ## §6 Competitors and Peers
 
@@ -87,4 +89,4 @@ Use this method for article analysis and company research, within the selected f
 4. Trace each material implication from the event through the affected buyer, supplier, competitor, or regulator to a business outcome over a stated horizon. Consider sales and pipeline prospects, demand, supply, pricing, delivery costs, legal exposure, revenue, profit, and growth only where relevant. Explain the mechanism and conditions; do not force a verdict for every metric. Ask who benefits, who bears the cost, and which response or constraint could offset or reverse the first-order effect.
 5. Distinguish observed facts, attributed claims, evidence-supported deductions, and conditional scenarios. A funding round is not revenue; capacity is not utilization; a partnership is not booked sales; revenue growth is not profit growth; an announcement is not an implemented rule. Quantify only with supported inputs on matching units and periods. An unsupported causal link remains a condition, not a forecast or a fact made safe by adding "may".
 6. Challenge the conclusion with a counterfactual: what would likely happen without this event, and what other explanation fits the same evidence? State the strongest counterevidence and the observable development that would strengthen, weaken, or reverse the judgment. Do not invent probabilities, forecasts, or absence from an unsuccessful search.
-7. Write the conclusion and its supported mechanism once. Keep a contextual fact only if it changes the answer, tests a premise, or explains a material uncertainty. Cut headline paraphrases presented as analysis, generic observations, repeated company descriptions, and filler such as "this highlights the importance of innovation". Prefer a narrower useful conclusion to an unsupported bigger story; keep the research process out of the reader's prose.
+7. Structure multi-entity or multi-period comparisons in compact Markdown exhibits with explicit units, periods, verification status, and inline source citations; state each finding once and keep the research process out of the reader's prose.
