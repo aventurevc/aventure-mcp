@@ -91,7 +91,25 @@ jobs:
           fi
       - name: Publish through npm trusted publishing
         if: ${{ !inputs.dry_run && env.ALREADY_PUBLISHED != 'true' }}
-        run: npm publish "$TARBALL" --provenance --access public --ignore-scripts ${DIST_TAG:+--tag "$DIST_TAG"} --registry https://registry.npmjs.org/
+        run: |
+          set -o pipefail
+          log="$RUNNER_TEMP/npm-publish.log"
+          for attempt in 1 2 3; do
+            if npm publish "$TARBALL" --provenance --access public --ignore-scripts ${DIST_TAG:+--tag "$DIST_TAG"} --registry https://registry.npmjs.org/ 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            published="$(npm view "$PACKAGE_NAME@$VERSION" dist.integrity --registry https://registry.npmjs.org/ 2>/dev/null || true)"
+            if [ -n "$published" ]; then
+              [ "$published" = "$INTEGRITY" ] || { echo "$PACKAGE_NAME@$VERSION published with unexpected integrity: $published"; exit 1; }
+              echo "$PACKAGE_NAME@$VERSION is live on npm with expected integrity after publish error."
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ] && grep -Eq 'TLOG_CREATE_ENTRY_ERROR|error creating tlog entry' "$log"; then
+              sleep $((attempt * 5))
+              continue
+            fi
+            exit 1
+          done
       - name: Wait for npm to serve the published version
         if: ${{ !inputs.dry_run }}
         run: |
