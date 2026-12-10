@@ -40,6 +40,7 @@ aVenture holds research records on companies (including products, services, and 
 Prohibited:
 - Guessing a flag, `operationId`, input name, or slug; after one rejection, copy the exact name from the error's suggestions or the catalog.
 - Broad `--help` sweeps, or calling a command absent because a sweep did not show it.
+- Bulk-fetching live public profile pages to gather a layout or name-length sample: read a bounded sample through the aVenture API/CLI (at most 50 records) instead of scraping hundreds of web pages or retrying 503 responses in an unbounded loop.
 
 ## §3 Start Here
 
