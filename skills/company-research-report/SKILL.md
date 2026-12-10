@@ -7,11 +7,13 @@ metadata:
 
 # Company Research Report
 
-The reader decides whether to invest in, lend to, buy from, or compete with one company. The deliverable is one Markdown file written to the report contract (`references/tables-and-visuals.md`), checked with `aventure research report pdf --input report.md --check`, rendered to PDF, and looked at page by page. Read `aventure` and `aventure-cookbook` first for sign-in, identity, and visibility filters. Read `references/tables-and-visuals.md` before drafting; this file never restates its schema.
+The reader decides whether to invest in, lend to, buy from, or compete with one company. Read `aventure` and `aventure-cookbook` first for sign-in, identity, and visibility filters, and read `references/tables-and-visuals.md` before drafting; this file never restates its schema. With a local shell, the deliverable is one Markdown file written to the report contract (`references/tables-and-visuals.md` Sections 1-5), checked with `aventure research report pdf --input report.md --check --json`, rendered to PDF, and inspected page by page. Without a shell (ChatGPT or another hosted MCP client), run the aVenture reads through `aventure_read` (using the parenthesized operation IDs below; for a row that gives only a CLI command, find its operation with `aventure_help`, `aventure` §2) and deliver the complete report and exhibits directly under Section 6 of `references/tables-and-visuals.md`.
 
 ## 1. Read plan: aVenture first, then primary sources
 
-Resolve the company once, confirm identity (name, website, headquarters, founding year) before using any record, then read in parallel. Save large results with `--to-file <path>` and total them with a script or spreadsheet; every derived number is stated as derived.
+For a private business bought from a seller's data room (bank statements, the seller's P&L, billing exports, staff schedules), load `dataroom-financial-diligence`: it rebuilds earnings from cash, models the financing, and writes this same report file.
+
+Resolve the company once, confirm identity (name, website, headquarters, founding year) before using any record, then read in parallel. With a shell, save large results with `--to-file <path>` and total them with a script or spreadsheet; in hosted MCP without a shell, read structured JSON (`format: "json"`), check each response for `truncated: true` before totaling (`aventure` §5), and compute totals with the host's code tool or inline with the working shown. Every derived number is stated as derived.
 
 | Read | Returns | Size and cost |
 |---|---|---|
@@ -48,7 +50,7 @@ Run the six stages in `references/reasoning-and-red-team.md` before writing: loc
 
 Sections are not numbered. Each says what it must establish and which exhibits belong in it, by chart type from the contract.
 
-- **Report block and Key points.** The verdict names the conclusion and its main condition. The headline figures are the four sourced numbers that size the subject for its archetype, each with its basis in the note: total raised, last valuation with date, revenue with period, headcount with date, and for a public issuer market cap and net debt. Key points add evidence the verdict does not state.
+- **Report block and Key points.** The verdict names the conclusion and its main condition. The headline figures are the four sourced numbers that size the subject for its archetype, each with its basis in the note: total raised, last valuation with date, revenue with period, headcount with date, and for a public issuer market cap and net debt. When the record lacks one of these, use another sourced number that sizes the subject or print fewer than four; never fill a slot with a number no source supports. Key points add evidence the verdict does not state.
 - **Business and customers.** Who pays, for what job, at what price, and how concentrated the buyers are. A titled table of leaders with tenure.
 - **Capital and funding.** What the company raised, from whom, and what the record cannot show. `COLUMN` of equity raised by year (stack debt and grants only as separate series); `LINE` with `scale: "LOG"` of valuation by date, tenders labeled; `BAR` of peers by total raised with the subject in `emphasis`; a titled table of rounds (Date, Round, Amount, Post-Money, Instrument, Lead, Source). Built from `entities fundraise-rounds list`; the peer bars from the peers' round lists.
 - **Valuation.** Include only when the report makes a valuation claim. `RANGE` football field with one point per method (last round, tender, public multiples, transaction multiples) and `marker` for the reference price; a table of the inputs behind each range.
@@ -59,7 +61,7 @@ Sections are not numbered. Each says what it must establish and which exhibits b
 - **Strengths and weaknesses.** A SWOT section in the contract's form when the lens runs.
 - **Risks and reversal triggers.** Ranked risks with mechanism, financial consequence, horizon, mitigant, and the observable signal and threshold that would reverse the verdict. Record each red-team challenge as accepted, rejected with evidence, or unresolved, with the revision it forced. A `TIMELINE` figure for dated catalysts.
 - **Gaps and corrections.** Each missing, conflicting, summary-only, or corrected item with its status and what would close it.
-- **Sources.** One line per source with its read status.
+- **Sources.** One line per source in the contract's form; mark a source `summary only` when the page itself was not read.
 
 Example of a valuation history exhibit built from stored rounds:
 
@@ -77,5 +79,5 @@ Example of a valuation history exhibit built from stored rounds:
 - Write plain nouns and measured facts. Each side heading states the paragraph's point.
 - Write for the reader, not about the research: say what is on record and what is not disclosed, and never narrate rows, hits, probes, searches, or "this run" in the body. State method once, in the gaps section.
 - A cited source is a public page: `https://aventure.vc/companies/<slug>`, filings, and primary pages, never an API endpoint.
-- Run `aventure research report pdf --input report.md --check` and clear every error and warning, or state in the report why a warning stands. Render with `--out report.pdf --entity-slug <slug>`, then read each page: exhibits sit beside their text, no label is cut off, no table breaks mid-row.
-- Return the Markdown file, the PDF, and the list of gaps.
+- With a shell, run `aventure research report pdf --input report.md --check --json` and clear every error and warning, or state in the report why a warning stands; render with `--out report.pdf --entity-slug <slug>`, read each page (exhibits sit beside their text, no label is cut off, no table breaks mid-row), and return the Markdown file, the PDF, and the list of gaps.
+- Without a shell (ChatGPT / hosted MCP), verify every table, chart, citation, and basis tag against Section 6 of `references/tables-and-visuals.md`, return the complete report and list of gaps directly, and note in the hand-off that local PDF rendering was not run there.

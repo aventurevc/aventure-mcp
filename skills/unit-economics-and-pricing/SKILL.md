@@ -9,7 +9,7 @@ metadata:
 
 Evaluate how a company captures value per defined customer, seat, unit, contract, or transaction, what it costs to deliver and retain that unit, and how its commercial pricing compares directly with named alternatives.
 
-Load `aventure` and `aventure-cookbook` first. Read existing stored analysis via `getEntityLookup` (`format: "json"`), `listEntityResearchDetails`, and `getEntityResearch`, and inspect live pricing, documentation, terms, and public filings (`lookupSecCompany` when listed) before drawing conclusions.
+Load `aventure` and `aventure-cookbook` first. Read existing stored analysis via `getEntityLookup` (`format: "json"`), `listEntityResearchDetails`, and `getEntityResearch`, and inspect live pricing, documentation, terms, and public filings (`lookupSecCompany` when listed) before drawing conclusions. When primary seller dataroom exports (membership/POS/billing rosters, published rate sheets, bank statements, and staff/coach schedules) are available for a private operating business, load `dataroom-financial-diligence` (specifically `references/pnl-and-revenue-reconciliation.md`) to triangulate bottoms-up realized revenue, gross-to-net merchant fees, and labor utilization.
 
 ## 1. Define the Economic Unit & Cost Incidence
 

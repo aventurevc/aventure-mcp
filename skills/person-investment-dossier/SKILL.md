@@ -7,7 +7,7 @@ metadata:
 
 # Person Investment Dossier
 
-The reader decides whether to back, hire, partner with, or buy from one person. The deliverable is one Markdown file written to the report contract (`company-research-report` skill, `references/tables-and-visuals.md`) with `subjectType: "PERSON"`, checked with `aventure research report pdf --input dossier.md --check`, rendered with `--person-slug <slug>` when aVenture holds the person, and looked at page by page. Read the contract before drafting; this file never restates its schema.
+The reader decides whether to back, hire, partner with, or buy from one person. Read the report contract (`company-research-report` skill, `references/tables-and-visuals.md`) before drafting; this file never restates its schema. With a local shell, the deliverable is one Markdown file with `subjectType: "PERSON"`, checked with `aventure research report pdf --input dossier.md --check`, rendered with `--person-slug <slug>` when aVenture holds the person, and inspected page by page. Without a shell (ChatGPT or another hosted MCP client), run the aVenture reads through `aventure_read` (using the parenthesized operation IDs in Section 1; for a row that gives only a CLI command, find its operation with `aventure_help`, `aventure` §2) and deliver the complete dossier and exhibits directly under Section 6 of `tables-and-visuals.md`.
 
 Standards that hold in every pass:
 
@@ -60,4 +60,5 @@ Sections are not numbered. `references/exhibits-and-tables.md` gives each exhibi
 
 - Each figure has a citation or a basis tag; each chart title states its finding and each reference table takes a plain name; tables stay within eight columns.
 - Write for the reader, not about the research: say what is on record and what is not disclosed, and never narrate rows, hits, searches, or "this run" in the body. Keep database-update offers and process notes out of the dossier; state method once, in the gaps section.
-- Clear every warning from `--check` or state why it stands, render, and read each page. Return the Markdown file, the PDF, and the gaps.
+- With a shell, clear every warning from `--check` or state why it stands, render with `aventure research report pdf`, read each page, and return the Markdown file, the PDF, and the gaps.
+- Without a shell (ChatGPT / hosted MCP), verify every table, chart, citation, and basis tag against Section 6 of `company-research-report/references/tables-and-visuals.md`, return the complete dossier and gaps directly, and note in the hand-off that local PDF rendering was not run there.

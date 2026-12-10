@@ -4,7 +4,7 @@ Each recipe says which saved read it comes from, how to compute it, and the exhi
 
 ## Capital by year
 
-- **From:** the `fundraiseRound` arrays in the saved search files.
+- **From:** the `fundraiseRound` arrays in the saved search files, replaced by the complete `entities fundraise-rounds list` read for every company whose array holds 20 rounds, the most a search returns.
 - **Compute:** keep equity rows only; take the year from the announcement date; convert to one currency; sum by year. Write a second exhibit for rounds per year, because two measures need two exhibits. State disclosed-amount counts: a round without an amount counts in rounds, not in dollars.
 - **Note:** "Computed from 25 aVenture company records read 2026-12-10; 4 rows excluded (see exclusion table); coverage 61% of the publisher's tally."
 
@@ -47,7 +47,7 @@ A titled table with at most eight columns: Company, Headquarters, Founded, Total
 
 ## Investor map
 
-- **From:** one `entities fundraise-investor-joins list` read per company.
+- **From:** the complete company-wide `entities fundraise-investor-joins list` read per company, paged with no `--round`, joined to the kept rounds by round id.
 - **Compute:** merge only sourced name variants; count companies backed and rounds led in the window per investor; list the top ten. State how many of the set's companies were read, since investors for unread companies are missing.
 - Columns: Investor, Type, Companies backed, Rounds led, Window, Source.
 

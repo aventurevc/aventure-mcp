@@ -28,7 +28,7 @@ Follow immediately with an **Executive Scorecard Table**:
    - `PUBLIC`: Show EV/LTM Revenue, EV/EBITDA, gross margin, SBC-adjusted FCF yield, net cash/debt, and peer multiple table from primary filings.
    - `LARGE_PRIVATE`: Compare latest disclosed post-money valuation against public peer multiples and implied revenue needed to justify a 2x-3x exit multiple; never fabricate private revenue.
    - `EMERGING_PRIVATE`: Assess team-wedge quality, implied cash runway from round timing and hiring pace, and commercial milestones needed to clear the next institutional round.
-   - `SMALL_BUSINESS`: Frame cash-durability indicators, installed-base lock-in, single-site/key-person dependencies, and non-dilutive staying power.
+   - `SMALL_BUSINESS`: Frame cash-durability indicators, installed-base lock-in, single-site/key-person dependencies, and non-dilutive staying power. When underwriting an acquisition with a seller/broker dataroom, load `dataroom-financial-diligence` for bank-reconciled QoE, Baseline vs. Pro-Forma SDE separation, and deterministic DSCR / Levered IRR sensitivity tables.
 5. **Adversarial Bear Case & Pre-Mortem:** Assume the investment lost 50%-100% of capital (or underperformed the index by 50%+) over 36 months. Write the three highest-probability failure paths with exact observable triggers.
 
 ## 3. Deliverable Outline

@@ -65,7 +65,7 @@ Every chart and every titled table is an exhibit. The renderer numbers exhibits 
 
 | Field | Rule |
 |---|---|
-| `title` | For a chart, the finding it proves, as a sentence without a final period: "Funding tripled between 2023 and 2025", never "Funding history". A reference table (a roster, a list of checks) takes a plain name: "Companies in the set" |
+| `title` | For a chart, the finding it proves, as a sentence without a final period: "Funding tripled between 2023 and 2025", never "Funding history". A table that makes a point takes its finding the same way; a reference table (a roster, a list of checks) takes a plain name: "Companies in the set" |
 | `subtitle` | What is measured: measure, unit, period, scope ("Equity raised per year, USD"). Never a list of the table's own column headers |
 | `chart`, `table`, or `figure` | Exactly one. A `table` is `{ "header": ["Company", "Raised"], "row": [["Northwind", "$412M"], ["Rival A", "$95M"]] }` (strings) |
 | `source` | Where the values come from, in words; add `citationIndex` with the source numbers |
@@ -99,16 +99,16 @@ Pick the form from the question the exhibit answers. One exhibit makes one point
 
 | Question | `type` | Shape of `series` |
 |---|---|---|
-| How did a value change over periods? (up to 24) | `COLUMN` | one series; two to four series draw side by side, and `stacked: true` stacks them as parts of each period's total; a period with no value keeps its slot as `"value": null` |
-| How did one to four series move over time, or across orders of magnitude? | `LINE` | ISO date labels (`2024`, `2024-06`, `2024-06-30`) plot on a time axis; `scale: "LOG"` for values that span 10x or more; each series needs two or more points, and each observation is marked |
+| How did a value change over periods? (up to 24) | `COLUMN` | one series; two to four series draw side by side, and `stacked: true` stacks them as parts of each period's total; a period with no value keeps its slot as `"value": null`, and every series lists the same periods in the same order |
+| How did one to four series move over time, or across orders of magnitude? | `LINE` | ISO date labels (`2024`, `2024-06`, `2024-06-30`) plot on a time axis, where each series keeps its own dates; labels that are not dates must match across series, in order; `scale: "LOG"` for values that span 10x or more; each series needs two or more points, and each observation is marked |
 | How do subjects rank on one measure? (up to 20) | `BAR` | one series, largest first; `emphasis` names the bars the title counts |
 | How do two measures relate across subjects? | `SCATTER` | each point has `x` and `value`; set `xLabel` and `valueLabel`; every point is labeled up to 12 points, beyond that only those named in `emphasis` |
 | How does one total become another? (add-backs, sources and uses, a revenue bridge) | `WATERFALL` | one series; first and last points have `total: true`, the others are signed changes |
 | What range does each method or scenario give? (valuation ranges) | `RANGE` | each point has `low` and `high`, optional `value` for the central case; `marker` draws a reference such as the asking price |
 | How does one whole divide? (up to four parts plus Other) | `SEGMENT` | one series per whole; points are the parts |
-| How does an output vary with two inputs? (return by entry and exit multiple) | `MATRIX` | one series per row; points are the columns; `emphasis` names the base-case row and column |
+| How does an output vary with two inputs? (return by entry and exit multiple) | `MATRIX` | one series per row (up to 12); points are the columns (up to 8), the same in every row; `emphasis` names the base-case row and column when the analysis has one |
 
-Shared chart fields: `valueFormat` (`CURRENCY`, `NUMBER`, `PERCENT`, `MULTIPLE`; percent values are percentage points, so 21 prints 21%), `currency` (ISO code, default USD), `emphasis` (labels drawn in the accent color while the rest recede; name every mark the title's claim counts, so "Five rounds hold half the capital" emphasizes five bars), `marker` (up to three reference lines: `label`, `value`). A value the source does not disclose is `null`; it is never drawn as zero.
+Shared chart fields: `valueFormat` (`CURRENCY`, `NUMBER`, `PERCENT`, `MULTIPLE`; percent values are percentage points, so 21 prints 21%), `currency` (ISO code, default USD), `emphasis` (labels drawn in the accent color while the rest recede; name every mark the title's claim counts, so "Five rounds hold half the capital" emphasizes five bars), `marker` (up to three reference lines: `label`, `value`). A value the source does not disclose is `null`; it is never drawn as zero. A year in which the record holds no round is also `null`; `0` is written only when a source states that nothing was raised.
 
 A bridge and a sensitivity grid, the two forms most reports get wrong:
 
@@ -144,7 +144,7 @@ Chart rules the check enforces or the reader will notice:
 - Plot only values you can source. Mark estimates in the subtitle or note, and state what a derived value was derived from.
 - A single value is not a chart: state it in the text or a table, or draw it as a `marker` on a related chart.
 - The title must be true of the marks: recompute every number and count it states from the exhibit's own values.
-- An exhibit never splits across pages. One that does not fit under its paragraph moves to the top of the next page and the text that follows fills the space, so cite every exhibit in the text as `{exhibit:<id>}`. A section that opens with an exhibit keeps it under the heading.
+- An exhibit never splits across pages. One that does not fit under its paragraph moves to the top of the next page and the text that follows fills the space, so cite every exhibit in the text as `{exhibit:<id>}`. A section that opens with an exhibit keeps it under the heading and needs no citation.
 
 ## 4. Frameworks the renderer draws
 
@@ -154,8 +154,23 @@ Chart rules the check enforces or the reader will notice:
 
 ## 5. Check, render, look
 
-1. **Check.** `aventure research report pdf --input report.md --check` validates the file without rendering. An error names the path and the fix (`section "Valuation" exhibit block 2 ... expected number or null at ...value`). Warnings name what an analyst would send back: a missing verdict or key points, more than four headline figures or one written in words, exhibits without a source or as-of date, titles that are labels, citation numbers with no source, sources never cited, figures stated without a citation, bracketed notes that are not basis tags, yearly columns that skip a year, promotional wording, a bridge that does not sum. Fix every warning or state in the report why it stands.
-2. **Render.** `aventure research report pdf --input report.md --out report.pdf`. Add `--entity-slug <slug>` (or `--person-slug <slug>`) to append aVenture's stored records as record sections: funding history with charts, leadership, comparable companies, reported facts.
-3. **Look.** Open the PDF, or rasterize it (`pdftoppm -png -r 110 report.pdf page`) and read every page. Check that each exhibit sits beside the text that cites it, no label is cut off, and no table breaks mid-row. A report that has not been looked at is not finished.
+These instructions need `aventure` 0.8.584 or later; `aventure --version` prints the installed version, and an `unknown option '--check'` error means the CLI must be updated (the `aventure` skill names the install command).
+
+1. **Check.** `aventure research report pdf --input report.md --check --json` validates the file without rendering and prints one object with `ok`, `summary`, `warnings`, and `counts`; without `--json` a clean file prints only `null`. It needs no browser. An error names the path and the fix (`section "Valuation" exhibit block 2 ... expected number or null at ...value`). Warnings name what an analyst would send back: a missing verdict or key points, more than four headline figures or one written in words, exhibits without a source or as-of date, titles that are labels, citation numbers with no source, sources never cited, figures stated without a citation, bracketed notes that are not basis tags, yearly columns that skip a year, promotional wording, a bridge that does not sum, a table row with more cells than its header, a `report` block below the top of the file. Fix every warning or state in the report why it stands.
+2. **Render.** `aventure research report pdf --input report.md --out report.pdf`; rendering needs Chrome or Chromium on the machine (Google Chrome on macOS, a `chromium` or `google-chrome` on the PATH, or a Playwright Chromium). Add `--entity-slug <slug>` (or `--person-slug <slug>`) to append aVenture's stored records as record sections: funding history with charts, leadership, comparable companies, reported facts.
+3. **Look.** Read every page of the PDF with whatever can show PDF pages: a viewer, a tool that reads PDF pages, or `pdftoppm -png -r 110 report.pdf page` where poppler is installed. When nothing can show the pages, say so in the hand-off and do not call the pages checked. Check that each exhibit sits beside the text that cites it, no label is cut off, and no table breaks mid-row. A report that has not been looked at is not finished.
 
 JSON input (`--input report.json`) takes the same fields as the report block plus `markdown` (the body) or `section`, and `exhibit`; use it when a program assembles the report.
+
+## 6. Without a local shell (hosted MCP / ChatGPT)
+
+When running through the hosted MCP server in ChatGPT or another chat host with no local shell, never tell the user to run local `aventure` CLI commands they do not have, and do not dump raw fenced `report` or `exhibit` JSON blocks as the final answer unless the user explicitly asks for the portable `report.md` source file. Deliver the same investment-banking-grade report directly in the response:
+
+- **Opening summary.** Lead with the one- or two-sentence executive verdict, followed by a compact headline metrics strip or 4-column summary table (exact number, unit, period, and source basis), then three to five cited key points.
+- **Tables as primary exhibits.** Build every exhibit from Sections 2 to 4: they own the finding-first title, the subtitle that names measure, unit, and period, the note, the column and unit rules for tables, how missing values are written, and the choice of chart. Where the PDF prints `Exhibit N`, the title, and the subtitle, write the title in bold above the table, the subtitle as one line under it, and `Source: ... As of YYYY-MM.` directly below.
+- **Visual charts (when the host can render charts or HTML).** If Python / Code Interpreter (matplotlib) or HTML/SVG rendering is available, render charts in the PDF's restrained palette, choosing chart types by Section 3:
+  - White canvas (`#FFFFFF`), generous margins and whitespace, subtle hairline horizontal gridlines (`#E2E8F0`), top and right spines removed, and tabular numerals.
+  - Deep slate ink (`#0A2540` for titles and totals, `#1A202C` for labels, `#646C83` for axes and captions), one muted blue accent (`#205F9D`) for the emphasized subject or a single series, muted gray (`#AEB7C7`) for background/peer marks, and muted rust (`#C3410E`) only for negative waterfall steps or declines. When series are the subject, use this fixed order and never go past the fourth: blue `#205F9D`, amber `#C97A1E`, teal `#2A9D8F`, violet `#8E5BA8`. A grid or heat map shades from light to dark in `#E4ECF5`, `#BFD2E6`, `#8FB0D3`, `#5C8CBD`, `#205F9D`.
+  - The same finding-first title, subtitle, and note as the table form (Section 2), direct data labels on bars or key points, zero decorative clutter (no 3D effects, heavy borders, drop shadows, or redundant legends), and `Source:` plus as-of date in the footer.
+- **Chart fallback when no image renderer exists.** Present the exact underlying chart data as a clean, numbered Markdown table under the same title, subtitle, note, and source line.
+- **Provenance and hand-off.** Keep verified facts (`[Observed]` or `[n]`) visibly separated from computed figures (`[Derived]` or `[Estimate]`) in both tables and chart notes. Close with the Gaps register and numbered `## Sources` list, and state once in the hand-off that local PDF rendering was not run in this environment (offering the portable `report.md` only if the user wants to render a PDF locally with `aventure research report pdf`).
