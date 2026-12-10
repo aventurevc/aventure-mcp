@@ -1,79 +1,161 @@
-# Dynamic Tables, Figures & Automated PDF Payload Contract
+# Report File, Exhibits, and Charts
 
-Investment-banking deliverables communicate faster through dense, well-structured tables and clean visual exhibits than walls of undifferentiated paragraphs. Generate dynamic tables and typed figures automatically whenever underlying evidence supports >=2 entities, periods, forces, or metrics, and hand off clean structured inputs to generate institutional PDFs.
+A research report is one Markdown file. The renderer turns it into a paged PDF: a first page with the verdict, headline figures, and key points; sections whose side headings sit in the margin; numbered exhibits (charts and tables) printed where the text discusses them; and a numbered source list. This file is the contract for that Markdown: write to it exactly, check the file before rendering, and look at the pages afterward.
 
----
+## 1. File layout
 
-## 1. Mandatory Dynamic Markdown Tables
-
-Never force prose to hold tabular comparisons. Whenever a section compares >=2 entities, rounds, phases, or risk vectors, emit clean Markdown tables (`<= 7` columns max so automated Letter PDF layouts remain uncramped) with aligned units, periods, and inline `[n]` citation indices in every data cell. Cite public web/SEC URLs or `https://aventure.vc/companies/<slug>` in `## Sources`, never raw API endpoint URLs:
-
-1. **Snapshot KPI Strip & Capitalization Summary** (`Metric | Value | Period / As-Of | Scope / Basis | Source`)
-2. **Funding & Capital History Table** (`Date | Round / Facility | Amount | Post-Money Val / Terms | Instrument | Lead & Key Investors | Source`) — or Capital Structure & Liquidity table for public companies (`Line Item | FY-2 | FY-1 | LTM / Latest Q | YoY / Note | Source`)
-3. **Direct Competitive Benchmarking Matrix** (`Company | Ownership / Stage | Target Buyer & Stack | Pricing / Unit | Scale / Capital | Edge vs. Gap | Source`) — always place Subject in row 1
-4. **Porter's Five Forces Structural Scorecard** (`Force | Rating (LOW/MED/HIGH) | 2-Yr Direction | Decisive Structural Driver | Evidence & Source`)
-5. **SWOT Cross-Action Decision Matrix** (`Pairing | Specific Strategic Action | Owner / Prerequisite | Trade-Off & Risk | Observable Success Metric`)
-6. **Bear-Case Risk & Falsification Register** (`Risk Vector | Mechanism & Failure Path | Exposure Severity | Existing Mitigant vs. Residual | Early-Warning Signal & Reversal Threshold`)
-7. **Disclosure Ledger & Data Gaps Table** (`Required Diligence Item | Status (Not Disclosed / Not Found / Conflicting) | Affected Conclusion | Concrete Verification Next Step`)
-
----
-
-## 2. Typed Visual Figures (`figure` Array for Report Rendering & PDF Charts)
-
-Every report should produce 1–4 structured figures matching the report's core analytical arguments (and compatible directly with the PDF renderer):
-
-- **`COMPARISON` (<=4–6 columns, 2–12 rows):** Best for head-to-head rival trade-offs, pricing/unit cost tiers, or risk-vs-mitigant matrices. Row 1 = subject. Every cell carries an exact quoted or observed value (`<=200` chars) and its citation index.
-- **`TIMELINE` (2–12 dated milestones, oldest first):** Best for capital-raising progression, factory/commercial launch cadence, M&A roll-ups, or regulatory approval milestones. Use exact source dates for row labels.
-- **`FLOW` (2–12 ordered steps):** Best for buyer purchase/procurement flow, unit-economics conversion funnel (Customer Touch -> Onboarding -> Utilization -> Gross Profit -> Retention), or manufacturing/value chain bottlenecks.
-- **`METRIC` (1–12 headline figures):** Best for quantitative proof tiles (Revenue, YoY Growth, EV/Sales, Backlog, Total Raised, Gross Margin, Headcount) with exact units, period, and short `<=80`-char values.
-
-*Strict grounding rule:* Every figure cell must reflect exact source figures without silent rounding conflicts, invented shares, or unverified scores. When a numeric column allows cross-company comparison (e.g., funding raised or valuation), also ensure units match so the PDF generator can plot scaled comparison bars cleanly.
-
----
-
-## 3. Automated PDF Report Generation (`aventure research report pdf`)
-
-Once your analysis and structured data are ready, automatically generate a clean, institutional multi-page PDF without asking the user to copy-paste Markdown:
-
-### Option A — Directly from aVenture Run / Entity (Fastest when saved run or profile exists)
-- After an aVenture deep-analysis run completes: `aventure research runs wait --run-id <run-id> --pdf report.pdf` (or run PDF export directly on saved run/entity JSON).
-
-### Option B — Full Client-Harness Synthesis + aVenture Structured Data (Highest Quality)
-Write a JSON payload matching the report generator schema to `report-input.json`, optionally combining live `format="json"` aVenture records (`entity`, `fundraiseRound`, `person`, `peer`) with your client-harness-authored `markdown` (or structured `section`), `archetype`, `executiveVerdict`, `metric`, `force`, `swot`, `figure`, `table`, and `citation`:
-
-```json
+````markdown
+```report
 {
-  "archetype": "LARGE_PRIVATE",
-  "title": "CelLink Corporation",
-  "subtitle": "Institutional Equity & Credit Diligence Report",
-  "website": "https://cellinktechnologies.com",
-  "headquarters": "San Carlos, CA, US",
-  "foundedYear": 2011,
-  "industry": "Automotive Components / Electrification",
-  "asOfDate": "2026-12-08",
-  "executiveVerdict": "Concise 3-4 sentence thesis, mechanism, binding constraint, and bear-case trigger [1][2].",
+  "subjectType": "COMPANY",
+  "title": "Northwind Robotics",
+  "subtitle": "Warehouse automation, Austin, Texas",
+  "asOfDate": "2026-12-10",
+  "executiveVerdict": "Northwind converts pilots to fleet orders faster than its two funded rivals, but 61% of revenue comes from one retailer [1][2].",
   "metric": [
-    { "label": "Total Raised", "value": "$500M+", "note": "Equity + DOE loan track", "period": "Cumulative" }
-  ],
-  "force": [
-    { "name": "Rivalry Among Existing Competitors", "intensity": "MEDIUM", "score": 2, "rationale": "Mechanism with citation [1].", "citationIndex": [1] }
-  ],
-  "swot": {
-    "strength": ["Automated high-speed flex-harness manufacturing [1]"],
-    "weakness": ["High capex absorption prior to factory utilization [2]"],
-    "opportunity": ["800V EV architecture migration reducing copper mass [1]"],
-    "threat": ["OEM vertical integration or demand cyclicality [2]"]
-  },
-  "markdown": "## 1. Corporate Profile & Business Model\n...",
-  "citation": [
-    { "index": 1, "title": "Primary Source Title", "url": "https://example.com", "quote": "Exact supporting fact", "publishedAt": "2026-01-15" }
+    { "label": "Total raised", "value": "$412M", "note": "5 rounds" },
+    { "label": "Last valuation", "value": "$1.9B", "period": "Series C, 2026-03" },
+    { "label": "Revenue", "value": "$88M", "period": "FY2025, company-stated" }
   ]
 }
 ```
 
-Then run:
-`aventure research report pdf --input report-input.json --out company-report.pdf`
+## Key points
 
-To automatically merge live aVenture capitalization rounds, leadership rosters, and similarity peers alongside your Markdown or JSON file, pass `--entity-slug <slug>` (or `--entity-id <uuid>`).
+- Fleet orders tripled in 2025 while the installed base doubled [1].
+- One customer supplies 61% of revenue; its contract renews in 2027 [2].
+- Cash covers 26 months at the 2025 burn rate [3].
 
-Always render page thumbnails (`pdftoppm -png -r 140 company-report.pdf page` where available) or verify zero clipping/overflow before concluding. Use plain ASCII hyphens (`-`) inside numeric ranges and dash punctuation to ensure crisp typography across all PDF viewers.
+## Business and customers
+
+### Who pays and for what
+Paragraph text with citations [1]. The funding record shows the step-up ({exhibit:funding-by-year}).
+
+```exhibit
+{ "id": "funding-by-year", "title": "Funding tripled between 2023 and 2025", "subtitle": "Equity raised per year, USD",
+  "chart": { "type": "COLUMN", "valueFormat": "CURRENCY",
+    "series": [ { "name": "Raised", "point": [ { "label": "2023", "value": 60000000 }, { "label": "2024", "value": 110000000 }, { "label": "2025", "value": 190000000 } ] } ] },
+  "source": "aVenture funding records", "citationIndex": [3], "asOfDate": "2026-12" }
+```
+
+## Sources
+
+[1] Northwind Robotics, 2025 annual letter - https://example.com/letter
+[2] Customer contract summary - https://example.com/contract
+[3] aVenture company profile - https://aventure.vc/companies/northwind-robotics
+````
+
+Rules the renderer applies:
+
+- **Report block.** The fenced `report` block is JSON and comes first. Fields: `subjectType` (`COMPANY`, `PERSON`, `SECTOR`), `title` (the subject's name only), `subtitle`, `asOfDate` (`YYYY-MM-DD`), `executiveVerdict` (one or two sentences: the conclusion and its main condition), `metric` (the headline figures), `archetype`, `headquarters`, `foundedYear`, `industry`, `website`, `ticker`, `operatingStatus`, `preparedBy`, `keyPoint`, `exhibit`, `citation`. Unknown keys are rejected with the list of allowed keys.
+- **Headline figures.** The first page prints up to four `metric` entries in equal slots, so give the four that size the subject. `value` is a number with its unit in 12 characters or fewer (`$412M`, `26 months`, `61%`); `label` names it; `note` and `period` state its basis ("FY2025, company-stated"). Words belong in the label or note, never in the value.
+- **Key facts.** `headquarters`, `foundedYear`, `industry`, `website`, `ticker`, and `operatingStatus` print as a short list on the first page when at least four are given. With fewer, put them in `subtitle`.
+- **Key points.** A `## Key points` section holding one list prints on the first page, not in the body. Give three to five findings, one sentence each, each with its citation and each adding evidence the verdict does not already state.
+- **Sections.** Each `##` heading starts a section. Do not number section titles; the page does not need it.
+- **Side headings.** A `###` heading directly above a paragraph or list prints in the margin beside it. So does a bold run-in opening such as `**Customer concentration.** One retailer ...`. A side heading names the paragraph's point in 70 characters or fewer; give one to every one to three paragraphs so a reader can skim the margin and get the argument.
+- **Paragraphs.** Keep each under 1,100 characters; a paragraph prints whole on one page. Every figure carries a citation `[n]` or a basis tag: `[Observed]`, `[Derived]`, `[Estimate]`, `[Not Disclosed]`, `[Analytical Inference]`. Any other bracketed note prints as typed, so write a calculation in the sentence ("$2.2 billion over 7,000 employees is about $314,000 per employee") and cite its inputs.
+- **Reader's words.** State what is known and what is not ("nine funding rounds are on record", "not disclosed", "read only in summary"). The body never describes how the research was run: no rows, records returned, hits, probes, searches, or "this run". Put method in one short paragraph of the gaps section. A basis tag follows a complete clause and never replaces or repeats it ("Dilution per round is not disclosed.", not "is [Not Disclosed]").
+- **Citations.** Write `[n]` after the claim. Adjacent numbers print as one reference after the sentence's punctuation, so `... one retailer [1][2].` prints "... one retailer." followed by a small "[1, 2]".
+- **Sources.** A final `## Sources` section with one line per source: `[n] Title - URL` or `[n] [Title](URL)`, optionally followed by a short note (the date read, or `summary only` when the page itself was not read). Cite public pages (`https://aventure.vc/companies/<slug>`, filings, primary pages), never API endpoint URLs.
+- **Dashes.** Typographic dashes print as plain hyphens.
+
+## 2. Exhibits
+
+Every chart and every titled table is an exhibit. The renderer numbers exhibits in reading order and prints, for each: `Exhibit N`, the title, the subtitle, the plot or table, then `Source: ... As of ...`.
+
+| Field | Rule |
+|---|---|
+| `title` | For a chart, the finding it proves, as a sentence without a final period: "Funding tripled between 2023 and 2025", never "Funding history". A reference table (a roster, a list of checks) takes a plain name: "Companies in the set" |
+| `subtitle` | What is measured: measure, unit, period, scope ("Equity raised per year, USD"). Never a list of the table's own column headers |
+| `chart`, `table`, or `figure` | Exactly one. A `table` is `{ "header": ["Company", "Raised"], "row": [["Northwind", "$412M"], ["Rival A", "$95M"]] }` (strings) |
+| `source` | Where the values come from, in words; add `citationIndex` with the source numbers |
+| `asOfDate` | `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`; required for charts. For a quarter or half year give its last month. It prints when it differs from the report's own date |
+| `note` | Method or caveat: what was excluded, how a value was derived. Up to 400 characters (title 160, subtitle 200, source 300) |
+| `id` | Lower-case words joined by hyphens; lets text cite the exhibit as `{exhibit:<id>}`, which prints "Exhibit N" |
+
+Three ways to place one:
+
+1. **Fenced block** (default). Write a fenced `exhibit` block of JSON where the exhibit belongs, directly after the paragraph that discusses it.
+2. **Titled table.** A bold line directly above a Markdown table titles it; `{#id}` after the title gives it an id that text can cite; a `Source:` line directly below becomes its source:
+
+   ```markdown
+   **Northwind leads its funded rivals on fleet orders per pilot** {#fleet-conversion}
+
+   | Company | Pilots | Fleet orders | Conversion |
+   |---|---:|---:|---:|
+   | Northwind Robotics | 31 | 19 | 61% |
+   | Rival A | 44 | 12 | 27% |
+
+   Source: company disclosures [1][4].
+   ```
+
+3. **Root exhibit.** In JSON input, an entry of the root `exhibit` array prints after the first paragraph that cites it as `{exhibit:<id>}`.
+
+A table without a title line prints as a plain table. A row whose first cell starts with `Total` prints as a total row; total only figures that add up (never valuations or headcounts from different dates). Keep tables to eight columns or fewer, with one unit per numeric column named in its header ("Raised, USD m") and one decimal count per column; put basis and dates in their own column or the note. Write a missing value as `n/d`, `Not disclosed`, or `Not stored`; it prints muted so the figures stay easy to scan.
+
+## 3. Choosing a chart
+
+Pick the form from the question the exhibit answers. One exhibit makes one point.
+
+| Question | `type` | Shape of `series` |
+|---|---|---|
+| How did a value change over periods? (up to 24) | `COLUMN` | one series; two to four series draw side by side, and `stacked: true` stacks them as parts of each period's total; a period with no value keeps its slot as `"value": null` |
+| How did one to four series move over time, or across orders of magnitude? | `LINE` | ISO date labels (`2024`, `2024-06`, `2024-06-30`) plot on a time axis; `scale: "LOG"` for values that span 10x or more; each series needs two or more points, and each observation is marked |
+| How do subjects rank on one measure? (up to 20) | `BAR` | one series, largest first; `emphasis` names the bars the title counts |
+| How do two measures relate across subjects? | `SCATTER` | each point has `x` and `value`; set `xLabel` and `valueLabel`; every point is labeled up to 12 points, beyond that only those named in `emphasis` |
+| How does one total become another? (add-backs, sources and uses, a revenue bridge) | `WATERFALL` | one series; first and last points have `total: true`, the others are signed changes |
+| What range does each method or scenario give? (valuation ranges) | `RANGE` | each point has `low` and `high`, optional `value` for the central case; `marker` draws a reference such as the asking price |
+| How does one whole divide? (up to four parts plus Other) | `SEGMENT` | one series per whole; points are the parts |
+| How does an output vary with two inputs? (return by entry and exit multiple) | `MATRIX` | one series per row; points are the columns; `emphasis` names the base-case row and column |
+
+Shared chart fields: `valueFormat` (`CURRENCY`, `NUMBER`, `PERCENT`, `MULTIPLE`; percent values are percentage points, so 21 prints 21%), `currency` (ISO code, default USD), `emphasis` (labels drawn in the accent color while the rest recede; name every mark the title's claim counts, so "Five rounds hold half the capital" emphasizes five bars), `marker` (up to three reference lines: `label`, `value`). A value the source does not disclose is `null`; it is never drawn as zero.
+
+A bridge and a sensitivity grid, the two forms most reports get wrong:
+
+```exhibit
+{ "id": "ebitda-bridge", "title": "Add-backs lift EBITDA from $412K to $477K", "subtitle": "Trailing twelve months, USD",
+  "chart": { "type": "WATERFALL", "valueFormat": "CURRENCY",
+    "series": [ { "name": "Bridge", "point": [
+      { "label": "Reported EBITDA", "value": 412000, "total": true },
+      { "label": "Owner salary above market", "value": 96000 },
+      { "label": "One-time legal settlement", "value": 54000 },
+      { "label": "Replacement general manager", "value": -85000 },
+      { "label": "Adjusted EBITDA", "value": 477000, "total": true } ] } ] },
+  "source": "Bank statements and seller profit and loss statement", "asOfDate": "2026-11",
+  "note": "Each add-back is traced to a bank statement line; see the reconciliation table." }
+```
+
+```exhibit
+{ "id": "return-grid", "title": "At a 4.0x entry multiple, only a 4.5x exit reaches 25%", "subtitle": "Five-year internal rate of return",
+  "chart": { "type": "MATRIX", "valueFormat": "PERCENT", "xLabel": "Exit multiple", "seriesLabel": "Entry multiple", "emphasis": ["3.5x", "4.0x"],
+    "series": [
+      { "name": "3.0x", "point": [ { "label": "3.5x", "value": 33 }, { "label": "4.0x", "value": 37 }, { "label": "4.5x", "value": 40 } ] },
+      { "name": "3.5x", "point": [ { "label": "3.5x", "value": 25 }, { "label": "4.0x", "value": 29 }, { "label": "4.5x", "value": 32 } ] },
+      { "name": "4.0x", "point": [ { "label": "3.5x", "value": 18 }, { "label": "4.0x", "value": 22 }, { "label": "4.5x", "value": 25 } ] } ] },
+  "source": "Model output", "asOfDate": "2026-11" }
+```
+
+Chart rules the check enforces or the reader will notice:
+
+- A waterfall's closing total must equal the opening total plus the changes; the check reports the difference.
+- Bars measure from zero. Use `LINE` for a log scale and never two value axes in one chart: make two exhibits.
+- At most four series. Fold the rest into "Other" or split the exhibit.
+- Rank bars largest first unless the order itself is the message (stages, years).
+- Plot only values you can source. Mark estimates in the subtitle or note, and state what a derived value was derived from.
+- A single value is not a chart: state it in the text or a table, or draw it as a `marker` on a related chart.
+- The title must be true of the marks: recompute every number and count it states from the exhibit's own values.
+- An exhibit never splits across pages. One that does not fit under its paragraph moves to the top of the next page and the text that follows fills the space, so cite every exhibit in the text as `{exhibit:<id>}`. A section that opens with an exhibit keeps it under the heading.
+
+## 4. Frameworks the renderer draws
+
+- **SWOT.** A section whose title contains "SWOT" with `### Strengths`, `### Weaknesses`, `### Opportunities`, `### Threats`, each followed by a list, prints as a four-quadrant exhibit in that section, numbered and without a second title.
+- **Five forces.** A section whose title contains "Five Forces" with a table of `Force | Rating | Rationale` (rating Low, Medium, or High) prints as a ruled table in that section, titled with the forces that rate high ("Rivalry and buyer power rate high"). Put a force's direction of change in its rationale as a clause.
+- **Quoted-evidence figures.** A `figure` exhibit (`COMPARISON`, `TIMELINE`, `FLOW`, `METRIC`) holds verbatim excerpts, each with the number of the source it quotes: `{ "type": "TIMELINE", "title": "...", "entry": [ { "label": "2024-06", "cell": [ { "excerpt": "Opened the Austin plant", "citation": 2 } ] } ] }`. Use it for dated milestones and process steps; use a `chart` for numbers. A `TIMELINE` label in ISO form prints as a short date (`2012-09` prints "Sep 2012"); write each entry as a clause that names who acted ("TriNet acquired Zenefits for $209 million").
+
+## 5. Check, render, look
+
+1. **Check.** `aventure research report pdf --input report.md --check` validates the file without rendering. An error names the path and the fix (`section "Valuation" exhibit block 2 ... expected number or null at ...value`). Warnings name what an analyst would send back: a missing verdict or key points, more than four headline figures or one written in words, exhibits without a source or as-of date, titles that are labels, citation numbers with no source, sources never cited, figures stated without a citation, bracketed notes that are not basis tags, yearly columns that skip a year, promotional wording, a bridge that does not sum. Fix every warning or state in the report why it stands.
+2. **Render.** `aventure research report pdf --input report.md --out report.pdf`. Add `--entity-slug <slug>` (or `--person-slug <slug>`) to append aVenture's stored records as record sections: funding history with charts, leadership, comparable companies, reported facts.
+3. **Look.** Open the PDF, or rasterize it (`pdftoppm -png -r 110 report.pdf page`) and read every page. Check that each exhibit sits beside the text that cites it, no label is cut off, and no table breaks mid-row. A report that has not been looked at is not finished.
+
+JSON input (`--input report.json`) takes the same fields as the report block plus `markdown` (the body) or `section`, and `exhibit`; use it when a program assembles the report.

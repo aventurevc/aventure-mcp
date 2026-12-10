@@ -33,7 +33,7 @@ Follow immediately with an **Executive Scorecard Table**:
 
 ## 3. Deliverable Outline
 
-1. **IC Verdict Banner & 4-6 KPI Strip**
+1. **IC verdict and up to four headline figures**
 2. **Falsifiable Investment Thesis & What Must Be True** (3-5 falsifiable conditions table)
 3. **Business Model, Offering Economics & Moat Durability**
 4. **Capitalization History, Investor Quality & Governance Table**
@@ -42,4 +42,4 @@ Follow immediately with an **Executive Scorecard Table**:
 7. **Diligence Checklist & Unresolved Data Gaps** (next 5 primary questions to ask management / founders)
 8. **Verified Numbered Sources `[1]..[N]`**
 
-End with structured tables and figures (`COMPARISON`, `METRIC`, `TIMELINE`), plus an automated PDF export via `company-research-report` references when generating a standalone memo deliverable.
+Write the memo as the Markdown report file in the `company-research-report` skill, `references/tables-and-visuals.md`: titled tables and charts for each exhibit, checked and rendered to PDF with `aventure research report pdf`.

@@ -1,57 +1,81 @@
 ---
 name: company-research-report
-description: "Institutional investment-banking company and organization research workflow using aVenture structured records, multi-step chain-of-thought reasoning, bear-case red-teaming, archetype-specific analysis, dynamic comparison tables, and automated PDF report generation."
+description: "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, diligence write-up, or investment memo on a company, startup, public issuer, or small business. For a person use person-investment-dossier; for a sector or theme use sector-research-report."
 metadata:
   title: Company Research Report
 ---
 
 # Company Research Report
 
-Produce an institutional investment-banking research report on any company, startup, public issuer, or independent operating business. Use your own full reasoning budget and tokens over aVenture's structured JSON records before supplementing with external primary sources, and generate publication-grade comparison tables and visual PDF outputs automatically as a byproduct of the analysis.
+The reader decides whether to invest in, lend to, buy from, or compete with one company. The deliverable is one Markdown file written to the report contract (`references/tables-and-visuals.md`), checked with `aventure research report pdf --input report.md --check`, rendered to PDF, and looked at page by page. Read `aventure` and `aventure-cookbook` first for sign-in, identity, and visibility filters. Read `references/tables-and-visuals.md` before drafting; this file never restates its schema.
 
-Read `aventure` and `aventure-cookbook` first for authentication, identity resolution, visibility filters, and API/CLI/MCP projections. Load the three companion references in this skill before drafting:
-- `references/archetypes.md` — tailoring depth and valuation/diligence lens to one of four company archetypes
-- `references/reasoning-and-red-team.md` — 6-stage chain-of-thought protocol, bear-case falsification, and zero-hallucination accounting
-- `references/tables-and-visuals.md` — dynamic Markdown tables, structured figures, and JSON payload schema for automated PDF rendering
+## 1. Read plan: aVenture first, then primary sources
 
-## 1. Execution Mandate (Client Harness Reasoning + aVenture Grounding)
+Resolve the company once, confirm identity (name, website, headquarters, founding year) before using any record, then read in parallel. Save large results with `--to-file <path>` and total them with a script or spreadsheet; every derived number is stated as derived.
 
-1. **Query aVenture first, requesting raw JSON (`format: "json"` in MCP, `--data --to-file <path>` in CLI for large payloads so nothing truncates).** Default text views summarize or clip large profiles; structured JSON exposes funding rounds, lead vs. participating investors, SEC/issuer valuation multiples (`marketMultiple`), research details, leadership tenure, similarity peers, and dated news.
-2. **Respect payload envelopes with narrow parallel sub-reads.** Once `getEntityLookup` (or a confirmed `searchEntities` match followed by `getEntity`) resolves `entityId`, check `truncation` / `omitted` on large profiles and batch narrow sub-resource reads in parallel (`listEntityFundraiseRounds`, `listEntityPersonAssociations`, `listEntityResearchDetails`, `listEntitySimilarSummaries`—preferring bounded `size` such as `size=5`–`10` with cursor pagination rather than downloading unbounded pages on `listEntitySimilarEntities`—plus `listEntityRelationships`, `listEntityEmployeeCounts`, `getEntityResearch`, `listEntityResearchSnippets`, `listNews`, and `lookupSecCompany` for listed issuers).
-3. **Verify primary filings and never substitute web fluff for structured facts.** Use web search and primary filings/vendor pages (`searchWeb`, `searchContent`, or client web tools) to verify SEC filings (including Form D, 10-K/10-Q, N-PORT mutual fund marks, state regulatory filings, and published terms of service), close dated disclosure gaps, and test rival claims on independent pages.
-4. **Separate facts, calculations, deductions, and gaps.** Every number carries its currency, unit, period, denominator, as-of date, and source URL. Never invent revenue, ARR, margins, valuation multiples, headcount, or market share. Mark unverified or undisclosed figures explicitly in a Disclosure and Data Gaps register.
+| Read | Returns | Size and cost |
+|---|---|---|
+| `entities lookup-exact get --url "<aventure.vc URL, website, or slug>"` (`getEntityLookup`) | Full profile: description, headquarters, rounds, people, news, research | Tens of KB; one profile view |
+| `entities search --entity-name "<name>"` (`searchEntities`) | Candidate records; can return full profiles | Read identity fields first to reject namesakes |
+| `entities fundraise-rounds list --entity-id "<id>"` | One row per stored round: date, stage, amount, currency, valuation, multiple | Small; the source for every funding chart |
+| `entities fundraise-investor-joins list --entity-id "<id>" --round "<label>"` | Investors in one round | Small |
+| `entities people list --entity-id "<id>" --is-current true` | Current leaders; `--is-current false` for former | Small |
+| `entities research-details list --entity-id "<id>"` | Dated figures such as revenue estimates and employees, with confidence | Small |
+| `entities employee-counts list --entity-id "<id>"` | Headcount over time, newest first | Small; often two points |
+| `entities research-snippets list --entity-id "<id>"` | Stored narrative hypotheses with cited pages | Small; verify against the page |
+| `entities relationships list --entity-id "<id>" --type competitor --size 100` | Curated rivals, mixed quality | Default page is 20 |
+| `entities similar summary list --entity-id "<id>" --size 20` (`listEntitySimilarSummaries`) | Ranked peers, basic profile only | Free; prefer it to `entities similar list`, which embeds each peer's full record (about 50 KB per peer) |
+| `entities research get --entity-id "<id>"` (`getEntityResearch`) | The stored research record | Medium |
+| `news list --owner-entity-id "<id>" --size 10` | Dated coverage, newest first | Small |
+| `entities sec lookup` (`lookupSecCompany`) | Filing identity for a listed issuer | Small |
 
-## 2. Six-Stage Deep Reasoning Protocol
+Then read primary sources: the company's pages, filings, regulators, and registries; `web search` finds them. Rules for stored funding rows, corrections, and the private-company evidence path are in `references/data-quality-and-evidence.md`; apply them before charting.
 
-Apply the full method detailed in `references/reasoning-and-red-team.md` before writing a single section of prose:
+## 2. Reasoning passes
 
-1. **Stage 1 — Disambiguate Subject & Operating Boundary:** Confirm legal entity, brand name, domicile vs. operating HQ, parent/subsidiary ownership, ticker (if listed), and founding date. Reject look-alike namesakes using website, HQ, and investor/filing evidence before collecting downstream facts.
-2. **Stage 2 — Proprietary Data Audit:** Catalog every stored funding round (separating equity, debt, grants, secondary), lead/participating investor, leadership tenure, similarity peer, research detail (`monetary`, `percentage`, `numeric`), and dated news article in a working Evidence Ledger. Check existing stored research snippets as dated hypotheses to re-verify, never as settled truth.
-3. **Stage 3 — Classify Archetype & Select Analytical Modules:** Assign the company to its primary archetype in `references/archetypes.md` (`LARGE_PRIVATE`, `EMERGING_PRIVATE`, `PUBLIC`, or `SMALL_BUSINESS`). Adapt section weighting, valuation framework, and comparable set accordingly.
-4. **Stage 4 — Multi-Step Quantitative & Strategic Synthesis:** Execute cross-dimensional reasoning across Unit Economics & Capital Efficiency, Competitive Positioning & Porter's Five Forces, Market Structure & TAM/SAM/SOM Floor, Fundraising / Capital Structure Trajectory, and SWOT Cross-Actions. Build comparative peer tables where every row has aligned units and dates.
-5. **Stage 5 — Adversarial Bear-Case Red-Team:** Explicitly construct the strongest falsifiable bear thesis ("What breaks this business?"), audit contradictions between company claims and independent sources (customer reviews, filings, regulatory dockets, competitor pricing), force a concrete **Red-Team Challenge Disposition** (`accepted` with revision, `rejected_with_evidence`, or `unresolved` with decision impact), and list 3-5 observable triggers that would reverse your verdict.
-6. **Stage 6 — Dynamic Design & PDF Report Generation:** Emit structured Markdown tables, Porter's Five Forces scorecard, SWOT 2x2 matrix, typed figures (`COMPARISON`, `TIMELINE`, `FLOW`, `METRIC`), and verified numbered citations. Separate main-report decision exhibits from exhaustive verification/gap ledgers (appendices). Render an institutional PDF report automatically via `aventure research report pdf` (or assemble the JSON input per `references/tables-and-visuals.md`).
+Run the six stages in `references/reasoning-and-red-team.md` before writing: lock identity and scope; audit the stored data; choose the archetype in `references/archetypes.md` (`LARGE_PRIVATE`, `EMERGING_PRIVATE`, `PUBLIC`, `SMALL_BUSINESS`) and set the `archetype` field; synthesize economics, market, competition, and capital; red-team the thesis and record each challenge's disposition; then write. The red-team result becomes the risk section and its reversal triggers.
 
-## 3. Standard Institutional Deliverable Outline
+## 3. Lens skills
 
-Adapt section emphasis per `references/archetypes.md`, keeping clear banking formatting:
+| Section | Lens skill | Status |
+|---|---|---|
+| Capital and funding | `fundraising-environment` | Mandatory for a private company |
+| Market and demand | `market-sizing` | Mandatory when the report states a market size; otherwise the section says no size is stated and why |
+| Competitive position | `competitive-landscape` | Mandatory |
+| Industry structure, SWOT, unit economics, risk | `porters-five-forces`, `swot-analysis`, `unit-economics-and-pricing`, `risk-and-growth-analysis` | Optional; without them, write the section from evidence in hand |
 
-1. **Header & Executive Verdict Banner** — Company, legal name, HQ, founded date, ticker/ownership, archetype badge, as-of date, 4–6 KPI strip metrics, and a sharp 4-sentence thesis: Core Verdict -> Economic Mechanism -> Binding Constraint / Catalyst -> Key Reversal Risk.
-2. **Corporate Profile, Business Model & Offering Architecture** — Who pays, what job they buy, pricing/contract structure, operating assets vs. software/services, key leadership & governance table.
-3. **Capital Structure, Funding History & Investor Quality** — Chronological round table (Date, Round, Amount, Post-Money Valuation, Instrument, Lead & Key Co-Investors, Source) or public capital structure / cash & debt profile / non-dilutive bootstrapping analysis.
-4. **Market Structure, Demand Drivers & Sizing Anchor** — Explicit market boundary (buyer + job + geography), top-down vs. bottom-up buyer count & price arithmetic, and supply-side revenue floor.
-5. **Competitive Landscape & Positioning Matrix** — Named direct peers table across 5+ standardized buyer axes (`Target Buyer`, `Delivery Model`, `Pricing / Unit`, `Disclosed Scale / Capital`, `Decisive Edge / Gap`), plus adjacent substitutes and status quo.
-6. **Industry Attractiveness (Porter's Five Forces)** — Structured rating table (`LOW` / `MEDIUM` / `HIGH`, direction, decisive mechanism, cited proof).
-7. **Unit Economics, Operating Leverage & Capital Intensity** — Value capture per buyer unit, variable vs. fixed cost structure, working capital / capex intensity, retention / payback dynamics, and explicit denominator disclosure.
-8. **SWOT & Strategic Cross-Actions** — Evidence-backed 2x2 quadrants plus actionable S×O, S×T, W×O, W×T decisions.
-9. **Adversarial Bear Case, Risk Matrix & Reversal Triggers** — Ranked risk register (Trigger, Exposure Mechanism, Financial Consequence, Time Horizon, Existing Mitigant vs. Residual Risk, Observable Early-Warning Signal).
-10. **Disclosure Ledger & Data Gaps** — Unresolved items labeled `not disclosed`, `not found`, `conflicting`, or `not applicable` with exact remediation steps.
-11. **Verified Sources** — Numbered `[1]..[N]` bibliography linking every number, date, role, and event to its primary record or read source.
+## 4. Outline
 
-## 4. Quality & Style Bar
+Sections are not numbered. Each says what it must establish and which exhibits belong in it, by chart type from the contract.
 
-- Write crisp, active, banker-grade prose without typography clutter: keep normal company names, product names, and financial terms in plain text (reserve inline backticks strictly for CLI commands, API field names, and schema keys), and run a final typo/spacing pass before emitting the report or PDF. Every claim with a number, date, title, customer, or transaction cites `[n]` inline and in the table cell.
-- Never paste internal or staging REST endpoint URLs (`api.*.aventure.vc/v1/...`) into `## Sources`. Cite public entity profile URLs (`https://aventure.vc/companies/<slug>`), SEC EDGAR filings, and primary external URLs.
-- Keep Markdown comparison tables compact (`<= 7` columns) and concise per cell so PDF columns never wrap awkwardly.
-- Ban promotional padding ("well-positioned", "cutting-edge", "robust ecosystem", "game-changer", "deep-pocketed", "poised for explosive growth"). Replace every adjective with a measured count, rate, margin, multiple, or structural mechanism.
-- For complete, deep reports requested by the user, do not artificialize length caps: prioritize decision-complete analytical depth, explicit quantitative tables, and thorough red-teaming while keeping every sentence high-signal and free of repetition.
+- **Report block and Key points.** The verdict names the conclusion and its main condition. The headline figures are the four sourced numbers that size the subject for its archetype, each with its basis in the note: total raised, last valuation with date, revenue with period, headcount with date, and for a public issuer market cap and net debt. Key points add evidence the verdict does not state.
+- **Business and customers.** Who pays, for what job, at what price, and how concentrated the buyers are. A titled table of leaders with tenure.
+- **Capital and funding.** What the company raised, from whom, and what the record cannot show. `COLUMN` of equity raised by year (stack debt and grants only as separate series); `LINE` with `scale: "LOG"` of valuation by date, tenders labeled; `BAR` of peers by total raised with the subject in `emphasis`; a titled table of rounds (Date, Round, Amount, Post-Money, Instrument, Lead, Source). Built from `entities fundraise-rounds list`; the peer bars from the peers' round lists.
+- **Valuation.** Include only when the report makes a valuation claim. `RANGE` football field with one point per method (last round, tender, public multiples, transaction multiples) and `marker` for the reference price; a table of the inputs behind each range.
+- **Market and demand.** The boundary sentence, the input ledger, and what is measured versus modeled. A `SEGMENT` for a market split; a `BAR` for vendor share only where a source measures it.
+- **Competitive position.** Where the subject wins and where a named rival beats it. A comparable table (Company, Buyer, Delivery, Price or Unit, Scale, Capital, Edge or Gap) of at most eight columns; `SCATTER` of total raised against valuation for peers with both.
+- **Industry structure.** A Five Forces table in the form the contract names, when the lens runs.
+- **Economics.** Value per buyer unit, cost structure, capital intensity, and the denominator of every ratio. A `WATERFALL` for any bridge (revenue to operating result, reported to adjusted). A `MATRIX` for any return claim, with entry and exit assumptions stated.
+- **Strengths and weaknesses.** A SWOT section in the contract's form when the lens runs.
+- **Risks and reversal triggers.** Ranked risks with mechanism, financial consequence, horizon, mitigant, and the observable signal and threshold that would reverse the verdict. Record each red-team challenge as accepted, rejected with evidence, or unresolved, with the revision it forced. A `TIMELINE` figure for dated catalysts.
+- **Gaps and corrections.** Each missing, conflicting, summary-only, or corrected item with its status and what would close it.
+- **Sources.** One line per source with its read status.
+
+Example of a valuation history exhibit built from stored rounds:
+
+```exhibit
+{ "id": "valuation-history", "title": "Valuation rose 12x between the 2021 and 2026 rounds", "subtitle": "Post-money valuation by round date, USD, log scale",
+  "chart": { "type": "LINE", "valueFormat": "CURRENCY", "scale": "LOG",
+    "series": [ { "name": "Post-money", "point": [ { "label": "2021-03", "value": 450000000 }, { "label": "2023-06", "value": 1900000000 }, { "label": "2026-03", "value": 5400000000 } ] } ] },
+  "source": "aVenture funding records", "asOfDate": "2026-12",
+  "note": "Rounds only; a 2026-09 tender at a higher reference value is excluded and discussed in the text." }
+```
+
+## 5. Quality bar and finish gate
+
+- Every number carries currency, unit, period, as-of date, and a citation or basis tag. Funding is not revenue; an announcement is not a close; unknown is not zero.
+- Write plain nouns and measured facts. Each side heading states the paragraph's point.
+- Write for the reader, not about the research: say what is on record and what is not disclosed, and never narrate rows, hits, probes, searches, or "this run" in the body. State method once, in the gaps section.
+- A cited source is a public page: `https://aventure.vc/companies/<slug>`, filings, and primary pages, never an API endpoint.
+- Run `aventure research report pdf --input report.md --check` and clear every error and warning, or state in the report why a warning stands. Render with `--out report.pdf --entity-slug <slug>`, then read each page: exhibits sit beside their text, no label is cut off, no table breaks mid-row.
+- Return the Markdown file, the PDF, and the list of gaps.

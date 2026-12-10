@@ -61,3 +61,12 @@ Every report must dedicate rigorous analytical effort to breaking its own thesis
 5. **Execution / Regulatory / Key-Person Cliff:** Factory commissioning slippage, FDA/FAA/ITAR export restriction, cyber incident, or founder/sole-craftsman succession failure.
 
 Finish Stage 5 with an explicit **Red-Team Challenge Disposition** on the 3-5 toughest challenges (each recording `challengeId`, `affectedClaim`, `disposition: accepted | rejected_with_evidence | unresolved`, `revisionMade`, and `remainingDecisionImpact`) plus a **Falsification & Monitoring Table**: *Observable Signal -> Direction -> Threshold / Event -> Section/Thesis Reversal Consequence*. Do not invent a dissenting verdict when evidence refutes a challenge; conversely, whenever a challenge lands, explicitly revise the headline thesis or scope constraint rather than burying it in a caveat paragraph.
+
+---
+
+## 4. Where the reasoning lands in the report
+
+- The Falsification & Monitoring Table is the body of the risk section: one row per observable signal with its direction, threshold, and the verdict it would reverse.
+- Each Red-Team Challenge Disposition is a row of the same section; a challenge that landed also changes the verdict sentence or the affected figure, with the change stated.
+- Unknowns from Check B and the Evidence Hierarchy become rows of the gaps register with status `not disclosed`, `not found`, `conflicting`, `not applicable`, or summary only.
+- Evidence for a private company follows the ladder and read-status labels in `data-quality-and-evidence.md` in this folder; Tier 1 filings are replaced there by registries and the company's own primary pages.

@@ -1,99 +1,88 @@
-# Mandatory Exhibits & Dynamic Tables Reference
+# Dossier Exhibits
 
-Every institutional People Dossier must emit these structured Markdown exhibits as dynamic research outputs. Replace bracketed notes cleanly; never emit placeholder cells (`TBD`, `...`) or broken Markdown links (`?utm_source=...`). When a metric is unavailable in primary records, write `Not disclosed` or `Not verified` with the searched source.
+Each exhibit below is a titled table or a chart exhibit in the report contract (`company-research-report` skill, `references/tables-and-visuals.md`): a bold finding-sentence line above a Markdown table with a `Source:` line below, or a fenced `exhibit` block. Give each an id so the text can cite `{exhibit:<id>}`. A table holds at most eight columns; when an exhibit needs more, split it into two exhibits that each make one point. Write `Not disclosed` or `Not verified` with the searched source in any cell without a primary record; never leave a placeholder.
 
----
+## scorecard
 
-## `## 1. Investment Committee Decision Summary` + Exhibit E1: Diligence Scorecard & Risk Matrix
+Table. Columns: Dimension, Rating, Decisive evidence, Gating question. Rows: operating execution and scaling (Strong, Mixed, Watch, Unverified); tenure attribution (Strong, Shared, Inflated, Unverified); governance, control, and alignment (Strong, Watch, Adversarial); network interlocks and conflicts (Strong, Watch, Compromised); legal, regulatory, and integrity record (Clean, Watch, Adverse); key-person and bench depth (Deep, Thin, Fragile).
 
-| Diligence Dimension | Rating | Decisive Evidence Summary (with Source) | Key Diligence Gating Question |
-|---|---|---|---|
-| **Operating Execution & Scaling** | Strong / Mixed / Watch / Unverified | ... | ... |
-| **Tenure Attribution (Counterfactual)** | Strong / Shared / Inflated / Unverified | ... | ... |
-| **Governance, Control & Alignment** | Strong / Watch / Adversarial | ... | ... |
-| **Network Interlocks & Conflicts** | Strong / Watch / Compromised | ... | ... |
-| **Legal, Regulatory & Integrity Record** | Clean / Watch / Adverse | ... | ... |
-| **Key-Person & Bench Durability** | Deep / Thin / Fragile | ... | ... |
+## chronology and milestones
 
----
+Table `chronology`. Columns: Period (`YYYY-MM`), Organization, Verified title, Verification tier, Inherited baseline to exit or current outcome, Attribution (subject, co-founders, team, macro), Source. Seven columns.
 
-## `## 3.` Exhibit E2: Verified Career Chronology & Counterfactual Tenure Attribution
+Chart exhibit `milestones`: a `TIMELINE` figure of the dated events that changed the subject's position, each entry quoting its source verbatim. A whole dossier file, abbreviated to one section:
 
-| Period (`YYYY-MM`) | Organization | Exact Verified Title | Verification Tier | Inherited Baseline -> Exit / Current Outcome | Counterfactual Attribution (Subject vs Co-Founders / Team / Macro) | Primary Source |
-|---|---|---|---|---|---|---|
+````markdown
+```report
+{
+  "subjectType": "PERSON",
+  "title": "Jordan Ellis",
+  "subtitle": "Founder and chief executive, Northwind Robotics",
+  "asOfDate": "2026-12-10",
+  "executiveVerdict": "Ellis built Northwind from a pilot to a $1.9B valuation, but control terms are undisclosed and bind any minority position [1][2].",
+  "metric": [
+    { "label": "Tenure as CEO", "value": "7 years", "period": "2019-04 to date" },
+    { "label": "Capital raised under tenure", "value": "$412M", "note": "5 rounds" },
+    { "label": "Board seats held", "value": "3", "note": "2 private, 1 listed" }
+  ]
+}
+```
 
----
+## Key points
 
-## `## 4.` Exhibit E3-A: Operating Outcomes, Capital History & M&A Ledger
+- The chief executive role began in 2019-04 after the founder stepped down [1].
+- The Series C closed 41 months later with two new lead investors [2].
+- Voting rights and tender terms are not public; the dossier lists the request [3].
 
-Use archetype-appropriate metrics (`TPV`, `Revenue`, `GAAP GM%`, `FCF`, `SBC`, `DBNR`, `RPO`, `RAUM`, `Accounts`, `Form D Raises`, `Regional Parent Filings`, `SBA PPP`). Add a separate M&A / Investment Ledger sub-table whenever the subject executed 2+ material deals or angel-to-M&A transactions.
+## Career chronology
 
-## `## 4.` Exhibit E3-B: Sector-Peer Operating, TSR & Valuation Benchmark Table (MANDATORY)
+### Leadership change to Series C
+Ellis was named chief executive in 2019-04 [1] and the Series C closed in 2022-09 [2] ({exhibit:milestones}).
 
-Name 3–5 public or directly comparable peers with **exact reporting period/date** alongside the subject's anchor entity:
+```exhibit
+{ "id": "milestones", "title": "The Series C closed 41 months after the leadership change", "subtitle": "Dated milestones, 2019 to 2022",
+  "figure": { "type": "TIMELINE", "title": "Dated milestones",
+    "entry": [
+      { "label": "2019-04", "cell": [ { "excerpt": "Named chief executive after the founder stepped down", "citation": 1 } ] },
+      { "label": "2022-09", "cell": [ { "excerpt": "Closed a Series C led by two new investors", "citation": 2 } ] } ] },
+  "source": "Company releases", "asOfDate": "2026-12" }
+```
 
-| Company / Entity | Reporting Period | Scale Metric (Rev / TPV / RAUM) | Growth (YoY%) | Gross / Op / FCF Margin | Valuation Multiple / Fee Model | Key Governance / Compliance Contrast | Primary Source |
-|---|---|---|---|---|---|---|---|
+## Sources
 
-*(For Archetype C public companies, add 1-year / 3-year / 5-year Total Shareholder Return (TSR) vs Peer Median, S&P 500, and S&P 500 IT plus Form 4 10b5-1 sales ratio. For Archetype D SMBs without audited peers, show industry boutique consulting benchmark ranges for utilization, gross margin, and billable principal replacement cost paired with an explicit `Target: Not disclosed — VDR required` row.)*
+[1] Northwind Robotics, leadership announcement - https://example.com/leadership
+[2] Northwind Robotics, Series C announcement - https://example.com/series-c
+[3] Company disclosure request log - https://example.com/requests
+````
 
----
+## operating-record and peer-benchmark
 
-## `## 5.` Exhibit E4: Governance, Board Interlocks & Capital Alignment Matrix
+`operating-record`: a table of archetype-appropriate metrics with period and basis (total payment volume, revenue, gross margin, free cash flow, stock compensation, net revenue retention, remaining performance obligations, assets under management, accounts, Form D raises, regional parent filings, assistance-loan records). Add a second table, `ma-ledger`, when the subject led two or more material deals. Sourced yearly series become `COLUMN` charts.
 
-Map every board seat, non-profit fiduciary role, co-founder equity split, angel/VC overlap, exchange/listing conflict, co-director regulatory sanction, and related-party contract/lease (`DEF 14A` / `Form ADV Item 10` / `Form 990 Schedule L`):
+`peer-benchmark`: name three to five public or directly comparable peers with exact reporting periods beside the subject's anchor company. Columns: Company, Period, Scale, Growth, Margins, Valuation multiple or fee model, Governance contrast, Source (eight). When more columns are needed, split into `peer-scale` (Company, Period, Scale, Growth, Margins, Source) and `peer-valuation` (Company, Period, Valuation, Governance contrast, Source). For archetype C add 1, 3, and 5 year total shareholder return against the peer median and two indexes, and the share of insider sales made under a pre-set trading plan. For archetype D show boutique-consultancy ranges for utilization, gross margin, and replacement principal cost, with a row `Target: Not disclosed, data room required`. A `BAR` ranks peers on one shared measure.
 
-| Counterparty / Entity | Relationship & Role | Period / Round | Equity / Control / Financial Exposure | Governance, Bandwidth, or Related-Party Conflict Assessment | Primary Source |
-|---|---|---|---|---|---|
+## governance
 
----
+Table. Columns: Counterparty or entity, Relationship and role, Period or round, Equity, control, or financial exposure, Conflict assessment, Source. Rows cover every board seat, non-profit fiduciary role, co-founder equity split, investment overlap, exchange or listing conflict, co-director sanction, and related-party contract or lease. For a founder-CEO of a private company use the rows in `archetype-playbooks.md` §Private-company governance rows.
 
-## `## 6.` Exhibit E5-A: Adversarial Governance, Regulatory & Litigation Red-Flag Matrix
+## red-flags and negative-proof
 
-Include terminal docket disposition for every lawsuit (`complaint -> MTD -> stipulated dismissal / judgment / fine`):
+`red-flags`: Risk and venue or docket, Verified record and procedural status, Severity or exposure, Underwriting mitigant, Source. Trace each lawsuit from complaint through terminal disposition (dismissal, judgment, consent decree).
 
-| Risk Vector & Venue / Docket | Verified Primary Record & Current Procedural Status | Severity / Financial Exposure | Deal-Structure or IC Underwriting Mitigant | Primary Source |
-|---|---|---|---|---|
+`negative-proof`: every zero-hit check, excluded namesake, and access-limited registry lives here and nowhere else. Columns: Registry, Exact query and identifiers, Date checked, Outcome (hits, zero hits, or the access error returned), Reading. A zero-hit or access-limited row is not a clean record, and the Reading column says so. Row groups: SEC EDGAR (Form D, 4, DEF 14A, 10-K, 10-Q); adviser and broker registries; federal courts and regulators; state courts and attorneys general; state corporate registries and their public mirrors; tax, non-profit, domain, and code registries.
 
-## `## 6.` Exhibit E5-B: Standalone Negative-Proof Ledger (MANDATORY)
+## reconciliation
 
-Every zero-hit check, excluded namesake, and access-gated endpoint lives here cleanly separated from substantive red flags:
+Subject or field, Conflicting claims (source A and source B), Resolved value and why, Governing source. Include aVenture rows that disagree with the company's own announcement (a valuation, a date, a title) with both values shown.
 
-| Registry / Docket / Agency | Exact Query, CIK/CRD/Docket Scope & Homonyms Tested | Date Checked | HTTP / Access Outcome | Verified Negative Result (No Positive Inference Rule) |
-|---|---|---|---|---|
-| SEC EDGAR EFTS (`Form D / 4 / DEF 14A / 10-K / 10-Q / 10-12G`) | ... | `YYYY-MM-DD` | `HTTP 200` / ... | ... |
-| SEC IAPD API & FINRA BrokerCheck API | ... | `YYYY-MM-DD` | `HTTP 200` / ... | ... |
-| Federal Courts (`CourtListener` / `PACER`) & Regulators (`OCC`, `FTC`, `DOJ`, `CFPB`, `OFAC`, `FinCEN`) | ... | `YYYY-MM-DD` | ... | ... |
-| State Courts (`Trellis` / `UniCourt` / Chancery / Superior) & State AGs | ... | `YYYY-MM-DD` | ... | ... |
-| State SOS & Public SOS Mirrors (`BizProfile` / `OpenCorporates`) | ... | `YYYY-MM-DD` | ... | ... |
-| Tax / Non-Profit / Domain / Tech (`ProPublica 990 & PPP`, `Verisign RDAP`, `GitHub API`) | ... | `YYYY-MM-DD` | ... | ... |
+## hurdle
 
----
+Parameterized sensitivity, labeled as an equation and never as a projection. Archetype A: a `MATRIX` of return by entry and exit multiple (contract example), plus a minority-governance haircut table. Archetype B: breakeven by unit and runway, from disclosed pricing and capital only. Archetype C: turnout `F / (F + N*t)` for non-founder votes and a sensitivity of free cash flow after stock compensation. Archetype D: a `WATERFALL` from verified seller's discretionary earnings through replacement compensation, incremental overhead, and client attrition to transferable earnings, with a `MATRIX` over 100, 90, and 80 percent retention.
 
-## `## 7.` Exhibit E6-Reconcile: Cross-Source Discrepancy Log
+## triggers
 
-| Subject / Field | Conflicting Claims (Source A vs Source B) | Verified Ground Truth & Methodological Explanation | Governing Source |
-|---|---|---|---|
+Hypothesis, Current assessment, Confirming proof, Disconfirming trigger, Closing condition. Group the rows into equity conditions (audited revenue, cohort retention, a clean cap table) and control conditions (amended registrations, IP release, liability fence).
 
----
+## references
 
-## `## 8.` Exhibit E7-A & E7-B: Parameterized Hurdle Math, Evidence Triggers & Conditions Precedent (MANDATORY)
-
-### Exhibit E7-A: Parameterized Hurdle / Sensitivity Table
-*(Return-hurdle exit EV matrix for Archetype A; unit/breakeven sensitivity for Archetype B; activist turnout `F / (F + N*t)` & SBC-adjusted FCF sensitivity for Archetype C; `Transferable SDE Bridge` retention vs replacement-comp matrix for Archetype D. Label every assumption transparently as an equation input, never a real-world company projection.)*
-
-### Exhibit E7-B: Updateable Evidence Triggers & Dual-Gate Conditions Precedent
-
-| Gating Hypothesis / Underwriting Risk | Current Assessment | Confirming Proof (Upgrades Verdict / Terms) | Disconfirming Trigger (Walk-Away / Price Cut) | Closing Condition Precedent (Pre-Close / VDR Deliverable) |
-|---|---|---|---|---|
-
-*(Separate **Equity Underwriting Conditions** — e.g., audited GAAP net revenue, cohort retention, clean cap table — from **Fiduciary / Control Conditions** — e.g., Form ADV amendment curing exclusivity/marketing defects, IP/PIIA release, asset-purchase liability fence.)*
-
----
-
-## `## 9.` Exhibit E8: Off-List Reference-Check Diligence Matrix
-
-Quarantine **current insiders** (current CEO, CFO, sitting friendly directors, issuer GC) out of off-list reference rows unless paired explicitly against adversarial/departed external counterparties. Include 6–10 non-generic cohorts:
-
-| # | Off-List Counterparty Cohort (Named Where Public) | Empirical Hypothesis Under Test | Exact Diligence Probe Question | Disconfirming Answer ("Kill Signal") |
-|---|---|---|---|---|
+Number, Cohort (named where public), Hypothesis under test, Probe question, Disconfirming answer (kill signal). Six to ten non-generic cohorts; quarantine current insiders unless paired with departed or adverse counterparties.
