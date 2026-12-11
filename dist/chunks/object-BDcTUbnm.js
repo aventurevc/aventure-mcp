@@ -1,0 +1,1 @@
+import{Cn as e,Jn as t,Yn as n,Zt as r}from"./v4-CHVguhE2.js";var i=n({empty:r().optional(),sorted:r().optional(),unsorted:r().optional()}),a=n({offset:t().int().optional(),paged:r().optional(),pageNumber:e().optional(),pageSize:e().optional(),sort:i.optional(),unpaged:r().optional()});export{i as n,a as t};

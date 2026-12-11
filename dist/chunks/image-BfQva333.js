@@ -1,0 +1,1 @@
+import{Cn as e,Yn as t,Zt as n,qt as r,sr as i}from"./v4-CHVguhE2.js";var a=t({contentType:i(),height:e().min(1),path:i(),width:e().min(1)}),o=t({hasOwnLogo:n().nullish(),isMonogram:n(),logo:i().nullish(),logoSquare:i().nullish(),logoSquareHash:i().nullish(),logoSquareVariant:r(a).nullish(),logoVariant:r(a).nullish()});export{a as n,o as t};
