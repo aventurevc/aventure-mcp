@@ -1,6 +1,6 @@
 # Deterministic Fitness, Multiples, Exit Recency & Stage-Dilution Waterfall
 
-This reference specifies the exact deterministic equations behind `comparables-and-valuation` so every client surface (TypeScript calculator, ChatGPT code execution, or structured tables) produces identical, auditable numbers.
+This reference describes fitness weighting, multiples, exit recency, and the evidence needed to compare private valuation bases. The venture-round model owns round calculations; these methods do not claim workbook parity.
 
 ## 1. Four-Factor Fitness Scoring
 
@@ -40,7 +40,7 @@ Let `S` be the included subset and `W_S = sum_{i in S}(w_i)`:
    ```text
    harmonicMean = W_pos / sum_{i in S+}(w_i / x_i)
    ```
-   Use weighted harmonic mean as the primary valuation multiple because `EV/Revenue` is a ratio whose denominator (revenue) should weight the aggregate cleanly without letting one high-multiple outlier skew the implied valuation.
+   Lead with the fitness-weighted harmonic mean as a conservative descriptive benchmark alongside the arithmetic mean and median. Fitness weights express comparable similarity, not revenue weights; this statistic is not aggregate enterprise value divided by aggregate revenue and does not eliminate outlier effects.
 2. **Weighted Arithmetic Mean**:
    ```text
    arithmeticMean = sum_{i in S}(w_i * x_i) / W_S
@@ -71,32 +71,12 @@ rawExitWeight_i = fitness_i * recencyWeight_i
 
 Normalize `rawExitWeight_i` across active in-window exits to compute weighted average exit EV and weighted exit `EV/Revenue` (harmonic, arithmetic, and median).
 
-## 4. Four-Rung Private Valuation Waterfall & Stage-Dilution Plug-In Slot
+## 4. Private valuation evidence and round estimates
 
-Resolve each private peer in strict top-down priority order and tag the winning rung as `valuationBasis`:
+Keep each observation's date, currency, source, and basis. Disclosed enterprise value and revenue-multiple-inferred enterprise value are EV; priced-round post-money and secondary marks are equity observations; SAFE caps are financing terms, not post-money equity valuations. Compare and aggregate only like bases. Convert EV to equity only when the relevant dated debt, cash, and other adjustments are sourced; disclose the bridge. An unspecified reported valuation stays ambiguous, with both interpretations where supported.
 
-| Priority | `valuationBasis` | Formula | Required Inputs |
-|---|---|---|---|
-| 1 | `REPORTED_EV` | `reportedEvUsd` | Disclosed enterprise value or verified secondary mark `> 0` |
-| 2 | `LAST_ROUND_POST_MONEY` | `lastRoundPostMoneyUsd` | Disclosed priced-round post-money valuation `> 0` |
-| 3 | `STAGE_DILUTION_INFERRED` | `lastRoundAmountUsd / stageDilution[stage]` | Disclosed latest round size `> 0` and mapped `fundingStage` |
-| 4 | `REVENUE_MULTIPLE_INFERRED` | `revenueUsd * benchmarkEvToRevenue` | Dated revenue `> 0` and active weighted harmonic `EV/Revenue` `> 0` |
-| - | `UNAVAILABLE` | `null` | None of Rungs 1-4 available (report under Gaps) |
+For a priced-round calculation, independently verify the financing date, instrument, stage, geography, currency and primary equity proceeds; use whole original currency units. If primary proceeds are not disclosed, derive them only when the sources reconcile the full financing package and prove the residual is new cash paid for the priced equity tranche. Subtract debt, secondary sales, SAFEs, grants, and any other proceeds outside that tranche. Use an ownership fraction bought by that same cash. A gross amount, a partial breakdown, or terms that cross tranches do not establish primary proceeds. Preserve disclosed pre-money, post-money, equity sold, and complex terms; do not bridge unreliable terms. Unknown facts remain unknown.
 
-### Pluggable Stage-Based Equity-Issuance Dilution Slot
+Use the venture-round model for ownership calculations and supported screening estimates. For primary proceeds `P` and a verified fraction `s` of post-money equity sold, `post-money = P / s` and `pre-money = post-money - P`. When using an eligible benchmark instead, `P50 post-money = P / adjusted dilution`; subtract `P` from each post-money scenario to derive its pre-money counterpart. For an EV estimate from a suitable comparable multiple, `EV = dated revenue × EV/Revenue`. A multiple or a SAFE cap alone is not a company valuation.
 
-Rung 3 (`STAGE_DILUTION_INFERRED`) isolates stage dilution behind a single replaceable table so a dedicated stage-based equity-issuance dilution skill or dataset can drop in without modifying any other waterfall rung:
-
-| Stage Key | Default Median Equity Dilution Sold | Implied Post-Money Multiplier (`1 / dilution`) |
-|---|---|---|
-| `preSeed` | `0.15` (15%) | `6.67x` round size |
-| `seed` | `0.20` (20%) | `5.00x` round size |
-| `seriesA` | `0.20` (20%) | `5.00x` round size |
-| `seriesB` | `0.17` (17%) | `5.88x` round size |
-| `seriesC` | `0.14` (14%) | `7.14x` round size |
-| `growth` | `0.10` (10%) | `10.00x` round size |
-
-**Plug-in override contract**:
-- When a companion stage-dilution skill (or user onboarding preference) provides stage-specific, sector-adjusted, or vintage-adjusted equity-issuance dilution fractions in `(0, 1]`, substitute those values into the stage table before running Rung 3 and note the override source in Sources & Gaps.
-- If the user disables stage-dilution fallback in onboarding, skip Rung 3 and fall directly from `LAST_ROUND_POST_MONEY` to `REVENUE_MULTIPLE_INFERRED`.
-- Compute the fitness-weighted category average private valuation using only active peers with a non-null `impliedValuationUsd`, reporting both the count of valued peers and the breakdown by `valuationBasis`.
+The round model uses only medians published by the financing date, within the supported vintage and stage/size range. It selects an eligible geography and sector cohort and weights each vintage with an exponential half-life. U.S. and Bay Area coverage does not justify assuming a missing geography or extrapolating to other markets. For non-USD benchmark estimates provide a sourced USD-per-unit rate dated no later than the round and within seven days. Report the selected cohort, source vintages, P50 and uncertainty, and identify screening assumptions as unvalidated transaction-level coverage. If inputs or eligible benchmarks are missing, report the gap rather than inventing a stage median. SAFE caps remain separate even when a supported SAFE screening estimate is available.

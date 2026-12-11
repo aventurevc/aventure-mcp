@@ -35,5 +35,5 @@ Use structured form elicitation when the host client supports it; otherwise pres
 ## Confirmation & Handoff
 
 1. Echo the active preferences in one compact summary line (for example: `Lens: VC / Growth Equity | Currency: USD | Public Comps: On | Exits: On (3y->5y) | Stage Dilution: Default`).
-2. Carry these preferences forward across subsequent `aventure_read` and `aventure_help` analytical skill runs (`comparables-and-valuation`, `company-research-report`, `competitive-landscape`, `investment-memo`, `dataroom-financial-diligence`) until the user changes them.
+2. Carry these preferences forward across subsequent `research_company`, `open_research_workspace`, `aventure_read`, and `aventure_help` analytical skill runs (`comparables-and-valuation`, `company-research-report`, `competitive-landscape`, `investment-memo`, `dataroom-financial-diligence`) until the user changes them.
 3. Ask for the first target company, URL, or sector to analyze — or proceed immediately if the user already named one.

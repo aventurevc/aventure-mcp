@@ -1,22 +1,27 @@
 ---
 name: comparables-and-valuation
-description: "Builds an investment-banking-grade comparables and valuation analysis for a private or public company: product/buyer/GTM decomposition, parallel 3-lane discovery of private peers, public comps, and 3-to-5-year exits, 4-factor fitness scoring, harmonic/arithmetic/median multiples, and a 4-rung valuation waterfall with ChatGPT surface output."
+description: "Builds comparable-company and precedent-exit valuation analysis for private or public companies, distinguishing enterprise value, equity observations, and financing terms."
 metadata:
   title: Comparables and Valuation
 ---
 
 # Comparables and Valuation
 
-Build a disciplined comparable-company and precedent-exit valuation for a target company in ChatGPT, Claude, or the `aventure` CLI. The workflow replaces naive `"<company> competitors"` searches with offering-level decomposition, three parallel discovery lanes, deterministic fitness-weighted multiples, and a transparent valuation waterfall.
+## Why this skill is loaded
 
-Load the companion reference before scoring peers or computing multiples:
-- `references/stage-dilution-waterfall.md` - deterministic equations for 4-factor fitness weights, weighted harmonic/arithmetic/median multiples, 3y-to-5y exit recency decay, the 4-rung valuation waterfall, and the plug-in slot for stage-based equity-issuance dilution tables.
+**The problem.** A valuation comparison can mix incompatible enterprise values, equity marks, and financing terms, or infer a round from an unsupported gross funding figure. Mid-task, look first at the work done: where does the problem show, and what produced it?
+
+**The goal.** A sourced comparison that separates valuation bases and identifies the inputs and limitations of every estimate. Check the dated evidence and calculations before presenting it. Done means that result, not these steps performed.
+
+**Always binding.** Keep enterprise value, equity observations, and SAFE caps distinct; use independently verified primary priced-round terms for round estimates (Phase 3 and `references/stage-dilution-waterfall.md` §4). These and every prohibition, stop condition, and proof requirement below bind whatever route you take. The steps are the default procedure for reaching the goal: skip only a read or check whose result cannot change what you do next, run every step that writes state or comes before an irreversible action as written, and when a step or tool falls short, say why and take another permitted route. Never route around a guard's refusal.
+
+Load `references/stage-dilution-waterfall.md` before scoring peers or computing multiples.
 
 ## Inputs
 
 - Subject: an aVenture URL, domain, or company name (URL wins when both appear).
 - Investor lens (optional): `VC / Growth Equity` (default) or `M&A / PE Buyout`.
-- Custom fitness weights or stage dilution overrides (optional): defaults apply when omitted.
+- Custom fitness weights (optional): defaults apply when omitted.
 - Reporting currency (optional): defaults to USD.
 
 ## Phase 1: Offerings, Target Buyer, GTM & Monetization Decomposition
@@ -48,12 +53,13 @@ Dispatch all three discovery lanes concurrently in one turn so private peers, pu
 - Run concurrent `searchWeb` (or host web search) using category, buyer-job, and architecture queries rather than `"<company> competitors"` alone, surfacing newly funded startups and category alternatives absent from static competitor lists.
 
 ### Lane C: Public Peers & Precedent Exits (3y -> 5y Window)
-- **Public peers**: call `searchEntities` with `"typeOwnership": ["Public"]` plus the decomposed `"semanticQuery"`. Supplement with current filings or market data via web search for enterprise value, LTM/NTM revenue, EBITDA, and YoY revenue growth.
+- **Public peers**: call `searchEntities` with `"typeOwnership": ["Public"]` plus the decomposed `"semanticQuery"` to identify and verify candidates. Defer financial figures until the snapshot is available.
 - **Precedent M&A and IPO exits**: call `searchEntities` with `"operatingStatus": ["Acquired", "Acquired Subsidiary", "Closed (Acquihire)"]` plus `"semanticQuery"` for M&A exits, and `"typeOwnership": ["Public"]` with `"fundraiseActivity": { "round": ["IPO"] }` for recent listings, alongside `listEntityAcquisitions` on strategic acquirers and web search for disclosed transaction values.
 - **Recency window rule**: start strictly with exits announced or completed in the last **3 years**. Expand to **5 years** ONLY when fewer than **5** usable disclosed exits exist in the 3-year window, and always weight recency highest (`references/stage-dilution-waterfall.md` §3).
 
 ### Financial, Valuation & Media Hydration
-- Hydrate known peer IDs first with `lookupEntityBatch` (`POST /v1/entities/lookup-batch`), then fan out in bounded parallel batches (concurrency 6) across `listEntityValuations`, `listEntityFundraiseRounds`, `listEntityAcquisitions`, `listEntityResearchDetails`, and `getEntityRevenueEstimate` only for omitted or truncated fields.
+- Look up `getEntityComparablesSnapshot` through `aventure_help`. When available, call it through `aventure_read` with the subject and verified peer UUIDs in `entityId`, up to 25 per request. Use its valuation, funding, exit, and multiples data first. If the operation is unavailable or refused, continue with evidence already collected and report the missing figures. A missing tool is not permission to switch to individual reads.
+- For the public subject and peers returned by the snapshot, supplement only figures that are missing or do not meet the required period or evidence standard. Use the relevant valuation, funding, acquisition, research detail, or revenue operation, or current filings and market data, with no more than six requests in flight. Leave an undated estimate out when the analysis needs dated, reported revenue. Never re-query a record omitted by the snapshot or switch paths after an authorization, entitlement, or service error.
 - Fetch product and company screenshots for the subject and top peers with an unfiltered first-page `listContent` call (`ownerEntityId`, `page: 0`) so product views show real screenshots (and automatically trigger async screenshot capture whenever fewer than three usable screenshots exist).
 
 ## Phase 3: Deterministic Fitness Scoring, Multiples & Valuation Waterfall
@@ -61,23 +67,18 @@ Dispatch all three discovery lanes concurrently in one turn so private peers, pu
 Never eyeball averages or blend incompatible bases. Apply the deterministic rules in `references/stage-dilution-waterfall.md`:
 
 1. **4-Factor Fitness Scoring**: score each candidate in `[0, 1]` on `productOverlap` (`0.35`), `buyerOverlap` (`0.30`), `gtmOverlap` (`0.20`), and `scaleProximity` (`0.15`), or apply user-supplied weight overrides. Normalize weights across active included comps (`w_i = score_i / sum`).
-2. **Weighted Public Multiples**: compute and display ALL THREE statistics — **fitness-weighted harmonic mean**, **fitness-weighted arithmetic mean**, and **fitness-weighted median** — for `EV/Revenue` (`P/S`), `EV/EBITDA`, and `YoY Revenue Growth`. Lead valuation benchmarking with the **weighted harmonic mean** (which prevents high-multiple outliers from inflating implied value). Exclude non-positive multiples cleanly from `EV/Revenue` and `EV/EBITDA` (for example, negative EBITDA) and skip non-positive growth rates in harmonic mean while reporting `includedCount` and `excludedCount`.
-3. **Recency-Weighted Exits**: multiply each active exit's fitness score by its recency band (`0-1y: 1.00`, `1-2y: 0.75`, `2-3y: 0.55`, `3-5y fallback: 0.30`). Report whether the `3y` or `5y` window was used, along with fitness-and-recency weighted average exit EV and EV/Revenue.
-4. **4-Rung Private Valuation Waterfall**: resolve every private peer (and the subject when unpriced) in strict priority order:
-   1. `REPORTED_EV` — disclosed enterprise value or secondary mark.
-   2. `LAST_ROUND_POST_MONEY` — disclosed priced-round post-money valuation.
-   3. `STAGE_DILUTION_INFERRED` — latest round amount divided by the pluggable stage-median equity dilution fraction (`references/stage-dilution-waterfall.md` §4).
-   4. `REVENUE_MULTIPLE_INFERRED` — peer revenue multiplied by the active fitness-weighted harmonic `EV/Revenue` benchmark.
-   Tag every row with its exact `valuationBasis` and compute the fitness-weighted category average valuation across valued private peers.
+2. **Weighted Public Multiples**: display the fitness-weighted harmonic mean, arithmetic mean, and median for `EV/Revenue`, `EV/EBITDA`, and YoY revenue growth. Fitness weights measure similarity, not revenue; the harmonic mean is not an aggregate revenue-weighted ratio. Exclude non-positive valuation multiples, and exclude non-positive growth only from its harmonic mean; report inclusion and exclusion counts.
+3. **Recency-Weighted Exits**: multiply each active exit's fitness score by its recency band (`0-1y: 1.00`, `1-2y: 0.75`, `2-3y: 0.55`, `3-5y fallback: 0.30`). Report the window used and separate exit EV from equity transaction values.
+4. **Private valuation evidence**: distinguish reported or revenue-multiple-inferred EV, secondary and priced-round equity observations, and SAFE caps. Apply `references/stage-dilution-waterfall.md` §4 to independently verified primary priced-round terms and dated benchmark inputs. A snapshot's gross amount alone cannot establish primary proceeds. Aggregate only observations with compatible bases and label each estimate, source, date, and gap.
 
 ## Phase 4: ChatGPT Surface Output Contract
 
-Keep the main thread scannable and place full schedules in structured tabs (or matching Markdown sections when rendering plain text):
+Keep the main thread scannable. Render valuation schedules in the workspace only if it shows a date and a basis for each value, keeps enterprise and equity values separate, and withholds estimates without verified inputs. Otherwise use Markdown tables for those schedules and omit unsupported figures from the verdict.
 
-1. **Inline KPI Strip (Chat Thread)**: at most 4-5 compact figures — implied valuation range, fitness-weighted harmonic `EV/Revenue` (with arithmetic and median noted), active peer counts (private / public / exits), exit window (`3y` or `5y`), and dominant `valuationBasis`. Follow with a 3-to-5-sentence valuation verdict citing the spread between public multiples, precedent exits, and private peer marks.
+1. **Inline KPI Strip (Chat Thread)**: at most 4-5 compact figures — a range on a stated basis, fitness-weighted harmonic `EV/Revenue` (with arithmetic and median noted), active peer counts (private / public / exits), and the exit window (`3y` or `5y`). Follow with a 3-to-5-sentence verdict distinguishing public EV multiples, exit EV, equity marks, and SAFE caps.
 2. **Interactive Embedded Workspace (`ui://aventure/comparables-workspace`) & Structured Tabs**:
    - Lead with visual facts in a low-density-feeling surface: populate `subject`, `privatePeer` (with verified logo URLs), `publicComp`, `exitComp`, `timeSeries` (dated revenue, valuation, funding, and headcount series for inline charts), and `productMedia` (captured screenshots from `listContent` with captions and source links).
-   - **Private Peers (Top 10)**: logo strip + ranked table by fitness score with stage, last round amount/date, revenue (dated), implied EV, `valuationBasis`, and click-to-inspect peer drawer.
+   - **Private Peers (Top 10)**: logo strip + ranked table by fitness score with stage, last round amount/date, dated revenue, valuation and its explicit basis, and click-to-inspect peer drawer.
    - **Public Comps**: interactive fitness-weight controls (`productOverlap`, `buyerOverlap`, `gtmOverlap`, `scaleProximity`), per-peer include/exclude toggles, EV, LTM/NTM revenue, EBITDA, `EV/Revenue`, `EV/EBITDA`, YoY growth, and the live harmonic / arithmetic / median summary bar.
    - **Exits (3y -> 5y)**: M&A and IPO deals with date (announcement vs. completion labeled), acquirer, exit EV, `EV/Revenue`, recency band, fitness score, and an explicit callout when auto-expanded to 5 years.
    - **Products & Sources/Gaps**: visual screenshot gallery with zoom preview, plus every cited aVenture record and external filing/article URL with as-of dates, excluded negative-EBITDA or non-positive multiples with counts, and undisclosed figures listed explicitly under Gaps.
@@ -87,4 +88,4 @@ Keep the main thread scannable and place full schedules in structured tabs (or m
 - Open with `"As of YYYY-MM-DD."` Every currency figure carries unit, period, and as-of date.
 - Source ladder: regulatory filings and official investor-relations releases first; company primary pages second; established dated financial reporting third; labeled estimates fourth. Never cite search-results pages.
 - Keep announcement and completion dates separate; never turn an undisclosed figure into zero.
-- Never fabricate revenue, EBITDA, valuation, or exit prices; if all four waterfall rungs lack data, tag the peer `UNAVAILABLE` and record the missing figure in Gaps.
+- Never fabricate revenue, EBITDA, valuation, or exit prices; when no supported value is available, record the missing figure in Gaps.
