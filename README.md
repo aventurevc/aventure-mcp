@@ -32,14 +32,16 @@ then `/mcp`, select `aventure`, and sign in.
 
 ## Free vs. Paid
 
-- Free account: 25 company and 25 person profile reads a month, and 5
-  plain-English searches and 20 name lookups a day.
+- Free account: limited monthly profile reads and a daily allowance of
+  plain-English searches and name lookups.
   [Create an account](https://aventure.vc/sign-up).
-- AI Plus, $49/mo: plain-English questions in the API, CLI, and MCP server,
-  including competitor and investor-activity questions, with no daily cap;
-  500 company and 500 person profile reads, and 30 company and 30 person
-  research requests a month.
+- AI Plus: plain-English questions in the API, CLI, and MCP server, including
+  competitor and investor-activity questions, with no daily cap, and higher
+  monthly profile read and research allowances.
   [Get AI Plus](https://aventure.vc/pricing).
+
+Current prices and allowances are on the
+[pricing page](https://aventure.vc/pricing).
 
 ## MCP, CLI, or Researchly?
 
@@ -67,8 +69,7 @@ then `/mcp`, select `aventure`, and sign in.
 
 Profile views, web searches, and research requests count toward your plan's monthly
 allowance. When one runs out, the answer says which limit you reached and how to
-upgrade. Ask your assistant to list aVenture plans with monthly and annual
-prices. You can also manage your plan in
+upgrade. Ask your assistant to list the current aVenture plans and prices. You can also manage your plan in
 [subscription settings](https://aventure.vc/settings/subscription).
 
 ## Advanced: Run the Server Locally
