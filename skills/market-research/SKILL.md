@@ -56,6 +56,8 @@ The report's first line is "As of YYYY-MM-DD." Then:
 7. Gaps: each figure the report needed and could not establish.
 8. Before sending, reread the report and move every sentence or table cell that states a number, date, role, customer, or ownership fact without a link in that same sentence or cell into Gaps. A figure computed from the market-sizing tables cites that table instead of a page.
 
+With a shell, write the report as the Markdown report file in the `company-research-report` skill, `references/tables-and-visuals.md`, checked and rendered to PDF with `aventure research report pdf`: the date goes in the `report` block's `asOfDate` instead of the first line, the sizing tables become titled exhibits, and a figure computed from one cites that exhibit and carries `[Derived]`. Without a shell, keep the first line above and follow that skill's no-shell hand-off.
+
 ## Evidence Rules
 
 - A search-results page or a listing page (a topic, tag, stream, or index page) is never a source; open the article and cite it.
