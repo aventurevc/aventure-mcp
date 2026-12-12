@@ -40,7 +40,7 @@ Let `S` be the included subset and `W_S = sum_{i in S}(w_i)`:
    ```text
    harmonicMean = W_pos / sum_{i in S+}(w_i / x_i)
    ```
-   Lead with the fitness-weighted harmonic mean as a conservative descriptive benchmark alongside the arithmetic mean and median. Fitness weights express comparable similarity, not revenue weights; this statistic is not aggregate enterprise value divided by aggregate revenue and does not eliminate outlier effects.
+   Lead with the fitness-weighted harmonic mean as a conservative descriptive benchmark alongside the arithmetic mean and median. Fitness weights express comparable similarity, not revenue weights; this statistic is not aggregate enterprise value divided by aggregate revenue and does not eliminate outlier effects. Publish one scoring table in the report with each peer's factor scores, the factor weights, any exit recency weight, and the normalized weight each metric used, and point every weighted result to it.
 2. **Weighted Arithmetic Mean**:
    ```text
    arithmeticMean = sum_{i in S}(w_i * x_i) / W_S
