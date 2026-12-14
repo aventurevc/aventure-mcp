@@ -213,10 +213,12 @@ tr.focused{background:var(--accent-soft)}
 .modal-backdrop{position:fixed;inset:0;background:rgba(12,14,18,.52);display:flex;align-items:center;justify-content:center;padding:max(16px,var(--safe-top,0px)) max(16px,var(--safe-right,0px)) max(120px,var(--safe-bottom)) max(16px,var(--safe-left,0px));z-index:50;border:none;margin:0;width:100%;height:100dvh;max-width:none;max-height:none}
 .modal-card{width:min(440px,100%);min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 56px rgba(0,0,0,.28)}
 :is(.peer-drawer,.modal-card,#draft-question) button{min-height:44px;padding:8px 14px}
-#draft-question{width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:16px;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;overscroll-behavior:contain}
+#view-question{min-height:44px;margin-bottom:10px}
+#draft-question{--top:var(--safe-top,0px);--end:calc(100dvh - var(--safe-bottom));inset-block:var(--top) calc(100dvh - var(--end));width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(var(--end) - var(--top) - 24px);padding:16px;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;overscroll-behavior:contain}
+:root[data-display-mode="fullscreen"] #draft-question{--end:min(calc(100dvh - var(--safe-bottom)),var(--composer-top,calc(100dvh - 120px)))}
 #draft-question::backdrop{background:rgba(12,14,18,.52)}
 #draft-label{font-size:.9375rem;font-weight:600}
-#draft-text{display:block;width:100%;min-width:0;field-sizing:content;max-height:55dvh;resize:none;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);padding:10px;border:1px solid var(--border-strong);border-radius:8px}
+#draft-text{display:block;width:100%;min-width:0;field-sizing:content;max-height:clamp(44px,calc(var(--end) - var(--top) - 120px),55dvh);resize:none;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);padding:10px;border:1px solid var(--border-strong);border-radius:8px}
 #draft-text:focus{outline:2px solid var(--accent);outline-offset:1px}
 .peer-drawer .btn-row a.entity-name{display:inline-flex;align-items:center;min-height:44px}
 .peer-drawer{container-type:inline-size}
@@ -286,6 +288,7 @@ td[data-label]:not([data-peer-valuation])::before{content:attr(data-label) " "}
   <span class="subtitle" id="sync-status" role="status"></span>
 </nav>
 <div id="workspace-view">
+<button type="button" id="view-question" aria-haspopup="dialog" hidden>View question</button>
 <div class="chip-row cohort-choices panel-only" id="cohort-choices" role="group" aria-label="Comparable group" hidden></div>
 <section class="card panel-only" id="table-panel" data-primitive="RankedCompTable" aria-label="Ranked comparables table" hidden>
   <div class="card-title" id="comparison-heading"></div>
@@ -1843,7 +1846,12 @@ ${lb(W)}
   }
   function postRpc(method, params, outcome) {
     const id = state.rpcId++;
-    if (outcome) { pendingReply.set(id, { ...outcome, ticket: ++statusTicket }); setTimeout(() => pendingReply.delete(id), 30000); }
+    if (outcome) {
+      const action = { ...outcome, id, ticket: ++statusTicket };
+      if (outcome.question) draftRequest = action;
+      pendingReply.set(id, action);
+      setTimeout(() => finishReply(id), 30000);
+    }
     window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, state.hostOrigin || "*");
     return id;
   }
@@ -1918,16 +1926,48 @@ ${lb(W)}
   }
   const question = byId("draft-question");
   const draftText = byId("draft-text");
+  const viewQuestion = byId("view-question");
+  let draftRequest = null;
   draftText.addEventListener("focus", () => draftText.select());
-  function showQuestion(text) {
+  viewQuestion.addEventListener("click", () => { if (draftText.textContent && !question.open) question.showModal(); });
+  question.addEventListener("close", () => {
+    // A redraw can detach the opener. Escape can fire close before the field loses focus.
+    const focused = document.activeElement;
+    if (question.open || (focused !== document.body && !question.contains(focused))) return;
+    if (state.displayMode === "inline") byId("open-workspace-btn").focus();
+    else focusControl("tab-bar", "data-tab", state.activeView);
+  });
+  function retireQuestion() {
+    if (draftRequest?.ticket === shownTicket) setStatus("", shownTicket);
+    if (draftRequest) pendingReply.delete(draftRequest.id);
+    draftRequest = null;
+    if (question.open) question.close();
+    draftText.textContent = "";
+    viewQuestion.setAttribute("hidden", "");
+  }
+  function keepQuestion(text, open) {
     draftText.textContent = text;
-    if (!question.open) question.showModal();
+    viewQuestion.removeAttribute("hidden");
+    if (open && !question.open) question.showModal();
+    notifySizeChanged();
+  }
+  function finishReply(id, reply) {
+    const outcome = pendingReply.get(id);
+    if (!outcome) return;
+    pendingReply.delete(id);
+    if (!reply && !outcome.question) return;
+    const failed = reply?.error || !reply?.result || reply.result.isError;
+    const status = !reply ? "Draft not confirmed" : failed ? outcome.failed : outcome.done;
+    setStatus(status, outcome.ticket);
+    // Sync has a separate result. Do not steal focus when it supersedes the draft status.
+    if (failed && outcome.question) keepQuestion(outcome.question, reply && outcome.ticket === statusTicket);
   }
   function draftFollowUp(text, name) {
+    retireQuestion();
     // Without the host extension, ui/message can post immediately instead of preparing a draft.
     if (!state.hostCapabilities.experimental?.["openai/message"]) {
       setStatus("");
-      showQuestion(text);
+      keepQuestion(text, true);
       return;
     }
     postRpc("ui/message", {
@@ -1952,8 +1992,7 @@ ${lb(W)}
   }
   function resetSubject() {
     pendingReply.clear();
-    if (question.open) question.close();
-    draftText.textContent = "";
+    retireQuestion();
     setStatus("");
     state.subject = emptySubject;
     for (const group of COMP_GROUP) state.rows[group] = [];
@@ -2002,7 +2041,9 @@ ${lb(W)}
       for (const key of ["name", "slug", "category", "stage"]) if (typeof nextSubject[key] === "string") state.subject[key] = nextSubject[key];
       for (const [amount, date] of [["revenueMillions", "revenueAsOfDate"], ["ebitdaMillions", "ebitdaAsOfDate"], ["lastValuationMillions", "latestValuationDate"]]) if (amount in nextSubject) Object.assign(state.subject, { [amount]: toFiniteNumber(nextSubject[amount]), [date]: typeof nextSubject[date] === "string" ? nextSubject[date] : undefined });
     }
+    const priorRevision = state.subjectRevision;
     const releasedRows = loadPeerRows(source);
+    if (state.subjectRevision !== priorRevision) retireQuestion();
     const parsedSeries = normalizeTimeSeries(source.timeSeries);
     if (parsedSeries !== null) { state.timeSeries = parsedSeries; state.activePointIdx = null; }
     if (Array.isArray(source.fundraisingRound)) {
@@ -2141,6 +2182,11 @@ ${lb(W)}
       const inset = ctx.safeAreaInsets?.[edge];
       if (typeof inset === "number" && Number.isFinite(inset)) document.documentElement.style.setProperty("--safe-" + edge, Math.max(0, Math.round(inset)) + "px");
     }
+    const covers = ctx["openai/occludingRects"];
+    if (Array.isArray(covers)) {
+      const top = covers.reduce((y, rect) => Number.isFinite(rect?.y) && rect.y > 0 && rect.width > 0 && rect.height > 0 ? Math.min(y, rect.y) : y, Infinity);
+      document.documentElement.style.setProperty("--composer-top", Number.isFinite(top) ? top + "px" : "100dvh");
+    }
     applyDisplayMode(ctx.displayMode);
     if (state.pendingDisplay && state.availableDisplayModes?.includes("fullscreen") === false) settleDisplay(false, "Full screen unavailable");
   }
@@ -2176,14 +2222,7 @@ ${lb(W)}
       receiveRevaluation(msg);
       return;
     }
-    const outcome = !msg.method && pendingReply.get(msg.id);
-    if (outcome) {
-      pendingReply.delete(msg.id);
-      const failed = msg.error || !msg.result || msg.result.isError;
-      setStatus(failed ? outcome.failed : outcome.done, outcome.ticket);
-      if (failed && outcome.question && outcome.ticket === statusTicket) showQuestion(outcome.question);
-      return;
-    }
+    if (!msg.method && ("result" in msg || "error" in msg)) return finishReply(msg.id, msg);
     if (msg.method === "ui/notifications/host-context-changed") applyHostContext(msg.params);
     if (msg.method === "ui/notifications/tool-result") applyToolResult(msg.params);
   });
