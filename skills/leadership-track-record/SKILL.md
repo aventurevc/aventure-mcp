@@ -1,6 +1,6 @@
 ---
 name: leadership-track-record
-description: "Use only when asked for a track record of a founder, executive, or investor: a verified, dated role history, outcomes during each tenure with careful attribution, board seats and investments, public record matters, and unverified claims flagged. For a full single-person investment-banking diligence dossier, load person-investment-dossier."
+description: "Use only when asked for a track record of a founder, executive, or investor: a verified, dated role history, outcomes during each tenure with careful attribution, board seats and investments, public record matters, and unverified claims flagged. For a full single-person diligence dossier, use `person-investment-dossier` instead."
 metadata:
   title: Track record
 ---
@@ -15,9 +15,9 @@ The deliverable is a verified account of a person's professional record, so a re
 - Role or decision it informs (optional): weight the analysis toward evidence that bears on it.
 - Context (optional): facts or constraints the reader supplied.
 
-Apply the optional inputs and the context through every step; the defaults below apply only where they are absent. Facts the user supplies are claims to verify.
+Apply the optional inputs and the context through every step; the defaults below apply only where they are absent.
 
-For a deep single-person investment-banking diligence dossier (requiring executive scorecards, archetype-specific playbooks, adversarial governance red-teaming, dynamic analytical exhibits, and targeted off-list reference questions), load `person-investment-dossier` and its references alongside this skill. Before research, load `aventure-cookbook` and apply Analyze Business Implications (`aventure-cookbook` §9) within this framework. Keep this report's evidence and output rules.
+For a full single-person diligence dossier (executive scorecards, archetype playbooks, adversarial governance checks, exhibits, and off-list reference questions), use `person-investment-dossier` instead of this skill. Before research, load `aventure-cookbook` and apply Analyze Business Implications (`aventure-cookbook` §9) within this framework.
 
 ## 1. Pin the Person
 
@@ -25,9 +25,9 @@ For a deep single-person investment-banking diligence dossier (requiring executi
    - Known `aventure.vc/people/<slug>` or external profile URL: call `getPersonLookup` (`aventure_read`), then `getPerson` (`pathParams.personId`) when an id is returned.
    - Read-only name lookup: call `searchPeople` or `searchNaturalPeople` to compare identity disambiguators before reading detail.
    - Pull full sub-resources in parallel before any web search: `getPersonGraph`, `getPersonInvestorActivity`, `listPersonEntityAssociations` (unfiltered by current status), `listPersonInvestments`, `listPersonUrls`, `listPersonAddresses`, `listPersonBlogPosts`, `listPersonRepositories`, `listPersonUniqueIds`, and `listNews` (`query: {"owner.personId": "<personId>"}`).
-   - Make these reads before any web search. Without an aVenture tool, follow Surfaces and Setup: connect CLI/MCP/API and sign in (`aventure` §1 step 2). When no matched record results, establish identity from organizations' own pages and filings, say so in the report, and never invent record contents.
+   - Make these reads before any web search. Without an aVenture tool, follow Surfaces and Setup (`aventure` §1 step 2). When no matched record results, establish identity from organizations' own pages and filings, say so in the report, and never invent record contents.
 2. Disambiguate before collecting. Keep a source only when it matches the person's organization, role, and period, through a linked profile or an identifier where one exists. A name or a photograph alone does not establish identity.
-3. When two people fit, stop and report both candidates with the fact that separates them.
+3. When two people fit, stop and report both candidates with the fact that separates them (`aventure-cookbook` §1).
 
 ## 2. Build the Role History
 
@@ -50,7 +50,7 @@ For each role: organization, title, start and end dates, and the source. Prefer 
 
 ## 5. Write the Report
 
-The report's first line is "As of YYYY-MM-DD." Then include dynamic structured Markdown tables tailored to available evidence:
+Date the report per `aventure-cookbook` §10 Write the Report. Then include Markdown tables tailored to the available evidence:
 
 1. **Answer**: three to six sentences on the person's verified record, attribution balance, governance posture, and primary gating risk as it bears on the reader's decision.
 2. **Role history & tenure attribution table**: organization, title, dates, verification tier, inherited baseline vs tenure outcome, counterfactual attribution note, source.
@@ -59,24 +59,11 @@ The report's first line is "As of YYYY-MM-DD." Then include dynamic structured M
 5. **Public record matters & negative-proof coverage table**: proceedings found plus exact registries searched with zero-hit dates.
 6. **Unverified claims & discrepancies**: performance claims, date/title mismatches, or self-reported-only roles.
 7. **Gaps & off-list reference-check probes**: what could not be established plus specific counterparty reference questions that test the remaining open hypotheses.
-8. Before sending, reread the report and move every sentence or table cell that states a number, date, role, customer, or ownership fact without a link or verified aVenture structured-record attribution (`aVenture record <slug>, read YYYY-MM-DD`) in that same sentence or cell into Gaps.
 
 ## Evidence Rules
 
-- A search-results page or a listing page (a topic, tag, stream, or index page) is never a source; open the article and cite it.
-- Source ladder: filings and court or regulator records; then organizations' own pages and announcements; then dated reporting from established outlets; then the person's own profiles, labeled as self-reported. Cite filings from the regulator (such as `sec.gov`) or the issuer's investor-relations page, and the company's own letters, never a data aggregator or a social-media repost of them.
-- For an authenticated aVenture structured record with no supporting public URL attached to that field, state the provider, record slug, read date, recorded metric, and coverage in the same sentence or cell; never invent a URL.
-- Read every cited source and cite it at the claim it directly supports. Syndicated or copied reporting is one source, not corroboration.
-- State the report's as-of date. Resolve conflicting sources by scope and date, and say how.
-- Distinguish not disclosed, not found in the sources searched, not applicable, and conflicting.
-- When the research budget runs out, write the report from what is established and list the rest under Gaps; never infer a missing figure.
+Apply `aventure-cookbook` §11 Evidence Rules. Also: for an authenticated aVenture structured record with no supporting public URL on that field, state the provider, record slug, read date, recorded metric, and coverage in the same sentence or cell, and never invent a URL.
 
 ## Writing Rules
 
-- Every sentence or table cell that states a number, date, role, customer, or ownership fact links to the page you read for it (or carries explicit authenticated-record attribution). A claim you cannot cite moves to Gaps.
-- A numeric threshold or target appears only with a cited benchmark; otherwise name the metric without a number.
-- State each finding once; do not repeat tables in prose.
-- Each sentence states a fact, a date, a number, or a judgment tied to evidence.
-- Characterize conduct by what the record shows, not by adjectives.
-- Never write: "visionary", "seasoned", "proven leader", "serial entrepreneur" without the count, "passionate", "robust", "game-changer", "unlock", "delve", "it's worth noting", "in conclusion", "elite", "unmatched", "iconic", "immense", "massive", "dramatically", "deep-pocketed", "industry benchmark", "dominant", "powerhouse", "aggressively", "superior", "top-tier", "stronghold", or a closing summary that repeats the answer; state the measure instead. Use "leverage" only in its financial sense.
-- State uncertainty once, at the claim it affects, with its cause.
+Write the report under `aventure-cookbook` §10 Write the Report. Domain bans: "visionary", "seasoned", "proven leader", "passionate", and "serial entrepreneur" without the count. Characterize conduct by what the record shows.

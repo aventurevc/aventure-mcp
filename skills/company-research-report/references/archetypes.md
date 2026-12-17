@@ -1,6 +1,6 @@
 # Company Archetype Tailoring Matrix
 
-Analysis fails when a seed-stage AI startup, a $15B public defense contractor, a $500M venture-backed industrial manufacturer, and a 119-year-old bootstrapped marine engineering firm are forced through identical templates. Identify the primary archetype in Stage 3, set the report block's `archetype` field, and apply its analytical focus, headline metrics, comparable set, and valuation or diligence lens.
+A seed-stage startup, a large listed company, a venture-backed manufacturer, and a decades-old family firm need different templates. Identify the primary archetype in Stage 3, set the report block's `archetype` field, and apply its analytical focus, headline metrics, comparable set, and valuation or diligence lens.
 
 ---
 

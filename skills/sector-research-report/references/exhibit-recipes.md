@@ -6,14 +6,14 @@ Each recipe says which saved read it comes from, how to compute it, and the exhi
 
 - **From:** the `fundraiseRound` arrays in the saved search files, replaced by the complete `entities fundraise-rounds list` read for every company whose array holds 20 rounds, the most a search returns.
 - **Compute:** keep equity rows only; take the year from the announcement date; convert to one currency; sum by year. Write a second exhibit for rounds per year, because two measures need two exhibits. State disclosed-amount counts: a round without an amount counts in rounds, not in dollars.
-- **Note:** "Computed from 25 aVenture company records read 2026-12-10; 4 rows excluded (see exclusion table); coverage 61% of the publisher's tally."
+- **Note:** "25 of 31 companies; 4 rows excluded (see exclusion table); coverage 61% of the publisher's tally."
 
 ```exhibit
 { "id": "capital-by-year", "title": "Capital raised doubled in 2025 and doubled again in 2026", "subtitle": "Equity raised per year by companies in the set, USD",
   "chart": { "type": "COLUMN", "valueFormat": "CURRENCY",
     "series": [ { "name": "Raised", "point": [ { "label": "2023", "value": 420000000 }, { "label": "2024", "value": 510000000 }, { "label": "2025", "value": 1100000000 }, { "label": "2026", "value": 2300000000 } ] } ] },
   "source": "aVenture funding records for the 25 companies in the set", "asOfDate": "2026-12",
-  "note": "Computed from the company records; the 2026 value covers rounds announced through 2026-12-10. Four non-equity rows are excluded." }
+  "note": "25 of 31 companies; the 2026 value covers rounds announced through 2026-12-10. Four non-equity rows are excluded." }
 ```
 
 ## Stage mix

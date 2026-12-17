@@ -1,42 +1,58 @@
 ---
 name: unit-economics-and-pricing
-description: "Deep company unit-economics and pricing strategy diligence: revenue unit, gross margin structure, cost incidence, capital intensity, pricing architecture against named rivals, and sensitivity levers."
+description: "Use only when asked for a company's unit economics or pricing strategy: the revenue unit, gross margin structure, cost incidence, capital intensity, pricing architecture against named rivals, and sensitivity levers."
 metadata:
   title: Unit Economics and Pricing
 ---
 
 # Unit Economics and Pricing
 
-Evaluate how a company captures value per defined customer, seat, unit, contract, or transaction, what it costs to deliver and retain that unit, and how its commercial pricing compares directly with named alternatives.
+The deliverable shows how a company captures value per defined customer, seat, unit, contract, or transaction, what it costs to deliver and retain that unit, and how its pricing compares with named alternatives.
 
-Load `aventure` and `aventure-cookbook` first. Read existing stored analysis via `getEntityLookup` (`format: "json"`), `listEntityResearchDetails`, and `getEntityResearch`, and inspect live pricing, documentation, terms, and public filings (`lookupSecCompany` when listed) before drawing conclusions. When primary seller dataroom exports (membership/POS/billing rosters, published rate sheets, bank statements, and staff/coach schedules) are available for a private operating business, load `dataroom-financial-diligence` (specifically `references/pnl-and-revenue-reconciliation.md`) to triangulate bottoms-up realized revenue, gross-to-net merchant fees, and labor utilization.
+## Inputs
 
-## 1. Define the Economic Unit & Cost Incidence
+- The subject: an aVenture URL or a name. The URL wins when both appear.
+- Context (optional): the reader's decision and any facts the reader supplied. Facts the user supplies are claims to verify.
+
+Before research, load the `aventure` and `aventure-cookbook` skills and apply Analyze Business Implications (`aventure-cookbook` §9). Read stored analysis with `getEntityLookup` (`format: "json"`), `listEntityResearchDetails`, and `getEntityResearch`, and inspect live pricing, documentation, terms, and public filings (`lookupSecCompany` when listed) before drawing conclusions. When primary seller dataroom exports (membership, point-of-sale, or billing rosters, published rate sheets, bank statements, and staff or coach schedules) are available for a private operating business, load `dataroom-financial-diligence` (specifically `references/pnl-and-revenue-reconciliation.md`) to triangulate bottoms-up realized revenue, gross-to-net merchant fees, and labor utilization.
+
+## 1. Define the Economic Unit and Cost Incidence
 
 Establish these four primitives before calculating or inferring any ratio:
-1. **Billing & Recognition Unit:** Seat/month, % take rate on GMV, $/kWh or $/unit manufactured, annual platform license + implementation fee, or time-and-materials engineering contract. Keep bookings, ARR run-rate, GMV, and GAAP recognized revenue strictly separate.
-2. **Who Pays vs. Who Uses:** Procurement buyer vs. daily operator; enterprise minimum commitments, volume tiering, multi-year escalators, and self-serve vs. sales-assisted friction.
-3. **Variable Cost Incidence:** Hosting/compute/LLM inference per query, raw materials/copper/batteries/BOM yield, field installation labor, implementation subsidies, and payment/channel take rates.
-4. **Capital Intensity & Working Capital:** Distinguish asset-light software from factory capex, inventory cycles, milestone-billed defense manufacturing, and hardware leasing balance-sheet exposure. Never treat equity fundraising rounds as operating profitability or capital efficiency.
+1. Billing and recognition unit: seat per month, percentage take rate on GMV, dollars per kWh or per unit manufactured, annual platform license plus implementation fee, or a time-and-materials contract. Keep bookings, ARR run-rate, GMV, and GAAP recognized revenue separate.
+2. Who pays and who uses: the procurement buyer and the daily operator; enterprise minimum commitments, volume tiering, multi-year escalators, and self-serve against sales-assisted friction.
+3. Variable cost incidence: hosting, compute, or model inference per query; raw materials and bill-of-materials yield; field installation labor; implementation subsidies; payment and channel take rates.
+4. Capital intensity and working capital: asset-light software against factory capex, inventory cycles, milestone-billed manufacturing, and hardware-leasing balance-sheet exposure. An equity fundraising round is financing, and it shows neither operating profitability nor capital efficiency.
 
-## 2. Competitive Pricing & Value-Capture Matrix
+## 2. Competitive Pricing and Value-Capture Matrix
 
-Build a clean Markdown comparison table covering the subject alongside 2-5 direct rivals serving the same buyer job:
-`| Vendor | Entry Tier & Price | Billing Unit / Escalator | Minimum Commitment / Contract | Free Tier / Trial | Hidden Implementation / Switching Costs | Source |`
+Build a Markdown comparison table covering the subject and two to five direct rivals serving the same buyer job:
+`| Vendor | Entry tier and price | Billing unit and escalator | Minimum commitment and contract | Free tier or trial | Hidden implementation and switching costs | Source |`
 
-Where private companies gate pricing behind "Contact Sales", state `Not disclosed (sales-quoted)` explicitly and cite any disclosed ACV proxies, public procurement awards, or review-documented contract bands — never invent SaaS ARPU or gross margin percentages.
+Where a private company gates pricing behind "Contact Sales", write `Not disclosed (sales-quoted)` and cite any disclosed ACV proxies, public procurement awards, or review-documented contract bands. ARPU and gross margin percentages come from sources, so a figure without one stays unknown.
 
-## 3. Sensitivity & Margin-Trap Red-Team
+## 3. Sensitivity and Margin Stress Tests
 
-1. **Gross Margin Trap Test:** Does scaling customer usage increase human onboarding, custom engineering, physical scrap rate, or third-party AI/cloud API cost proportionally with revenue?
-2. **Discount & Churn Pressure:** What evidence exists of multi-year price locks, volume rebating, buyer concentration, or negative net dollar retention risks?
-3. **Operating Leverage Inflection:** What concrete utilization, yield, automation, or self-serve mix threshold shifts contribution margin materially positive (or negative)?
+1. Gross margin: does scaling customer usage raise human onboarding, custom engineering, physical scrap rate, or third-party AI and cloud API cost in proportion to revenue?
+2. Discount and churn pressure: what evidence exists of multi-year price locks, volume rebating, buyer concentration, or negative net dollar retention?
+3. Operating leverage: which utilization, yield, automation, or self-serve mix threshold moves contribution margin materially up or down?
 
-## 4. Deliverable Outline
+## 4. Write the Report
 
-1. **As-Of Date & Executive Unit-Economics Summary** (economic mechanism, margin structure, binding bottleneck)
-2. **Economic Unit & Cost Structure Table** (`Component | Observed Figure / Basis | Fixed vs. Variable | Margin Impact | Source`)
-3. **Commercial Pricing Architecture & Peer Pricing Matrix**
-4. **Retention, Payback, Capital Intensity & Scaling Flow** (include a `FLOW` or `COMPARISON` figure per `company-research-report`)
-5. **Margin Stress Tests & Disclosure Gaps** (`not disclosed` vs. `estimated` explicitly labeled)
-6. **Verified Sources `[1]..[N]`**
+Date the report as `aventure-cookbook` §10 directs. Then:
+
+1. Answer: three to five sentences on the economic mechanism, the margin structure, and the binding bottleneck.
+2. Economic unit and cost structure table: `| Component | Observed figure or basis | Fixed or variable | Margin impact | Source |`
+3. Commercial pricing architecture and the peer pricing matrix.
+4. Retention, payback, capital intensity, and scaling, as a Markdown comparison table or a dated timeline.
+5. Margin stress tests.
+6. What would change this view: the dated signals that would move a margin or pricing judgment.
+7. Gaps: `not disclosed` and `estimated` figures, labeled apart.
+
+## Evidence Rules
+
+- Apply `aventure-cookbook` §11 Evidence Rules.
+
+## Writing Rules
+
+- Write the report under `aventure-cookbook` §10 Write the Report.

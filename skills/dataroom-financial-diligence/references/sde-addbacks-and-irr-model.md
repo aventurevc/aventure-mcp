@@ -51,7 +51,7 @@ Give every seller-claimed add-back one `verification` value. The model credits a
 | Plus: Owner W-2 Salary & Employer Payroll Tax | $48,000 | $52,000 | `verified` | Gusto W-3 / 941 registers [6] |
 | Plus: Personal Auto & Health Insurance Paid via LLC | $14,400 | $14,400 | `verified` | Bank statements & policy bills [1][7] |
 | Plus: One-Time HVAC Compressor Replacement (2025) | $4,250 | $0 | `verified` | Vendor invoice (non-recurring) [7] |
-| Less: Replacement Labor (10 Owner Classes/Wk, Semi-Absentee) | -$26,200 | -$26,200 | `verified` (QoE) | Coach schedule ($45/class * 52 * 1.12) [5] |
+| Less: Replacement Labor (10 Owner Classes/Wk, classes only) | -$26,200 | -$26,200 | `verified` (QoE) | Coach schedule ($45/class * 52 * 1.12) [5] |
 | **Baseline SDE (Without Pro-Forma Cuts)** | **$199,200** | **$210,200** | **Underwriting Base** | **Multiple applied here** |
 | Plus: Pro-Forma Cut - Eliminate Outside Accountant | +$4,000 | +$4,000 | Buyer Action | Bank CPA invoices ($333/mo) [1][7] |
 | Plus: Pro-Forma Cut - Consolidate Redundant SaaS & Card Rate | +$5,400 | +$5,400 | Buyer Action | Software invoices + Stripe quote [1][7] |

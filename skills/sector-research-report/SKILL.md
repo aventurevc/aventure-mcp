@@ -21,7 +21,7 @@ The search defines the company set and returns each company's dated figures (`re
 
 ## 2. What aVenture supports
 
-Per company, aVenture holds rounds, one stored valuation, headcount points, and investors per round. It has no sector aggregate: no operation lists rounds across companies by date, sums dollars by year, or ranks investors. Compute per-year funding, stage mix, and investor participation from the per-company reads with a script or spreadsheet over saved files, and note on each exhibit "computed from N aVenture company records read on <date>; set coverage <share>". Through hosted MCP without a shell, a large read is cut at a size cap and a total over a cut read looks complete but is not. Read each company's rounds and investors with `format: "json"` in pages small enough to be returned whole (`query.size` and `query.page`, pages counting from 0), check every response for `truncated: true` or a `truncation.omitted` list before adding it to a total (`aventure` §5), and state on the exhibit how many company records were read out of how many matched. Total with the host's code tool when it has one; with neither a shell nor a code tool, total small sets inline with the working shown, and report any figure that cannot be totaled from complete reads as not computed. The recipes are in `references/exhibit-recipes.md`.
+Per company, aVenture holds rounds, one stored valuation, headcount points, and investors per round. It has no sector aggregate: no operation lists rounds across companies by date, sums dollars by year, or ranks investors. Compute per-year funding, stage mix, and investor participation from the per-company reads with a script or spreadsheet over saved files, and note on each exhibit the count and coverage ("N of M companies; coverage <share>"). Through hosted MCP without a shell, a large read is cut at a size cap and a total over a cut read looks complete but is not. Read each company's rounds and investors with `format: "json"` in pages small enough to be returned whole (`query.size` and `query.page`, pages counting from 0), check every response for `truncated: true` or a `truncation.omitted` list before adding it to a total (`aventure` §5), and state on the exhibit how many company records were read out of how many matched. Total with the host's code tool when it has one; with neither a shell nor a code tool, total small sets inline with the working shown, and report any figure that cannot be totaled from complete reads as not computed. The recipes are in `references/exhibit-recipes.md`.
 
 ## 3. Data quality
 
@@ -49,7 +49,7 @@ Build a bottom-up estimate with `market-sizing` only when buyer counts and price
 Sections are not numbered; exhibit forms are the contract's. Recipes for each exhibit are in `references/exhibit-recipes.md`.
 
 - **Report block and Key points.** The verdict states the sector's size, capital, concentration, and binding constraint with the main condition. Metrics: companies in set, capital in the window, measured spend with period, and the top-five share of capital.
-- **Sector definition and inclusion rule.** The boundary sentence, a table of in, out, and adjacent with reasons, and the coverage statement.
+- **Sector definition and inclusion rule.** The boundary sentence and a table of in, out, and adjacent with reasons.
 - **Capital flows.** `COLUMN` of equity raised by year; a second `COLUMN` of rounds per year; `SEGMENT` of the window's capital by stage; a table of the largest rounds.
 - **Who leads.** `BAR` of companies ranked by total raised with the largest named in `emphasis`; a comparable table (Company, Headquarters, Founded, Total raised, Latest round, Valuation with date, Headcount with date, Source).
 - **Investor map.** A table of the most active investors by companies backed and rounds led in the window, and a table of investor types.
@@ -63,7 +63,7 @@ Sections are not numbered; exhibit forms are the contract's. Recipes for each ex
 ## 6. Quality bar and finish gate
 
 - Every exhibit's title states its finding, its subtitle names measure, unit, and period, and its note says how it was computed and what it excludes.
-- Write for the reader, not about the research: say what is on record and what is not disclosed, and never narrate rows, hits, probes, searches, or "this run" in the body. State method once, in the gaps section.
-- Numbers carry currency, unit, period, and as-of date. Funding is not revenue; an announced forecast is not a measurement; unknown is not zero.
+- Write the report under `aventure-cookbook` §10 Write the Report and apply `aventure-cookbook` §11 Evidence Rules. State method once, in the gaps section; the coverage statement lives there only, and exhibit notes carry counts only.
+- Funding is not revenue, and an announced forecast is not a measurement.
 - With a shell, clear every `--check` error and warning or state why a warning stands, render with `aventure research report pdf`, read each page, and return the Markdown file, the PDF, and the gaps.
 - Without a shell (ChatGPT / hosted MCP), verify every table, chart, citation, and basis tag against Section 6 of `company-research-report/references/tables-and-visuals.md`, return the complete report and gaps directly, and note in the hand-off that local PDF rendering was not run there.

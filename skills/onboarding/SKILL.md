@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: "First-run onboarding skill for the aVenture ChatGPT Plugin (extensions.com.openai.onboardingSkill): captures investor lens, default currency, public-comp and 3-to-5-year exit toggles, and stage-dilution fallback preferences in one structured turn."
+description: "First-run onboarding skill for the aVenture ChatGPT Plugin (extensions.com.openai.onboardingSkill): captures the investor lens and default reporting currency in one structured turn."
 metadata:
   title: Onboarding
 ---
@@ -17,23 +17,16 @@ Capture the user's default analytical preferences on first run (or when asked to
 
 ## One-Turn Preference Capture
 
-Use structured form elicitation when the host client supports it; otherwise present one compact message listing the four choices with defaults highlighted so the user can accept all defaults with a single `"defaults"` reply or override specific items:
+Use structured form elicitation when the host client supports it; otherwise present one compact message listing the two choices with defaults highlighted so the user can accept both defaults with a single `"defaults"` reply or override either:
 
 1. **Investor lens**
-   - `VC / Growth Equity` *(default)* — prioritizes `EV/Revenue`, YoY growth, private peer fitness, and stage-dilution valuation inference.
-   - `M&A / PE Buyout` — prioritizes `EV/EBITDA`, cash-flow / SDE quality of earnings, and precedent M&A exit multiples.
+   - `VC / Growth Equity` *(default)*: prioritizes `EV/Revenue`, YoY growth, and private peer fitness.
+   - `M&A / PE Buyout`: prioritizes `EV/EBITDA`, cash-flow and SDE quality of earnings, and precedent M&A exit multiples.
 2. **Default reporting currency**
-   - `USD` *(default)*, `EUR`, `GBP`, or any ISO 4217 code (all figures remain labeled with currency and as-of date).
-3. **Comparables & exit scope toggles**
-   - Public comparables: `On` *(default)* / `Off`
-   - Precedent exits (`3y` window, auto-expanding to `5y` only when fewer than 5 usable exits exist): `On` *(default)* / `Off`
-4. **Private valuation stage-dilution fallback**
-   - `Default stage-median dilution table` *(default)* — infers undisclosed post-money valuations from latest round size when reported EV and post-money are absent (`comparables-and-valuation`).
-   - `Revenue-multiple only` — skips stage-dilution inference and falls directly to weighted `EV/Revenue`.
-   - `Custom stage table` — lets the user specify custom equity dilution fractions in `(0, 1]` by stage (`preSeed`, `seed`, `seriesA`, `seriesB`, `seriesC`, `growth`; convert percentages such as `20%` to `0.20`).
+   - `USD` *(default)*, `EUR`, `GBP`, or any ISO 4217 code. Every figure stays labeled with currency and as-of date.
 
 ## Confirmation & Handoff
 
-1. Echo the active preferences in one compact summary line (for example: `Lens: VC / Growth Equity | Currency: USD | Public Comps: On | Exits: On (3y->5y) | Stage Dilution: Default`).
-2. Carry these preferences forward when you open a profile with `research_company`, compare companies with `aventure_workspace`, use `open_research_workspace` on Desktop, or run analytical skills through `aventure_read` and `aventure_help` (`comparables-and-valuation`, `company-research-report`, `competitive-landscape`, `investment-memo`, `dataroom-financial-diligence`) until the user changes them.
-3. Ask for the first target company, URL, or sector to analyze — or proceed immediately if the user already named one.
+1. Echo only the values the user changed, in one line (for example: `Lens: M&A / PE Buyout | Currency: EUR`); with no change, say the defaults apply.
+2. Keep the lens and currency for the session, until the user changes them. Never pass either as a tool argument: no tool takes them as a top-level setting. The lens decides which multiples and evidence `comparables-and-valuation` leads with, in the analytical skills (`comparables-and-valuation`, `company-research-report`, `competitive-landscape`, `investment-memo`, `dataroom-financial-diligence`) loaded through `aventure_help`. The currency is the presentation currency for converted figures in what you write after `research_company`, `aventure_workspace`, `open_research_workspace`, or `aventure_read` return, labeled with the conversion date.
+3. Ask for the first target company, URL, or sector to analyze, or proceed immediately if the user already named one.

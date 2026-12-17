@@ -7,13 +7,7 @@ metadata:
 
 # Comparables and Valuation
 
-## Why this skill is loaded
-
-**The problem.** A valuation comparison can mix incompatible enterprise values, equity marks, and financing terms, or infer a round from an unsupported gross funding figure. Mid-task, look first at the work done: where does the problem show, and what produced it?
-
-**The goal.** A sourced comparison that separates valuation bases and identifies the inputs and limitations of every estimate. Check the dated evidence and calculations before presenting it. Done means that result, not these steps performed.
-
-**Always binding.** Keep enterprise value, equity observations, and SAFE caps distinct; use independently verified primary priced-round terms for round estimates (Phase 3 and `references/stage-dilution-waterfall.md` §4). These and every prohibition, stop condition, and proof requirement below bind whatever route you take. The steps are the default procedure for reaching the goal: skip only a read or check whose result cannot change what you do next, run every step that writes state or comes before an irreversible action as written, and when a step or tool falls short, say why and take another permitted route. Never route around a guard's refusal.
+Keep enterprise value, equity observations, and SAFE caps on separate bases; compute round estimates only from independently verified primary proceeds (Phase 3 and `references/stage-dilution-waterfall.md` §4). Check the dated evidence and calculations before presenting the comparison.
 
 Load `references/stage-dilution-waterfall.md` before scoring peers or computing multiples.
 
@@ -22,7 +16,8 @@ Load `references/stage-dilution-waterfall.md` before scoring peers or computing 
 - Subject: an aVenture URL, domain, or company name (URL wins when both appear).
 - Investor lens (optional): `VC / Growth Equity` (default) or `M&A / PE Buyout`.
 - Custom fitness weights (optional): defaults apply when omitted.
-- Reporting currency (optional): defaults to USD.
+- Reporting currency (optional): defaults to USD. It is the presentation currency for converted figures, labeled with the conversion date and never passed as a tool argument; keep each source figure in its original currency.
+- The investor lens is not a tool argument: it decides which multiples and evidence lead (`VC / Growth Equity`: `EV/Revenue`, growth, private peer fitness; `M&A / PE Buyout`: `EV/EBITDA`, cash-flow quality, precedent exit multiples).
 
 ## Phase 1: Offerings, Target Buyer, GTM & Monetization Decomposition
 
@@ -84,9 +79,6 @@ Keep the main thread scannable. Render valuation schedules in the workspace only
    - **Exits (3y -> 5y)**: M&A and IPO deals with date (announcement vs. completion labeled), acquirer, exit EV, `EV/Revenue`, recency band, fitness score, and an explicit callout when auto-expanded to 5 years.
    - **Products & Sources/Gaps**: visual screenshot gallery with zoom preview, plus every cited aVenture record and external filing/article URL with as-of dates, excluded negative-EBITDA or non-positive multiples with counts, and undisclosed figures listed explicitly under Gaps.
 
-## Evidence & Writing Rules
+## Evidence and Writing
 
-- Open with `"As of YYYY-MM-DD."` Every currency figure carries unit, period, and as-of date.
-- Source ladder: regulatory filings and official investor-relations releases first; company primary pages second; established dated financial reporting third; labeled estimates fourth. Never cite search-results pages.
-- Keep announcement and completion dates separate; never turn an undisclosed figure into zero.
-- Never fabricate revenue, EBITDA, valuation, or exit prices; when no supported value is available, record the missing figure in Gaps.
+Date the answer per `aventure-cookbook` §10 Write the Report, write it under that section, and apply `aventure-cookbook` §11 Evidence Rules. Also: never fabricate revenue, EBITDA, valuation, or exit prices; when no supported value is available, record the missing figure in Gaps.

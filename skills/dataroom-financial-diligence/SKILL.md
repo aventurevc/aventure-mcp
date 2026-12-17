@@ -7,7 +7,7 @@ metadata:
 
 # Data Room Financial Diligence
 
-Produce an acquisition diligence, Quality of Earnings (QoE), and levered IRR report from a seller or broker data room (Google Drive folder, local directory, or virtual data room) in Amp, ChatGPT (connected via `https://mcp.aventure.vc/mcp`), Claude, or the `aventure` CLI. The method applies to any operating business, small or lower-middle-market buyout (service businesses, fitness studios, clinics, trades, B2B services, retail, or small industrials).
+Produce an acquisition diligence, quality of earnings (QoE), and levered IRR report from a seller or broker data room (Google Drive folder, local directory, or virtual data room) in Amp, ChatGPT (connected via `https://mcp.aventure.vc/mcp`), Claude, or the `aventure` CLI. The method applies to any operating business, small or lower-middle-market buyout (service businesses, fitness studios, clinics, trades, B2B services, retail, or small industrials).
 
 The deliverable is one Markdown report file in the format defined by `company-research-report/references/tables-and-visuals.md`, printed to a PDF. That file also owns the exhibit formats, the check, the render, and the page review. The financial model writes most of the file; you add the judgment it cannot make.
 
@@ -68,4 +68,4 @@ Lay the report file out in this order so an investment committee, search-fund in
 
 - Keep Markdown tables to eight columns or fewer, with plain figures: currency (`$124,500`), percentage (`14.2%`), multiple (`3.0x`), and date (`YYYY-MM`). Report formatting, exhibit fields, and the rules the renderer applies are in `company-research-report/references/tables-and-visuals.md`.
 - Use plain ASCII hyphens (`-`) for numeric ranges and punctuation, and keep normal business and financial terms in plain text (backticks only for CLI commands, flags, and enum labels).
-- Avoid filler adjectives ("strong cash flows", "attractive margins", "solid upside"); state exact dollar amounts, variance percentages, DSCR coverage ratios, and the named data room source.
+- Write the report under `aventure-cookbook` §10 Write the Report and apply `aventure-cookbook` §11 Evidence Rules. State exact dollar amounts, variance percentages, DSCR coverage ratios, and the named data room source.

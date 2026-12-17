@@ -27,7 +27,7 @@ Before research, load the `aventure-cookbook` skill and apply Analyze Business I
 
 ## 2. Build the Funding Cohort from aVenture
 
-1. Define the cohort by product, buyer, geography, and financing stage before selecting deals. Use the aventure skill's entity discovery operations to find comparable companies, including named alternatives. Analyze economically different sub-sectors separately.
+1. Define the cohort by product, buyer, geography, and financing stage before selecting deals. Use the `aventure` skill's entity discovery operations to find comparable companies, including named alternatives. Analyze economically different sub-sectors separately.
 2. Read their rounds with `listEntityFundraiseRounds` and round participants with `listEntityFundraiseInvestorJoins`; both key on the company that raised, never the investor. Use `listEntityInvestors` for a company's backers and `listEntityInvestments` for an investor's portfolio. These are aVenture's own structured funding and investor records, not web-search substitutes.
 3. Record each round's company, stage, date, amount, currency, valuation when disclosed, lead, participants, and source. Deduplicate announcements, extensions, and successive closes; state whether an extension is part of one round or a separate financing. Separate equity, debt, grants, and secondary transactions.
 4. Choose a recent observation window and a comparable prior window; state exact dates and date basis. Compare equal durations and seasonally comparable periods. Identify incomplete periods and reporting lag before interpreting a decline.
@@ -49,7 +49,7 @@ Explain whether the evidence supports a more accessible, more selective, or unre
 
 ## 5. Write the Report
 
-The report's first line is "As of YYYY-MM-DD." Then:
+Date the report as `aventure-cookbook` §10 directs. Then:
 
 1. Answer: three to five sentences on capital availability in the defined cohort and the implication for the subject's next raise.
 2. Cohort boundary, date basis, comparison windows, and aVenture coverage.
@@ -59,24 +59,16 @@ The report's first line is "As of YYYY-MM-DD." Then:
 6. The subject against named alternatives: next-raise conditions, suitable investor mandates, and milestones.
 7. What would change this view: dated deployment, valuation, exit, and company signals.
 8. Gaps: undisclosed terms, missing records, reporting lag, and limits on inference.
-9. Before sending, reread the report and move every sentence or table cell that states a number, date, role, customer, or ownership fact without a link in that same sentence or cell into Gaps.
 
 ## Evidence Rules
-
+- Apply `aventure-cookbook` §11 Evidence Rules.
 - Use aVenture funding and investor records first, citing the record and its source where available. For gaps, prefer company and investor announcements, regulatory filings, exchange disclosures, and dated independent reporting; label data-provider estimates by publisher.
-- A search-results page or a listing page (a topic, tag, stream, or index page) is never a source; open the article and cite it. Read every cited source. Syndicated reporting is one source, not corroboration.
 - Label the population as the observed aVenture cohort unless completeness is established. Record filters, missing disclosures, and external additions; do not equate database counts with the whole market.
 - Align stage, geography, currency, period, instrument, and valuation basis. Show any currency conversion's rate and date; otherwise keep currencies separate.
-- Keep announcement dates, financing closes, and completed exits apart. Resolve conflicts by source, scope, and date, and say how. Label estimates, interested-party claims, and your own inferences.
-- Distinguish not disclosed, not found in the sources searched, not applicable, and conflicting. Never turn an unknown into zero, investor retreat, or financing failure.
-- When the research budget runs out, write from what is established and list the rest under Gaps; never infer a missing figure.
+- Keep announcement dates, financing closes, and completed exits apart. Resolve conflicts by source, scope, and date, and say how.
+- A missing amount is unknown, never zero. A deal not observed does not show an investor retreat or a financing failure.
 
 ## Writing Rules
-
-- Every sentence or table cell that states a number, date, role, customer, or ownership fact links to the record or page you read for it. A claim you cannot cite moves to Gaps.
-- A numeric threshold or target appears only with a cited benchmark; otherwise name the metric without a number.
-- Keep the prose under 2,000 words unless the request asks for more; tables do not count toward it. State each finding once; do not repeat a table in prose.
-- Each sentence states a fact, a number, a comparison, or a judgment tied to evidence.
-- Never write "hot sector", "dry powder" as proof of available funding, "well-positioned", "poised to raise", "deep-pocketed", "robust", or a closing summary that repeats the answer; state the measure instead. Use "leverage" only in its financial sense.
-- Numbers carry currency, unit, period, and an as-of date. Round only after computing.
-- State uncertainty once, at the claim it affects, with its cause.
+- Write the report under `aventure-cookbook` §10 Write the Report.
+- Give "hot sector", "well-positioned", and "poised to raise" a measure. Report disclosed undeployed capital separately from fund size, and show deployment from dated deals; fund size alone never establishes capital available to invest.
+- Round only after computing.

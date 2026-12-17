@@ -1,45 +1,39 @@
 ---
 name: investment-memo
-description: "Institutional investment committee (IC) memo workflow for private or public companies: falsifiable thesis, proprietary aVenture data audit, valuation/return framing, bear-case red-team, key milestones, and decision-complete tables."
+description: "Use only when asked for an investment memo: a falsifiable investment thesis on a private or public company, its data audit, valuation and return framing, a bear-case red-team, and decision-ready tables. For a general company research report, use company-research-report."
 metadata:
   title: Investment Memo
 ---
 
 # Investment Memo
 
-Produce an Investment Committee (IC) memorandum on a private startup, growth equity candidate, small-business acquisition, or public equity. Drive the investigation with multi-step chain-of-thought reasoning over aVenture structured JSON (`format: "json"` in MCP, `--data` in CLI) plus primary sources, and challenge every bullish premise with an adversarial bear case.
+The deliverable is an investment committee memorandum on a private startup, growth equity candidate, small-business acquisition, or public equity. It uses the same Markdown report file, archetypes, evidence tiers, and PDF rendering as `company-research-report`; it differs in having a falsifiable thesis, a what-must-be-true table, and a pre-mortem. Read `aventure` and `aventure-cookbook` first for authentication and identity. From `company-research-report`, load only `company-research-report/references/tables-and-visuals.md` (report file, exhibits, PDF rendering) and `company-research-report/references/archetypes.md` (archetype classification, evidence tiers, valuation lens).
 
-Load `company-research-report` and `aventure-cookbook` first for authentication, archetype classification, evidence tiers, and PDF generation.
+Drive the investigation from aVenture structured JSON (`format: "json"` in MCP, `--data` in CLI) plus primary sources, and test every bullish premise against a bear case. Date the memo per `aventure-cookbook` §10 Write the Report; its page one also names the archetype and capital profile.
 
-## 1. Thesis Architecture
+## 1. Thesis
 
-Open on page 1 with the exact date (`As of YYYY-MM-DD`), Archetype, Capital Profile, and a crisp **Falsifiable IC Thesis** following this causal grammar:
-`<Company> can <specific economic outcome over stated horizon> because <evidenced unit/moat mechanism>, provided <binding milestone/condition>; <named rival, concentration, or structural failure mode> is what breaks it.`
+The verdict is the conclusion and its main condition (`company-research-report/references/tables-and-visuals.md` §1). Write it as one causal sentence: what economic outcome the company can reach over a stated horizon, the evidenced mechanism, the binding condition, and the named rival or failure mode that breaks it. Key points add evidence the verdict does not state. "What must be true" lists each condition once; the risk section holds each condition's reversal signal and does not restate it.
 
-Follow immediately with an **Executive Scorecard Table**:
-`| Metric / Criterion | Observed Evidence | Implication for Thesis | Confidence / Basis | Source |`
+## 2. Diligence Protocol
 
-## 2. Multi-Step Diligence Protocol
-
-1. **Identity & Capital Stack Audit:** Resolve via `getEntityLookup` (`format: "json"`). Pull `listEntityFundraiseRounds`, `listEntityInvestors`, `listEntityPersonAssociations`, `listEntityResearchDetails`, and `listNews`. For public issuers, call `lookupSecCompany`. Reconcile every equity round, debt facility, grant, and preference-stack overhang; track lead investor conviction and follow-on participation across rounds.
-2. **Product-Buyer-Economics Causal Chain:** Answer: What budget line pays for this? What measurable ROI or compliance requirement forces adoption vs. staying on status quo? Distinguish announced pilots, design partnerships, and LOIs from committed recurring or unit-margin revenue.
-3. **Competitive Moat Stress Test:** Pull `listEntitySimilarEntities` and verify named direct rivals on their own sites. Map why incumbents cannot bundle the workflow away and quantify buyer switching costs (data migration, hardware tooling, qualification cycles, contracts).
-4. **Valuation & Return Framing (Archetype-Adapted):**
-   - `PUBLIC`: Show EV/LTM Revenue, EV/EBITDA, gross margin, SBC-adjusted FCF yield, net cash/debt, and peer multiple table from primary filings.
-   - `LARGE_PRIVATE`: Compare latest disclosed post-money valuation against public peer multiples and implied revenue needed to justify a 2x-3x exit multiple; never fabricate private revenue.
-   - `EMERGING_PRIVATE`: Assess team-wedge quality, implied cash runway from round timing and hiring pace, and commercial milestones needed to clear the next institutional round.
-   - `SMALL_BUSINESS`: Frame cash-durability indicators, installed-base lock-in, single-site/key-person dependencies, and non-dilutive staying power. When underwriting an acquisition with a seller/broker dataroom, load `dataroom-financial-diligence` for bank-reconciled QoE, Baseline vs. Pro-Forma SDE separation, and deterministic DSCR / Levered IRR sensitivity tables.
-5. **Adversarial Bear Case & Pre-Mortem:** Assume the investment lost 50%-100% of capital (or underperformed the index by 50%+) over 36 months. Write the three highest-probability failure paths with exact observable triggers.
+1. **Identity and capital stack audit.** Resolve via `getEntityLookup` (`format: "json"`). Pull `listEntityFundraiseRounds`, `listEntityInvestors`, `listEntityPersonAssociations`, `listEntityResearchDetails`, and `listNews`. For public issuers, call `lookupSecCompany`. Reconcile every equity round, debt facility, grant, and preference-stack overhang; track lead investor conviction and follow-on participation across rounds.
+2. **Product, buyer, and economics.** What budget line pays for this? What measurable return or compliance requirement forces adoption over the status quo? Distinguish announced pilots, design partnerships, and LOIs from committed recurring or unit-margin revenue.
+3. **Competitive moat.** Read stored peers per `aventure-cookbook` §6 and verify named direct rivals on their own sites. Map why incumbents cannot bundle the workflow away and quantify buyer switching costs (data migration, hardware tooling, qualification cycles, contracts).
+4. **Valuation and return framing.** Use the archetype's valuation and diligence lens in `company-research-report` `references/archetypes.md`, and `comparables-and-valuation` for any valuation claim. For a large private company, compare the latest disclosed post-money valuation against public peer multiples and compute the implied revenue needed to justify a 2x-3x exit multiple; never fabricate private revenue. When underwriting an acquisition from a seller's or broker's data room, use `dataroom-financial-diligence` for the bank-reconciled quality of earnings, Baseline versus Pro-Forma SDE, and DSCR and levered IRR sensitivity tables.
+5. **Bear case and pre-mortem.** Assume the investment lost 50% to 100% of capital (or trailed the index by 50% or more) over 36 months. Write the three most probable failure paths, each with its exact observable trigger.
 
 ## 3. Deliverable Outline
 
-1. **IC verdict and up to four headline figures**
-2. **Falsifiable Investment Thesis & What Must Be True** (3-5 falsifiable conditions table)
-3. **Business Model, Offering Economics & Moat Durability**
-4. **Capitalization History, Investor Quality & Governance Table**
-5. **Competitive Benchmarking & Substitute Pressure Table**
-6. **Bear Case Pre-Mortem & Thesis-Reversal Trigger Table**
-7. **Diligence Checklist & Unresolved Data Gaps** (next 5 primary questions to ask management / founders)
-8. **Verified Numbered Sources `[1]..[N]`**
+1. IC verdict and up to four headline figures.
+2. Thesis and What Must Be True: a table of three to five falsifiable conditions, each with its evidence and basis.
+3. Business model, offering economics, and moat durability.
+4. Capitalization history, investor quality, and governance table.
+5. Competitive benchmarking and substitute pressure table.
+6. Bear case pre-mortem and thesis-reversal triggers: one table, each trigger tied to a condition from item 2 and stated here only.
+7. Diligence checklist and unresolved data gaps: the next five primary questions for management or founders.
+8. Sources, in the report contract's source list.
 
-Write the memo as the Markdown report file in the `company-research-report` skill, `references/tables-and-visuals.md`: titled tables and charts for each exhibit, checked and rendered to PDF with `aventure research report pdf`.
+## 4. Evidence and Writing
+
+Apply `aventure-cookbook` §11 Evidence Rules. Write the memo under `aventure-cookbook` §10 Write the Report.

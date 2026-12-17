@@ -1,6 +1,6 @@
 # Multi-Step Chain-of-Thought & Bear-Case Red-Team Protocol
 
-High-performing LLMs fail investment diligence not from fluency shortages, but from premature synthesis: locking onto the company's marketing narrative before testing conflicting facts, mixing parent/subsidiary scopes, conflating funding raised with revenue, or filling blank cells with industry averages. Follow this structured reasoning protocol cleanly before drafting final prose.
+Test conflicting facts before adopting the company's explanation. Models fail diligence by locking onto the company's marketing narrative, mixing parent/subsidiary scopes, conflating funding raised with revenue, or filling blank cells with industry averages. Follow this structured reasoning protocol cleanly before drafting final prose.
 
 ---
 
@@ -52,7 +52,7 @@ If link #2 or #3 lacks concrete evidence, downgrade the claim from "moat" to "st
 
 ## 3. Adversarial Bear-Case Red-Team Checklist
 
-Every report must dedicate rigorous analytical effort to breaking its own thesis. Test all five failure modes and include the highest-impact ones in the Risk Matrix and Executive Verdict:
+Every report tries to break its own thesis. Test all five failure modes and include the highest-impact ones in the Risk Matrix and Executive Verdict:
 
 1. **Economics / Margin Trap:** What happens to gross margin if volume scales? (e.g., custom engineering services disguised as software SaaS; commodity input/tariff spike on fixed-price contracts; customer support labor scaling linearly with revenue).
 2. **Customer / Channel Concentration:** Does losing 1–2 anchor OEMs, defense programs, or distribution partners cut revenue by >25% or strand dedicated capex?
