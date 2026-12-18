@@ -1,1 +1,0 @@
-import{Yn as e,qt as t,sr as n}from"./v4-CHVguhE2.js";var r=e({authorizationServer:n(),clientId:n(),mcpResource:n().nullish(),redirectUri:n(),resource:n(),scope:t(n())});export{r as t};
