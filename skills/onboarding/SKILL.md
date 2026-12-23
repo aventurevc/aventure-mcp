@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: "First-run onboarding skill for the aVenture ChatGPT Plugin (extensions.com.openai.onboardingSkill): captures the investor lens and default reporting currency in one structured turn."
+description: "First-run setup for the aVenture plugin: captures the investor lens and default reporting currency in one structured turn. Use when the user asks to set or change their aVenture analysis preferences."
 metadata:
   title: Onboarding
 ---
