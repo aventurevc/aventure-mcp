@@ -1,1 +1,0 @@
-export{t as createWorkerOtlpLogScope,n as emitOtelLogRecord,r as flushLogging,i as otelResourceAttributes,a as parseOtlpHeaders,o as resolveOtlpLogExportConfig,s as shutdownLogging}from"./otel-log-exporter-qJHrNqWT.js";
