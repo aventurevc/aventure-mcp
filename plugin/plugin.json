@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aventure",
+  "version": "1.1.11",
+  "description": "Look up private companies, compare valuations, and write investment research reports.",
+  "author": {
+    "name": "aVenture",
+    "url": "https://aventure.vc"
+  },
+  "homepage": "https://aventure.vc",
+  "repository": "https://github.com/aventurevc/aventure-mcp",
+  "keywords": [
+    "private companies",
+    "startups",
+    "funding rounds",
+    "investors",
+    "valuation"
+  ],
+  "license": "Apache-2.0"
+}
