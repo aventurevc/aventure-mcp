@@ -8,6 +8,14 @@
     "url": "https://aventure.vc"
   },
   "homepage": "https://aventure.vc",
+  "repository": "https://github.com/aventurevc/aventure-mcp",
+  "keywords": [
+    "private companies",
+    "startups",
+    "funding rounds",
+    "investors",
+    "valuation"
+  ],
   "license": "Apache-2.0",
   "documentationUrl": "https://docs.aventure.vc/mcp/connector",
   "supportUrl": "https://aventure.vc/forms/contact",
