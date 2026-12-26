@@ -1,0 +1,17 @@
+{
+  "name": "aventure",
+  "displayName": "aVenture",
+  "version": "1.1.11",
+  "description": "Look up private companies, compare valuations, and write investment research reports.",
+  "author": {
+    "name": "aVenture",
+    "url": "https://aventure.vc"
+  },
+  "homepage": "https://aventure.vc",
+  "license": "Apache-2.0",
+  "documentationUrl": "https://docs.aventure.vc/mcp/connector",
+  "supportUrl": "https://aventure.vc/forms/contact",
+  "privacyPolicyUrl": "https://aventure.vc/privacy",
+  "termsOfServiceUrl": "https://aventure.vc/terms",
+  "icon": "./assets/aventure.png"
+}

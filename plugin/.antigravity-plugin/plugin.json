@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "aventure",
+  "displayName": "aVenture",
+  "description": "Look up private companies, compare valuations, and write investment research reports.",
+  "version": "1.1.11",
+  "logo": "assets/aventure.png",
+  "suggestedPrompts": [
+    "Who invested in Rippling's latest funding round?",
+    "Compare the funding of Ramp and Rippling.",
+    "Write an investment research report on Canva."
+  ],
+  "author": {
+    "name": "aVenture",
+    "url": "https://aventure.vc"
+  },
+  "homepage": "https://aventure.vc",
+  "license": "Apache-2.0"
+}
