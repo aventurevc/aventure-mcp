@@ -191,7 +191,7 @@ return fn.apply(this, arguments)
     const obtained = multiple === null ? null : quoted !== null ? row.estimatedPublic ? "estimated" : multipleDate ? "reported" : "unqualified" : "calculated";
     const multipleBasis = multiple === null ? null : quoted !== null ? "enterprise value" : basis;
     const multipleLabel = (multipleBasis ?? basis) === "enterprise value" ? "EV/Sales" : multipleBasis === "sale price" ? "Sale Price/Revenue" : "Valuation/Revenue";
-    return { amount, basis, multipleBasis, futureExit, fromHistory, ebitda: futureExit ? null : row.evEbitda, growth: futureExit ? null : row.growthPct, date: fmtDate(date), month: date ? fmtDate(date.slice(0, 7)) : "", revenue, revenueDate, exitDate, acquirer, salePrice, round, origin, multiple, obtained, multipleDate, multipleLabel,
+    return { amount, basis, multipleBasis, futureExit, fromHistory, ebitda: futureExit ? null : row.evEbitda, growth: futureExit ? null : row.growthPct, date: fmtDate(date), observedOn: date, month: date ? fmtDate(date.slice(0, 7)) : "", revenue, revenueDate, exitDate, acquirer, salePrice, round, origin, multiple, obtained, multipleDate, multipleLabel,
       plottable: multiple !== null && origin === "recorded" && obtained !== "estimated", displayable: Number.isFinite(amount) || multiple !== null || Number.isFinite(revenue) || Boolean(exitDate || acquirer) };
   }
 
@@ -496,8 +496,11 @@ return fn.apply(this, arguments)
     const grid = tick.map((n, i) => '--g' + (i + 1) + ':' + percent(n) + '%').join(';');
     const width = band ? percent(high) - percent(low) : 0;
     const backdrop = (line ? ';--bm:' + percent(legacy.multiple) + '%' : '') + (band ? ';--bw:' + width + '%;--bp:' + (width < 100 ? percent(low) / (1 - width / 100) : 0) + '%' : '');
+    // The number column holds six characters; a longer multiple widens it, so a logo at the axis end cannot cover it.
+    const quote = Math.max(...[subject, ...peers].map((row) => { const { multiple } = valuationOf(row); return multiple === null ? 0 : times(multiple, true).length; }));
+    const room = !fullscreen && quote > 6 ? ';--val-w:' + quote / 2 + 'rem' : '';
     const rows = fullscreen ? groupedPlotRows(subject, peers, group, percent, afterRow) : [subject, ...peers].map((row) => plotRow(row, percent) + afterRow(row)).join('');
-    return choice + '<div class="plot' + (band ? '' : ' no-band') + (label ? ' has-benchmark' : '') + '" style="' + grid + backdrop + '"><div class="plot-head row-grid"><span>Valuation ÷ revenue</span><span class="axis">' + label + tick.map((n, i) => '<span class="axis-tick"' + (tick.length % 2 === 1 && i % 2 === 1 ? ' data-minor' : '') + ' style="--x:' + percent(n) + '%">' + axisMultiple(n) + '</span>').join('') + '</span></div>' + rows + '</div>';
+    return choice + '<div class="plot' + (band ? '' : ' no-band') + (label ? ' has-benchmark' : '') + '" style="' + grid + backdrop + room + '"><div class="plot-head row-grid"><span>Valuation ÷ revenue</span><span class="axis">' + label + tick.map((n, i) => '<span class="axis-tick"' + ((room ? i > 0 && i < tick.length - 1 : tick.length % 2 === 1 && i % 2 === 1) ? ' data-minor' : '') + ' style="--x:' + percent(n) + '%">' + axisMultiple(n) + '</span>').join('') + '</span></div>' + rows + '</div>';
   }
   function plotRow(row, percent) {
     const facts = valuationOf(row);
@@ -732,7 +735,7 @@ body{margin:0;container:av / inline-size;font-size:.875rem;background:transparen
 #peer-reading-context:not(:empty){margin-bottom:12px}
 [data-display-mode="inline"] #logo-strip-section:not([data-peer-readings]) #peer-reading-context:not(:empty),
 [data-display-mode="inline"] #logo-strip-section:not([data-peer-readings]):has(:is(#comparison-lede,#comparison-sub):not(:empty)) #peer-reading-choices:not([hidden]){margin-top:12px}
-#peer-reading-context strong{color:var(--ink)}
+#peer-reading-context strong{display:inline-block;color:var(--ink)}
 #peer-reading-context p+p{border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
 #logo-strip,#peer-reading-choices{border:0;margin:0;min-inline-size:0;padding:0}
 #peer-reading-choices{margin-bottom:12px;--peer-reading-columns:minmax(0,1fr) max(63px,7ch) max(81px,9ch)}
@@ -2835,27 +2838,37 @@ summary{display:flex;align-items:center;gap:8px;min-height:var(--hit);width:fit-
       }).join('')).join('') : '';
     setPanelVisible("peer-reading-choices", showTable);
 
-    const pricedRoundRank = (round) => positive(round.postMoneyMillions) ? 2 : Number(positive(round.preMoneyMillions));
-    const latestRound = state.fundraisingRound.filter((round) => round.kind === "primary" && !buyoutPriceFor(round) &&
-      (!state.valuationCutoff || ComparablesCardRules.observationByCutoff(round.date, state.valuationCutoff)))
+    const pricedRoundRank = (round) => buyoutPriceFor(round) ? 3 : positive(round.postMoneyMillions) ? 2 : Number(positive(round.preMoneyMillions));
+    const eligibleRound = state.fundraisingRound.filter((round) => round.kind === "primary" && (!buyoutPriceFor(round) || positive(round.amountMillions)) &&
+      (!state.valuationCutoff || ComparablesCardRules.observationByCutoff(round.date, state.valuationCutoff)));
+    // The line says what the company was last worth, so a sale of the company or a round that states a price comes before a newer round that does not.
+    const pricedRound = eligibleRound.filter((round) => pricedRoundRank(round) > 0);
+    const latestRound = (pricedRound.length ? pricedRound : eligibleRound)
       .reduce((latest, round) => {
         if (latest === null) return round;
         const day = dateKey(round.date), latestDay = dateKey(latest.date);
         if (day && day === latestDay) return pricedRoundRank(round) > pricedRoundRank(latest) ? round : latest;
         return pointTime(round.date) > pointTime(latest.date) ? round : latest;
       }, null);
-    const post = positive(latestRound?.postMoneyMillions) ? latestRound.postMoneyMillions : null;
-    const pre = positive(latestRound?.preMoneyMillions) ? latestRound.preMoneyMillions : null;
+    const sold = latestRound !== null && buyoutPriceFor(latestRound) !== undefined;
+    const post = !sold && positive(latestRound?.postMoneyMillions) ? latestRound.postMoneyMillions : null;
+    const pre = !sold && positive(latestRound?.preMoneyMillions) ? latestRound.preMoneyMillions : null;
     const raised = positive(latestRound?.amountMillions) ? latestRound.amountMillions : null;
-    const roundFigure = post !== null ? fmtMoney(post, latestRound.currency) + " post-money" : pre !== null ? fmtMoney(pre, latestRound.currency) + " pre-money" : raised !== null ? fmtMoney(raised, latestRound.currency) + " raised" : "";
-    const round = latestRound ? '<p>' + esc(possessive(state.subject.name) + " " + fmtDate(latestRound.date) + " round") + (roundFigure ? ': <strong>' + esc(roundFigure) + '</strong>' : '') + '</p>' : '';
+    const roundFigure = post !== null ? fmtMoney(post, latestRound.currency) + " post-money" : pre !== null ? fmtMoney(pre, latestRound.currency) + " pre-money" : raised !== null ? fmtMoney(raised, latestRound.currency) + (sold ? "" : " raised") : "";
+    const round = latestRound ? '<p>' + esc(possessive(state.subject.name) + " " + fmtDate(latestRound.date) + (sold ? latestRound.roundName === "Acquisition" ? " acquisition" : " take-private" : " round")) + (roundFigure ? ': <strong>' + esc(roundFigure) + '</strong>' : '') + '</p>' : '';
+    const latest = valuationOf(state.subject);
+    const valuedSince = latestRound && Number.isFinite(latest.amount) && latest.date && (!pricedRound.length || pointTime(latest.observedOn) > pointTime(latestRound.date));
+    const stated = latest.basis === "post-money" || latest.basis === "pre-money" ? " " + latest.basis : "";
+    const worth = valuedSince
+      ? '<p>' + esc(possessive(state.subject.name) + " " + latest.date + (latest.basis === "market value" ? " market value" : " valuation")) + ': <strong>' + esc(fmtEv(latest.amount) + stated) + '</strong></p>'
+      : round;
     const { revenueMillions, revenueAsOfDate } = state.subject;
     const date = fmtDate(revenueAsOfDate);
     const revenue = positive(revenueMillions)
       ? '<p>' + esc(sentenceStart(revenueName(state.subject))) + ' used: <strong>' + esc(fmtEv(revenueMillions)) + '</strong>, ' + esc(date || "date not recorded") + '</p>'
       : '<p>' + esc(revenueNote(state.subject, revenueMillions) + (revenueMillions !== null && date ? ', ' + date : '')) + '</p>';
-    byId("peer-reading-context").innerHTML = shown.length ? round + revenue : '';
-    const repeatsRound = post !== null && state.subjectBasis === "post-money" && financingMatch("post-money", state.subject.lastValuationMillions, state.subject.latestValuationDate);
+    byId("peer-reading-context").innerHTML = shown.length ? worth + revenue : '';
+    const repeatsRound = !valuedSince && post !== null && state.subjectBasis === "post-money" && financingMatch("post-money", state.subject.lastValuationMillions, state.subject.latestValuationDate);
     byId("logo-strip-section").toggleAttribute("data-round-in-reading", Boolean(shown.length && repeatsRound));
     return showTable;
   }
