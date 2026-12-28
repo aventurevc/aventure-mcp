@@ -33,7 +33,7 @@ Open one card in an answer unless the user asks for more. The comparison card sh
 
 **In a table**, keep to four to six rows of facts that differ and matter to the question, with the companies as columns; for more than three companies, make each one a row. Date each valuation, and write "not recorded" for a gap. Below a table of companies they named, the offer from line 3 is a required part of the answer, however brief the answer has to be.
 
-**Full screen** opens from a button on the card, which only the user can press. **Full Research**, on the company card, has the funding history, people, sources, products, and any screenshots. **Open Valuation Workspace**, on the comparison, has every peer and the company's funding history, and lets the user leave peers out or change their weights. When that card is in the chat and what the user asked for is behind its button, name the button once. Otherwise leave it unsaid.
+**Full screen** opens from a button on the card, which only the user can press. **Full Research**, on the company card, has the funding history, people, sources, products, and any screenshots. **Open Workspace**, on the comparison, has every peer and the company's funding history, and lets the user leave peers out or change their weights. When that card is in the chat and what the user asked for is behind its button, name the button once. Otherwise leave it unsaid.
 
 Only the user sees a card. `structuredContent.companySummary` in the result of `research_company` holds the card's facts: output it if you call the tool from a script.
 

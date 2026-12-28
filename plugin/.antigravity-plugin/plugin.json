@@ -3,7 +3,7 @@
   "name": "aventure",
   "displayName": "aVenture",
   "description": "Look up private companies, compare valuations, and write investment research reports.",
-  "version": "1.1.12",
+  "version": "1.1.13",
   "logo": "assets/aventure.png",
   "suggestedPrompts": [
     "Who invested in Rippling's latest funding round?",
