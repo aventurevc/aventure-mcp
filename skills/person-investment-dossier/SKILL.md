@@ -1,6 +1,6 @@
 ---
 name: person-investment-dossier
-description: "Produces a diligence dossier on one person (founder, executive, operator, or investor) as one Markdown file that renders to a designed PDF: a verdict and key points, a verified career chronology with tenure attribution, the operating record against named peers, governance and capital alignment, the litigation and regulatory record with a negative-proof ledger, return or earnings sensitivity, and an off-list reference plan. Covers executives of public companies and founder-CEOs of private companies. Use for founder, executive, or investor diligence; use leadership-track-record for a compact track record."
+description: "Use for a full report on a founder, executive, operator, or investor when deciding whether to back, hire, or work with them. Covers their roles and results, comparable leaders or companies, ownership and control, documented legal and regulatory matters, and questions for independent references. Use leadership-track-record for a compact track record."
 metadata:
   title: Person Investment Dossier
 ---
@@ -12,8 +12,8 @@ The reader decides whether to back, hire, partner with, or buy from one person. 
 Standards that hold in every pass:
 
 1. Every claim rests on a primary record (filing, docket, registry, official release) where one exists. aVenture records, press, and directories point to sources; they are not proof. Never cite Wikipedia, headcount scrapers, or data aggregators when a primary record exists. Strip tracking parameters from URLs.
-2. Missing private figures stay `Not disclosed` or `Not verified`. A parameterized hurdle is labeled as an equation input, never as a projection for the company.
-3. Rules for stored funding rows, corrections, and read-status labels are in the `company-research-report` skill, `references/data-quality-and-evidence.md`.
+2. For missing figures, follow `aventure-cookbook` §10 step 11. Label the inputs to an illustrative calculation as assumptions, not forecasts for the company.
+3. Rules for stored funding rows, corrections, and sources that could not be verified are in the `company-research-report` skill, `references/data-quality-and-evidence.md`.
 
 ## 1. Read plan
 
@@ -24,41 +24,41 @@ Start with aVenture; these reads use no search budget.
 | `people search --person-name "<name>" --entity-name "<company>"` (`searchPeople`) or `people lookup-exact get --url "<URL or slug>"` (`getPersonLookup`) | Candidates; confirm identity from company and role before reading further |
 | `people get --person-id "<id>"` (`getPerson`), `people graph get` (`getPersonGraph`) | Profile and connections |
 | `people entities list` (`listPersonEntityAssociations`) | Every company role with dates; current and former |
-| `people investments list` (`listPersonInvestments`), `people investor-activity get` (`getPersonInvestorActivity`) | What the person backed and activity counts; check sizes are usually null, so write "not disclosed in aVenture" |
+| `people investments list` (`listPersonInvestments`), `people investor-activity get` (`getPersonInvestorActivity`) | What the person backed; a missing amount does not say how much they invested |
 | `people urls list` (`listPersonUrls`), `people blog-posts list`, `people repositories list`, `news list --owner-person-id "<id>"` | Own pages, writing, code, and dated coverage |
-| Per employer: `entities fundraise-rounds list`, `entities fundraise-investor-joins list --round "<label>"`, `entities people list --is-current false`, `entities investors list` | Inherited scale, investors by name for each round (a round row's investor count alone names no one), and the bench around the subject |
+| Per employer: `entities fundraise-rounds list`, `entities fundraise-investor-joins list --round "<label>"`, `entities people list --is-current false`, `entities investors list` | Company size when the person joined, named investors in each round, and other executives who served with the person |
 
-Then spend search and page reads in this order, which is also the order to cut from when the budget is short: identity and namesakes; the subject's latest primary filings or announcements; registries and dockets; the company's own pages; press only to date and corroborate. With about 20 searches and 25 page reads, give passes 1 and 2 a quarter, pass 3 a quarter, pass 4 a fifth, pass 5 the rest. A search result's summary is not a page: mark claims that rest on one `Not verified`. For a source in PDF, a registry that cannot be queried, or a headline figure with no primary source, follow `references/adversarial-diligence.md` §3.
+Prioritize identity; the latest primary filings or announcements; registries and dockets; the company's own pages; then reporting that can date or corroborate a fact. With about 20 searches and 25 page reads, give passes 1 and 2 a quarter, pass 3 a quarter, pass 4 a fifth, pass 5 the rest. For an unreadable PDF, an inaccessible registry, or a figure missing a primary source, follow `references/adversarial-diligence.md` §4.
 
 ## 2. Passes
 
-Classify the subject into one archetype (A Large Established Private = `LARGE_PRIVATE`, B Brand-New Emerging Private = `EMERGING_PRIVATE`, C Established Public = `PUBLIC`, D Tiny or Micro SMB = `SMALL_BUSINESS`, the enums in `company-research-report` `references/archetypes.md`) with `references/archetype-playbooks.md`; a founder-CEO of a private company uses its private-company governance rows. Run `references/adversarial-diligence.md` throughout.
+Use `references/archetype-playbooks.md` to select the checks for the subject's main company. If setting the `archetype` field in the report block, use the enum from `company-research-report` `references/archetypes.md`; keep the classification out of the visible report. Use the private-company governance rows for a private founder-CEO. Apply `references/adversarial-diligence.md` throughout.
 
-1. **Identity and archetype.** Legal name, age or birth year, education, registry identifiers, current and prior entities, the transaction lens, and every excluded namesake.
-2. **Chronology and attribution.** Tenure windows (`YYYY-MM`), verified titles, inherited baseline to exit or current scale, and the subject's own decisions separated from co-founders, lieutenants, and market tailwinds. Verify exits against filings, not recaps.
-3. **Operating record and peers.** Audited or reported metrics tied to periods, set against three to five named peers or, for archetype D, boutique peer economics.
-4. **Governance and alignment.** Board seats, committees, equity and voting control, related-party ties, insider sales against plan dates, and pledging.
-5. **Red team and negative proof.** Regulatory, litigation, corporate-standing, and contradiction checks traced to terminal disposition; every query logged with date and outcome.
-6. **Reconciliation and hurdles.** Resolve source conflicts, parameterize the return or earnings hurdle, define the evidence triggers and conditions precedent, and design six to ten off-list reference cohorts, each with a kill signal. Never use current insiders as impartial references.
+1. **Confirm identity.** Check legal name, education, relevant registry identifiers, and current and former employers; use other verified facts such as birth year where needed to distinguish people. Keep rejected matches in working notes.
+2. **Check roles and results.** Confirm dates (`YYYY-MM`) and titles. Establish what the person inherited and what changed before they left or by the report date. Credit their own decisions only where evidence distinguishes them from the team and market conditions. Verify exits against filings.
+3. **Compare business results.** Compare audited or reported figures for like periods with three to five named peers. For a small business, use comparable specialist firms.
+4. **Check ownership and control.** Verify board and committee seats, equity and voting rights, related-party ties, insider sales against plan dates, and share pledges.
+5. **Check legal and regulatory history.** Verify corporate standing and follow each relevant proceeding to its latest documented status. Resolve contradictory records. Keep query dates and outcomes in working notes under `aventure-cookbook` §11.
+6. **Test the decision.** Resolve conflicting sources, calculate which assumptions change returns or earnings, and specify what the reader needs before proceeding. Plan questions for six to ten distinct groups, including people outside the subject's reference list. Current insiders are not independent references.
 
 ## 3. Outline
 
 Sections are not numbered. `references/exhibits-and-tables.md` gives each exhibit's columns, contract form, and example. Exhibit ids are in parentheses.
 
-- **Report block and Key points.** The verdict states the decision and its main condition; the four headline figures are numbers about the person's record (tenure, capital raised under them, exit value, settlements paid), and the current role goes in the subtitle.
-- **Decision summary** (`scorecard`). Ratings for execution, attribution, governance, interlocks, integrity, and key-person depth.
-- **Career chronology** (`chronology`, `milestones`). A table and a `TIMELINE` figure of dated milestones.
-- **Operating outcomes and peers** (`operating-record`, `peer-benchmark`). `COLUMN` charts for sourced series and a peer table; a `BAR` ranking when peers share one measure.
-- **Governance and alignment** (`governance`). Public-executive rows or the private-company rows in the playbooks.
-- **Red flags and negative proof** (`red-flags`, `negative-proof`). Substantive findings kept apart from zero-hit checks.
-- **Discrepancies** (`reconciliation`).
-- **Hurdles and triggers** (`hurdle`, `triggers`). A `MATRIX` return grid or a `WATERFALL` earnings bridge, and the conditions table.
-- **Reference plan** (`references`).
-- **Gaps and Sources.**
+- **Report block and Key points.** The verdict states the decision and its main condition. Use up to four sourced figures about the person's record, such as time in the role, capital raised while they led the company, sale value, or settlements paid. Put the current role in the subtitle.
+- **What matters to the decision** (`scorecard`). The findings that bear on the decision and what remains to be checked.
+- **Roles and milestones** (`chronology`, `milestones`). A table and a `TIMELINE` of dated events.
+- **Business results and peers** (`operating-record`, `peer-benchmark`). `COLUMN` charts for sourced series and a peer table; a `BAR` ranking when peers share one measure.
+- **Ownership, board seats, and conflicts** (`governance`). Use the rows that fit a public or private company.
+- **Legal and regulatory matters** (`red-flags`). Documented proceedings and findings, with their latest status. Omit this section if there are no supported findings to report.
+- **Where sources disagree** (`reconciliation`). Include disagreements that affect the decision.
+- **What would change the decision** (`hurdle`, `triggers`). Show returns at different prices or how earnings would change, and identify what the reader needs before proceeding. Use `MATRIX` or `WATERFALL` as appropriate.
+- **Questions for references** (`references`).
+- **Gaps and Sources.** Apply `aventure-cookbook` §10 to any remaining decision-relevant unknowns.
 
 ## 4. Quality bar and finish gate
 
 - Each figure has a citation or a basis tag; each chart title states its finding and each reference table takes a plain name; tables stay within eight columns.
-- Write the dossier under `aventure-cookbook` §10 Write the Report and apply `aventure-cookbook` §11 Evidence Rules. Keep database-update offers and process notes out of the dossier; state method once, in the gaps section.
+- Write under `aventure-cookbook` §10 Write the Report and apply §11 Evidence Rules. Keep database-update offers out of the dossier.
 - With a shell, clear every warning from `--check` or state why it stands, render with `aventure research report pdf`, read each page, and return the Markdown file, the PDF, and the gaps.
 - Without a shell (ChatGPT / hosted MCP), verify every table, chart, citation, and basis tag against Section 6 of `company-research-report/references/tables-and-visuals.md`, return the complete dossier and gaps directly, and note in the hand-off that local PDF rendering was not run there.

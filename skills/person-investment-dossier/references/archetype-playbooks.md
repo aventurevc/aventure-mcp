@@ -1,6 +1,6 @@
 # Archetype Playbooks: Underwriting Lenses & Mandatory Checks
 
-Classify every subject into **one** primary focal archetype based on their anchor operating company or investment vehicle, then execute every mandatory check below alongside [`adversarial-diligence.md`](adversarial-diligence.md).
+Choose the research checks for the subject's main company or investment vehicle and apply them with [`adversarial-diligence.md`](adversarial-diligence.md). The category names and model labels below are for working notes; `exhibits-and-tables.md` gives the reader-facing form.
 
 ## Archetype A — Large Established Private (Late-Stage Growth / Pre-IPO Secondary)
 - **Lens**: Pre-IPO secondary block or late-stage primary round; focus on minority voting subordination, liquidity timing, M&A discipline, regulatory licensing, and bench depth.
@@ -28,16 +28,16 @@ Classify every subject into **one** primary focal archetype based on their ancho
 
 ## Private-company governance rows
 
-Use these rows in the `governance` exhibit for a founder-CEO of a private company (archetypes A and B). Public-executive records (proxy statements, insider-trade filings, dual-class sunsets) are usually absent, so each row names where its evidence comes from and what to request when it is undisclosed.
+Use these topics in `governance` for a private founder-CEO. The middle column guides research. Use the last column only when the missing fact would change the decision or is needed before closing.
 
-| Row | Evidence to read first | Request from the company when undisclosed |
+| Topic for the report | Evidence to read first | What to ask the company for |
 |---|---|---|
-| Cap table and founder ownership | Form D officer and director lists, round announcements, charter filings | Current fully diluted cap table by class and holder |
-| Charter and voting rights | State charter filing, any published certificate of incorporation | Charter, protective provisions, and each class's votes per share |
-| Voting agreement and proxies | Company statements, filings that attach the agreement | Voting agreement and any irrevocable proxy, with the holders bound |
-| Tender and secondary eligibility | Company announcements, news, round documents | Tender terms: price, eligible holders, caps, the subject's own sales |
-| Board composition | Company site, round announcements, Form D | Board roster by seat type (common, preferred, independent), observers, committees |
-| Related-party dealings | Registry and property records, announcements | Related-party schedule: leases, vendors, aircraft, co-investments |
-| Succession and key-person cover | Leadership records, announcements | Succession plan and key-person insurance |
+| Who owns the company | Form D officer and director lists, round announcements, charter filings | Ownership by holder and share class, counting options and shares that could convert |
+| Voting rights | State charter filing, any published certificate of incorporation | Charter, matters that require separate approval, and votes per share for each class |
+| Who has agreed to vote together | Company statements, filings that attach the agreement | Voting agreement and any irrevocable proxy, with the holders bound |
+| Which shareholders can sell | Company announcements, news, round documents | Tender price, who could sell, sale limits, and what the subject sold |
+| Who sits on the board | Company site, round announcements, Form D | Directors by seat type (common, preferred, independent), observers, and committees |
+| Business with owners or directors | Registry and property records, announcements | Leases, vendors, aircraft, and shared investments that involve owners or directors |
+| Who could take over | Leadership records, announcements | Succession plan and key-person insurance coverage |
 
-State in the exhibit which rows rest on a company statement and which on a filing. A row with neither is `Not disclosed`, and its request goes to the `triggers` exhibit as a closing condition.
+Distinguish company statements from filings at each finding. When an unresolved fact is material, put the request in `triggers`; it is a closing condition only when the decision actually depends on it.

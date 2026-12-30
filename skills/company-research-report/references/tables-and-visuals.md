@@ -54,9 +54,9 @@ Rules the renderer applies:
 - **Sections.** Each `##` heading starts a section. Do not number section titles; the page does not need it.
 - **Side headings.** A `###` heading directly above a paragraph or list prints in the margin beside it. So does a bold run-in opening such as `**Customer concentration.** One retailer ...`. A side heading names the paragraph's point in 70 characters or fewer; give one to every one to three paragraphs so a reader can skim the margin and get the argument.
 - **Paragraphs.** Keep each under 1,100 characters; a paragraph prints whole on one page. Every figure carries a citation `[n]` or a basis tag: `[Observed]`, `[Derived]`, `[Estimate]`, `[Not Disclosed]`, `[Analytical Inference]`. Any other bracketed note prints as typed, so write a calculation in the sentence ("$2.2 billion over 7,000 employees is about $314,000 per employee") and cite its inputs.
-- **Reader's words.** Prose rules: `aventure-cookbook` §10 Write the Report. State what is known and what is not ("nine funding rounds are on record", "not disclosed", "read only in summary"). The body never describes how the research was run: no rows, records returned, hits, probes, searches, or "this run". Put method in one short paragraph of the gaps section. A basis tag follows a complete clause and never replaces or repeats it ("Dilution per round is not disclosed.", not "is [Not Disclosed]").
+- **Reader's words.** Apply `aventure-cookbook` §10 Write the Report to headings, prose, captions, and cells. Use the report block for fields such as `archetype` and the exhibit block or `{#id}` for exhibit identifiers, without printing them as labels. A basis tag follows a complete clause and never replaces or repeats it ("Dilution per round is not disclosed.", not "is [Not Disclosed]").
 - **Citations.** Write `[n]` after the claim. Adjacent numbers print as one reference after the sentence's punctuation, so `... one retailer [1][2].` prints "... one retailer." followed by a small "[1, 2]".
-- **Sources.** A final `## Sources` section with one line per source: `[n] Title - URL` or `[n] [Title](URL)`, optionally followed by a short note (the date read, or `summary only` when the page itself was not read). Cite public pages (`https://aventure.vc/companies/<slug>`, filings, primary pages), never API endpoint URLs.
+- **Sources.** A final `## Sources` section with one line per source: `[n] Title - URL` or `[n] [Title](URL)`, optionally followed by a short note such as a date relevant to the cited fact. Cite public pages you read (`https://aventure.vc/companies/<slug>`, filings, primary pages), never API endpoint URLs.
 - **Dashes.** Typographic dashes print as plain hyphens.
 
 ## 2. Exhibits
@@ -65,12 +65,12 @@ Every chart and every titled table is an exhibit. The renderer numbers exhibits 
 
 | Field | Rule |
 |---|---|
-| `title` | For a chart, the finding it proves, as a sentence without a final period: "Funding tripled between 2023 and 2025", never "Funding history". A table that makes a point takes its finding the same way; a reference table (a roster, a list of checks) takes a plain name: "Companies in the set" |
+| `title` | For a chart or a table that makes a point, state the finding as a sentence without a final period: "Funding tripled between 2023 and 2025". For a table the reader uses for reference, name what it lists: "Companies compared" |
 | `subtitle` | What is measured: measure, unit, period, scope ("Equity raised per year, USD"). Never a list of the table's own column headers |
 | `chart`, `table`, or `figure` | Exactly one. A `table` is `{ "header": ["Company", "Raised"], "row": [["Northwind", "$412M"], ["Rival A", "$95M"]] }` (strings) |
 | `source` | Where the values come from, in words; add `citationIndex` with the source numbers |
 | `asOfDate` | `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`; required for charts. For a quarter or half year give its last month. It prints when it differs from the report's own date |
-| `note` | Method or caveat: what was excluded, how a value was derived. Up to 400 characters (title 160, subtitle 200, source 300) |
+| `note` | Explain a calculation or a limit that changes how to read the figure, such as "Equity only; excludes debt and grants". Up to 400 characters (title 160, subtitle 200, source 300) |
 | `id` | Lower-case words joined by hyphens; lets text cite the exhibit as `{exhibit:<id>}`, which prints "Exhibit N" |
 
 Three ways to place one:
@@ -91,7 +91,7 @@ Three ways to place one:
 
 3. **Root exhibit.** In JSON input, an entry of the root `exhibit` array prints after the first paragraph that cites it as `{exhibit:<id>}`.
 
-A table without a title line prints as a plain table. A row whose first cell starts with `Total` prints as a total row; total only figures that add up (never valuations or headcounts from different dates). Keep tables to eight columns or fewer, with one unit per numeric column named in its header ("Raised, USD m") and one decimal count per column; put basis and dates in their own column or the note. Write a missing value as `n/d`, `Not disclosed`, or `Not stored`; it prints muted so the figures stay easy to scan.
+A table without a title line prints as a plain table. A row whose first cell starts with `Total` prints as a total row; total only figures that add up (never valuations or headcounts from different dates). Keep tables to eight columns or fewer, with one unit per numeric column named in its header ("Raised, USD m") and one decimal count per column; put basis and dates in their own column or the note. For a necessary comparison where the source does not disclose the figure, use `Not disclosed`; the renderer prints it muted. Omit rows that would only describe missing records.
 
 ## 3. Choosing a chart
 
@@ -113,16 +113,16 @@ Shared chart fields: `valueFormat` (`CURRENCY`, `NUMBER`, `PERCENT`, `MULTIPLE`;
 A bridge and a sensitivity grid, the two forms most reports get wrong:
 
 ```exhibit
-{ "id": "ebitda-bridge", "title": "Add-backs lift EBITDA from $412K to $477K", "subtitle": "Trailing twelve months, USD",
+{ "id": "ebitda-bridge", "title": "Adjusting owner pay and one-time costs raises EBITDA to $477K", "subtitle": "Past 12 months, USD",
   "chart": { "type": "WATERFALL", "valueFormat": "CURRENCY",
-    "series": [ { "name": "Bridge", "point": [
+    "series": [ { "name": "Earnings adjustments", "point": [
       { "label": "Reported EBITDA", "value": 412000, "total": true },
-      { "label": "Owner salary above market", "value": 96000 },
+      { "label": "Owner's salary", "value": 96000 },
       { "label": "One-time legal settlement", "value": 54000 },
       { "label": "Replacement general manager", "value": -85000 },
       { "label": "Adjusted EBITDA", "value": 477000, "total": true } ] } ] },
   "source": "Bank statements and seller profit and loss statement", "asOfDate": "2026-11",
-  "note": "Each add-back is traced to a bank statement line; see the reconciliation table." }
+  "note": "Add back the one-time settlement and the owner's salary; deduct the replacement manager's pay." }
 ```
 
 ```exhibit
@@ -132,7 +132,7 @@ A bridge and a sensitivity grid, the two forms most reports get wrong:
       { "name": "3.0x", "point": [ { "label": "3.5x", "value": 33 }, { "label": "4.0x", "value": 37 }, { "label": "4.5x", "value": 40 } ] },
       { "name": "3.5x", "point": [ { "label": "3.5x", "value": 25 }, { "label": "4.0x", "value": 29 }, { "label": "4.5x", "value": 32 } ] },
       { "name": "4.0x", "point": [ { "label": "3.5x", "value": 18 }, { "label": "4.0x", "value": 22 }, { "label": "4.5x", "value": 25 } ] } ] },
-  "source": "Model output", "asOfDate": "2026-11" }
+  "source": "Illustrative returns at assumed purchase and sale prices", "asOfDate": "2026-11" }
 ```
 
 Chart rules the check enforces or the reader will notice:
@@ -173,4 +173,4 @@ When running through the hosted MCP server in ChatGPT or another chat host with 
   - Deep slate ink (`#0A2540` for titles and totals, `#1A202C` for labels, `#646C83` for axes and captions), one muted blue accent (`#205F9D`) for the emphasized subject or a single series, muted gray (`#AEB7C7`) for background/peer marks, and muted rust (`#C3410E`) only for negative waterfall steps or declines. When series are the subject, use this fixed order and never go past the fourth: blue `#205F9D`, amber `#C97A1E`, teal `#2A9D8F`, violet `#8E5BA8`. A grid or heat map shades from light to dark in `#E4ECF5`, `#BFD2E6`, `#8FB0D3`, `#5C8CBD`, `#205F9D`.
   - The same finding-first title, subtitle, and note as the table form (Section 2), direct data labels on bars or key points, no decorative clutter (no 3D effects, heavy borders, drop shadows, or redundant legends), and `Source:` plus as-of date in the footer.
 - **Chart fallback when no image renderer exists.** Present the exact underlying chart data as a clean, numbered Markdown table under the same title, subtitle, note, and source line.
-- **Provenance and hand-off.** Keep verified facts (`[Observed]` or `[n]`) visibly separated from computed figures (`[Derived]` or `[Estimate]`) in both tables and chart notes. Close with the Gaps register and numbered `## Sources` list, and state once in the hand-off that local PDF rendering was not run in this environment (offering the portable `report.md` only if the user wants to render a PDF locally with `aventure research report pdf`).
+- **Sources and delivery.** Distinguish reported figures from calculations and estimates in tables and chart notes. Use the numbered `## Sources` list, and include Gaps only for unanswered questions that matter to the decision (`aventure-cookbook` §10 step 11). Tell the user separately that no PDF was rendered here; offer the portable `report.md` only if they want to render it locally with `aventure research report pdf`.

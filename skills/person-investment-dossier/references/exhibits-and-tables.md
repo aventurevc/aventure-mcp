@@ -1,14 +1,14 @@
 # Dossier Exhibits
 
-Each exhibit below is a titled table or a chart exhibit in the report contract (`company-research-report` skill, `references/tables-and-visuals.md`): a bold finding-sentence line above a Markdown table with a `Source:` line below, or a fenced `exhibit` block. Give each an id so the text can cite `{exhibit:<id>}`. A table holds at most eight columns; when an exhibit needs more, split it into two exhibits that each make one point. Write `Not disclosed` or `Not verified` with the searched source in any cell without a primary record; never leave a placeholder.
+Use the `company-research-report` report contract (`references/tables-and-visuals.md`) for table and chart format, citations, and missing values. The identifiers below go in the exhibit's id and its reference, not its title. Include a missing value only when it matters to the comparison (`aventure-cookbook` §10 step 11).
 
 ## scorecard
 
-Table. Columns: Dimension, Rating, Decisive evidence, Gating question. Rows: operating execution and scaling (Strong, Mixed, Watch, Unverified); tenure attribution (Strong, Shared, Inflated, Unverified); governance, control, and alignment (Strong, Watch, Adversarial); network interlocks and conflicts (Strong, Watch, Compromised); legal, regulatory, and integrity record (Clean, Watch, Adverse); key-person and bench depth (Deep, Thin, Fragile).
+Table. Columns: Topic, What the record shows, What remains to be checked, Source. Cover business results, the person's part in them, who controls the company, possible conflicts, documented legal and regulatory matters, and who could take over. Include only rows that bear on the decision. Describe the event or finding rather than rating the person or calling the record clean.
 
 ## chronology and milestones
 
-Table `chronology`. Columns: Period (`YYYY-MM`), Organization, Verified title, Verification tier, Inherited baseline to exit or current outcome, Attribution (subject, co-founders, team, macro), Source. Seven columns.
+Table `chronology`. Columns: Dates (`YYYY-MM`), Organization, Role, What they inherited, What changed, What they did, Source. Identify self-reported roles where used. Describe the person's actions only where the record establishes them.
 
 Chart exhibit `milestones`: a `TIMELINE` figure of the dated events that changed the subject's position, each entry quoting its source verbatim. A whole dossier file, abbreviated to one section:
 
@@ -17,31 +17,30 @@ Chart exhibit `milestones`: a `TIMELINE` figure of the dated events that changed
 {
   "subjectType": "PERSON",
   "title": "Jordan Ellis",
-  "subtitle": "Founder and chief executive, Northwind Robotics",
+  "subtitle": "Chief executive, Northwind Robotics",
   "asOfDate": "2026-12-10",
-  "executiveVerdict": "Ellis built Northwind from a pilot to a $1.9B valuation, but control terms are undisclosed and bind any minority position [1][2].",
+  "executiveVerdict": "Review Northwind's voting agreement before taking a minority stake. Its published charter describes share classes but does not establish which holders vote together [3].",
   "metric": [
-    { "label": "Tenure as CEO", "value": "7 years", "period": "2019-04 to date" },
-    { "label": "Capital raised under tenure", "value": "$412M", "note": "5 rounds" },
-    { "label": "Board seats held", "value": "3", "note": "2 private, 1 listed" }
+    { "label": "Years as CEO", "value": "7 years", "period": "Since April 2019 [1]" },
+    { "label": "Series C valuation", "value": "$1.9B", "note": "September 2022 [2]" }
   ]
 }
 ```
 
 ## Key points
 
-- The chief executive role began in 2019-04 after the founder stepped down [1].
-- The Series C closed 41 months later with two new lead investors [2].
-- Voting rights and tender terms are not public; the dossier lists the request [3].
+- Ellis took over from Northwind's founder [1].
+- Two new investors led the Series C [2].
+- The charter gives preferred shareholders a separate vote on a sale [3].
 
-## Career chronology
+## Roles and milestones
 
-### Leadership change to Series C
-Ellis was named chief executive in 2019-04 [1] and the Series C closed in 2022-09 [2] ({exhibit:milestones}).
+### From appointment to Series C
+Northwind named Ellis chief executive in April 2019 [1]. The Series C closed in September 2022 [2] ({exhibit:milestones}).
 
 ```exhibit
-{ "id": "milestones", "title": "The Series C closed 41 months after the leadership change", "subtitle": "Dated milestones, 2019 to 2022",
-  "figure": { "type": "TIMELINE", "title": "Dated milestones",
+{ "id": "milestones", "title": "The Series C closed 41 months after the leadership change", "subtitle": "April 2019 to September 2022",
+  "figure": { "type": "TIMELINE", "title": "Chief executive appointment and Series C",
     "entry": [
       { "label": "2019-04", "cell": [ { "excerpt": "Named chief executive after the founder stepped down", "citation": 1 } ] },
       { "label": "2022-09", "cell": [ { "excerpt": "Closed a Series C led by two new investors", "citation": 2 } ] } ] },
@@ -52,37 +51,35 @@ Ellis was named chief executive in 2019-04 [1] and the Series C closed in 2022-0
 
 [1] Northwind Robotics, leadership announcement - https://example.com/leadership
 [2] Northwind Robotics, Series C announcement - https://example.com/series-c
-[3] Company disclosure request log - https://example.com/requests
+[3] Northwind Robotics, charter - https://example.com/charter
 ````
 
 ## operating-record and peer-benchmark
 
 `operating-record`: a table of archetype-appropriate metrics with period and basis (total payment volume, revenue, gross margin, free cash flow, stock compensation, net revenue retention, remaining performance obligations, assets under management, accounts, Form D raises, regional parent filings, assistance-loan records). Add a second table, `ma-ledger`, when the subject led two or more material deals. Sourced yearly series become `COLUMN` charts.
 
-`peer-benchmark`: name three to five public or directly comparable peers with exact reporting periods beside the subject's anchor company. Columns: Company, Period, Scale, Growth, Margins, Valuation multiple or fee model, Governance contrast, Source (eight). When more columns are needed, split into `peer-scale` (Company, Period, Scale, Growth, Margins, Source) and `peer-valuation` (Company, Period, Valuation, Governance contrast, Source). For archetype C add 1, 3, and 5 year total shareholder return against the peer median and two indexes, and the share of insider sales made under a pre-set trading plan. For archetype D show boutique-consultancy ranges for utilization, gross margin, and replacement principal cost, with a row `Target: Not disclosed, data room required`. A `BAR` ranks peers on one shared measure.
+`peer-benchmark`: name three to five public or directly comparable peers with exact reporting periods beside the subject's company. Columns: Company, Period, Size measure (name the measure), Growth, Margins, Valuation multiple or fees, Who controls the company, Source. Split into `peer-scale` and `peer-valuation` if needed. For a listed company, add 1-, 3-, and 5-year total shareholder return against the peer median and two indexes, and the share of insider sales under a preset trading plan. For a small consultancy, compare billable time, gross margin, and the cost of hiring someone to replace the owner. If the subject's figures are unknown and matter to the purchase, name the records to request. A `BAR` ranks peers on one shared measure.
 
 ## governance
 
-Table. Columns: Counterparty or entity, Relationship and role, Period or round, Equity, control, or financial exposure, Conflict assessment, Source. Rows cover every board seat, non-profit fiduciary role, co-founder equity split, investment overlap, exchange or listing conflict, co-director sanction, and related-party contract or lease. For a founder-CEO of a private company use the rows in `archetype-playbooks.md` §Private-company governance rows.
+Table. Columns: Organization or person, Relationship, Date or round, Ownership or financial interest, Possible conflict, Source. Cover board seats, nonprofit fiduciary roles, co-founder ownership, overlapping investments, exchange or listing conflicts, sanctions against fellow directors, and related-party contracts or leases. For a private founder-CEO, use the rows in `archetype-playbooks.md` §Private-company governance rows.
 
-## red-flags and negative-proof
+## Legal and regulatory matters
 
-`red-flags`: Risk and venue or docket, Verified record and procedural status, Severity or exposure, Underwriting mitigant, Source. Trace each lawsuit from complaint through terminal disposition (dismissal, judgment, consent decree).
-
-`negative-proof`: every zero-hit check, excluded namesake, and access-limited registry lives here and nowhere else. Columns: Registry, Exact query and identifiers, Date checked, Outcome (hits, zero hits, or the access error returned), Reading. A zero-hit or access-limited row is not a clean record, and the Reading column says so. Row groups: SEC EDGAR (Form D, 4, DEF 14A, 10-K, 10-Q); adviser and broker registries; federal courts and regulators; state courts and attorneys general; state corporate registries and their public mirrors; tax, non-profit, domain, and code registries.
+Use `red-flags` as the exhibit id. Columns: Matter, Court or regulator and case number, Latest dated action, Possible consequence, What would reduce the risk, Source. Follow each case to the latest verified ruling, dismissal, judgment, or settlement. Distinguish allegations from findings and proceedings against the person from those against the company.
 
 ## reconciliation
 
-Subject or field, Conflicting claims (source A and source B), Resolved value and why, Governing source. Include aVenture rows that disagree with the company's own announcement (a valuation, a date, a title) with both values shown.
+Columns: Fact in dispute, What each source says, Which figure or date to use and why, Source. Show both values when a material date, title, or figure in aVenture differs from the company's own announcement.
 
 ## hurdle
 
-Parameterized sensitivity, labeled as an equation and never as a projection. Archetype A: a `MATRIX` of return by entry and exit multiple (contract example), plus a minority-governance haircut table. Archetype B: breakeven by unit and runway, from disclosed pricing and capital only. Archetype C: turnout `F / (F + N*t)` for non-founder votes and a sensitivity of free cash flow after stock compensation. Archetype D: a `WATERFALL` from verified seller's discretionary earnings through replacement compensation, incremental overhead, and client attrition to transferable earnings, with a `MATRIX` over 100, 90, and 80 percent retention.
+Show the calculation and its assumptions as an illustration, not a forecast. For a large private company, use a `MATRIX` of returns by purchase and sale multiple and show how the value changes if minority voting rights are limited. For an early-stage company, show the sales needed to break even and how long cash will last, using disclosed prices and funding only. For a listed company, show how voting power changes if fewer other shareholders vote (`F / (F + N*t)`, with each input defined) and how stock compensation changes free cash flow. For a small business, use a `WATERFALL` from verified seller's discretionary earnings to earnings under a new owner, allowing for a replacement salary, added overhead, and clients who leave. Use a `MATRIX` at 100%, 90%, and 80% client retention.
 
 ## triggers
 
-Hypothesis, Current assessment, Confirming proof, Disconfirming trigger, Closing condition. Group the rows into equity conditions (audited revenue, cohort retention, a clean cap table) and control conditions (amended registrations, IP release, liability fence).
+Columns: What matters, What we know, What to verify, What would change the decision, Required before closing. Include financial terms (audited revenue, how many customers stay, and who owns which shares) and control terms (amended registrations, rights to the intellectual property, and which liabilities the buyer takes on) where relevant.
 
 ## references
 
-Number, Cohort (named where public), Hypothesis under test, Probe question, Disconfirming answer (kill signal). Six to ten non-generic cohorts; quarantine current insiders unless paired with departed or adverse counterparties.
+Columns: Who to ask, What they can speak to, Question, What answer would change the decision. Use six to ten specific groups; name them when public. Check current insiders' accounts with people who left or had opposing interests.

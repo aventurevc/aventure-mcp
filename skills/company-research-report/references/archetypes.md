@@ -1,6 +1,6 @@
 # Company Archetype Tailoring Matrix
 
-A seed-stage startup, a large listed company, a venture-backed manufacturer, and a decades-old family firm need different templates. Identify the primary archetype in Stage 3, set the report block's `archetype` field, and apply its analytical focus, headline metrics, comparable set, and valuation or diligence lens.
+A seed-stage startup, a large listed company, a venture-backed manufacturer, and a family firm call for different evidence. Choose the company type before drafting and set the report block's `archetype` field. The categories and labels below guide research and figure selection; use the findings themselves for report headings and captions.
 
 ---
 
@@ -9,7 +9,7 @@ A seed-stage startup, a large listed company, a venture-backed manufacturer, and
 *Canonical profile: >$50M–$100M+ raised, growth-stage / late-stage VC or PE-backed, multi-product or industrial scale-up, significant commercial contracts or capex commitments, approaching IPO / M&A / structured credit inflection.*
 
 - **Primary Diligence Question:** Can unit economics and cash conversion sustain scale without permanent external equity subsidy, and what is the credible path to liquidity (IPO readiness, strategic M&A, or profitable independence)?
-- **Headline figures (choose four; the rest go in the text or a table):** Total Equity + Debt Raised | Latest Disclosed Valuation / Multiple | Known Revenue / Contract Scale | Facility / Capex Footprint | Lead Institutional Backers | Employee Headcount Trend.
+- **Headline figures (up to four):** Equity and debt raised, latest valuation, reported revenue or contract value, facilities or capital spending, and employees. Name lead investors in the text or funding table.
 - **Required modules:**
   - **Capital Stack & Dilution Analysis:** Reconcile primary equity rounds, venture debt, project finance, government grants/loans (e.g., DOE LPO, CHIPS), and strategic corporate investors (customers/suppliers on the cap table). Flag preference-stack overhang risk if valuation step-ups stalled or extensions occurred.
   - **Scaling Bottlenecks & Supply Chain Risk:** Audit manufacturing yield, factory build-out delays, working capital absorption, customer concentration (e.g., top-1–3 OEM/enterprise buyers), and multi-year take-or-pay vs. spot contract structures.
@@ -23,7 +23,7 @@ A seed-stage startup, a large listed company, a venture-backed manufacturer, and
 *Canonical profile: Founded within ~0–3 years, Pre-Seed / Seed / Series A, lean team, rapid product iteration, often sparse public financials and high name-collision risk.*
 
 - **Primary Diligence Question:** Does the founder team possess an unfair wedge against incumbent bundling and rival funded startups, and is early buyer traction real commercial pull rather than subsidized pilots?
-- **Headline figures (choose four; the rest go in the text or a table):** Total Disclosed Funding | Latest Round & Lead | Founded Year | Core Team & Pedigree | Target ICP & Pricing Model | Primary Name-Collision Check.
+- **Headline figures (up to four):** Total funding, latest round size, founding year, team size, or price. Name the founders, lead investor, and intended buyers in the text where they matter.
 - **Required modules:**
   - **Mandatory Disambiguation Audit:** Explicitly verify domain, legal entity, incorporation jurisdiction, founder LinkedIn/history, and accelerator/VC press releases to eliminate ticker, open-source, crypto, or homonymous company collisions before accepting a single external snippet.
   - **Founder-Market Fit & Technical Wedge:** Assess founders' exact prior shipping roles, domain tenure, patents/papers, and why incumbents (hyperscalers or ERP/category leaders) cannot simply add this feature as a checkbox within 12–18 months.
@@ -38,7 +38,7 @@ A seed-stage startup, a large listed company, a venture-backed manufacturer, and
 *Canonical profile: Listed equity on NYSE/NASDAQ or major global exchange, regular 10-K / 10-Q / 8-K SEC disclosures, consensus estimates, audited GAAP/IFRS statements, M&A and capital allocation track record.*
 
 - **Primary Diligence Question:** What is the divergence between consensus market pricing (valuation multiples, margin trajectory, backlog conversion) and fundamental durable earning power, capital allocation ROIC, and competitive moat erosion?
-- **Headline figures (choose four; ticker goes in the `ticker` field):** Market Cap | Enterprise Value | LTM Revenue & Growth | GAAP Operating / EBITDA Margin | EV / LTM Revenue & EV / EBITDA | Net Cash / Debt.
+- **Headline figures (up to four; use the `ticker` field for the ticker):** Market capitalization, enterprise value, revenue and growth over the past 12 months, operating or EBITDA margin, valuation multiples, and net cash or debt.
 - **Required modules:**
   - **Mandatory SEC & Primary Filing Grounding:** Use `lookupSecCompany` and official EDGAR / IR releases as top-of-ladder sources for segment revenue mix, gross margin, R&D/SG&A leverage, SBC burden, free cash flow conversion, net debt/leverage ratio, backlog/book-to-bill, and 10-K Item 1A Risk Factors.
   - **Segment Disaggregation & M&A Bridge:** Break down consolidated revenue and operating income by operating segment and recent acquisitions; separate organic constant-currency growth from inorganic M&A roll-ups.
@@ -53,7 +53,7 @@ A seed-stage startup, a large listed company, a venture-backed manufacturer, and
 *Canonical profile: Multi-decade operating history (often 20–100+ years), zero or minimal venture capital, family-owned / founder-owned / search-fund or local industrial/services specialist, specialized physical/niche software moat, sparse press coverage.*
 
 - **Primary Diligence Question:** How durable is the niche economic moat (regulatory certifications, installed base service revenue, switching friction, local monopoly/craft), and what are the succession, customer-concentration, and modernization risks?
-- **Headline figures (choose four; the rest go in the text or a table):** Years Operating (Founded) | Ownership / Independence | Core Niche & Installed Base | Geography & Facility Footprint | Key Certifications / Patents | External Capital Status (Bootstrapped / Zero VC).
+- **Headline figures (up to four):** Years in business, facilities, customers or installations served, and other figures the evidence supports. State ownership, financing, and relevant certifications in prose when verified.
 - **Required modules:**
   - **Absence-of-VC & Private Ownership Verification:** Never assume "0 recorded VC rounds" means bootstrapped or founder-owned without checking company announcements and corporate registries for private equity, growth-equity, MBO, or search-fund transactions. Regardless of ownership structure, never force hyper-growth SaaS expectations onto a profitable niche industrial/services business; score durability, normalized cash generation, installed-base lock-in, and aftermarket service/parts annuity instead.
   - **Alternative Primary Signal Triangulation:** Because 10-Ks and TechCrunch articles are scarce, pull operating signals from OSHA/EPA/Coast Guard/maritime or municipal filings, USASpending / SAM.gov federal & defense subcontracts, import/export trade bills, patent assignments, trade-association directories, local zoning/property footprints, and LinkedIn employee tenure/stability.
