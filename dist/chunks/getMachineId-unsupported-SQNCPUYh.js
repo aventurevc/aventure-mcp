@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-B09viugM.js";import{l as t,n}from"./esm-lPyPa01D.js";async function r(){t.debug(`could not read machine-id: unsupported platform`)}e((()=>{n()}))();export{r as getMachineId};

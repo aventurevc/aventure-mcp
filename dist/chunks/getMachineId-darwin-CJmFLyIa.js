@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-B09viugM.js";import{n as t,t as n}from"./execAsync-B7gg2ajk.js";import{l as r,n as i}from"./esm-lPyPa01D.js";async function a(){try{let e=(await n(`ioreg -rd1 -c "IOPlatformExpertDevice"`)).stdout.split(`
+`).find(e=>e.includes(`IOPlatformUUID`));if(!e)return;let t=e.split(`" = "`);if(t.length===2)return t[1].slice(0,-1)}catch(e){r.debug(`error reading machine id: ${e}`)}}e((()=>{t(),i()}))();export{a as getMachineId};

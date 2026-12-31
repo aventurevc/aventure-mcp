@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-B09viugM.js";import{l as t,n}from"./esm-lPyPa01D.js";import{promises as r}from"fs";async function i(){for(let e of[`/etc/machine-id`,`/var/lib/dbus/machine-id`])try{return(await r.readFile(e,{encoding:`utf8`})).trim()}catch(e){t.debug(`error reading machine id: ${e}`)}}e((()=>{n()}))();export{i as getMachineId};
