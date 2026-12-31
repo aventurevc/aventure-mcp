@@ -1,1 +1,0 @@
-export{t as OTEL_SEVERITY_NUMBER,n as createWorkerOtlpLogScope,r as emitOtelLogRecord,i as flushLogging,f as mergeHeaders,a as otelResourceAttributes,p as parseOtlpHeaders,u as parseTraceparent,o as resolveOtlpLogExportConfig,s as resolveOtlpTraceExportConfig,c as shutdownLogging,d as toOtlpKeyValues}from"./otel-log-exporter-BkpBU-Sn.js";
