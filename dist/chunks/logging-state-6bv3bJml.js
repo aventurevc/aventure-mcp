@@ -1,0 +1,1 @@
+import{argv as e}from"node:process";var t=!(e.includes(`--json`)||e.includes(`--data`)||e.includes(`--data-full`));function n(e){t=e}function r(){return t}export{n,r as t};
